@@ -1,13 +1,16 @@
 """Connect Buddy to Claude Code: adds Buddy's hook to ~/.claude/settings.json (with a backup first),
 or removes it again. Touches only Buddy's own entries; everything else in the file stays as it is."""
-import ctypes, json, os, shutil, sys, time
+import json, os, shlex, shutil, stat, sys, time
+from buddy_os import data_dir
 
 FROZEN = getattr(sys, "frozen", False)
-HERE = os.path.dirname(sys.executable) if FROZEN else os.path.dirname(os.path.abspath(__file__))
+HERE = data_dir(FROZEN)
+MAC = sys.platform == "darwin"
 CLAUDE = os.path.join(os.path.expanduser("~"), ".claude")
 SETTINGS = os.path.join(CLAUDE, "settings.json")
 HOME = os.path.join(CLAUDE, "crab")
-HOOK_DST = os.path.join(HOME, "buddy-hook.exe")
+HOOK_NAME = "buddy-hook" if MAC else "buddy-hook.exe"     # macOS: a small native program built from helper/buddy-hook.c
+HOOK_DST = os.path.join(HOME, HOOK_NAME)
 MARKS = ("buddy-hook", "crab-hook")          # our entries (crab-hook = the old Node version)
 
 EVENTS = [("UserPromptSubmit", None, "working"), ("PostToolUse", "*", "working"),
@@ -16,7 +19,7 @@ EVENTS = [("UserPromptSubmit", None, "working"), ("PostToolUse", "*", "working")
 
 
 def _hook_src():
-    for p in (os.path.join(HERE, "assets", "buddy-hook.exe"), os.path.join(HERE, "_internal", "assets", "buddy-hook.exe")):
+    for p in (os.path.join(HERE, "assets", HOOK_NAME), os.path.join(HERE, "_internal", "assets", HOOK_NAME)):
         if os.path.exists(p):
             return p
     return None
@@ -24,6 +27,9 @@ def _hook_src():
 
 def _cmd_path():
     """A path every shell runs as-is (bash, cmd, PowerShell): no quotes needed, so no spaces."""
+    if MAC:
+        return shlex.quote(HOOK_DST)
+    import ctypes
     d = HOME
     if " " in d:                                       # shorten the folders only; the file name stays readable
         buf = ctypes.create_unicode_buffer(520)
@@ -104,6 +110,8 @@ def connect():
     os.makedirs(CLAUDE, exist_ok=True)
     try:
         shutil.copy2(src, HOOK_DST)
+        if MAC:
+            os.chmod(HOOK_DST, os.stat(HOOK_DST).st_mode | stat.S_IXUSR | stat.S_IXGRP | stat.S_IXOTH)
     except Exception:
         if not os.path.exists(HOOK_DST):
             return {"ok": False, "why": "copy"}

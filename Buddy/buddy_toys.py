@@ -2,8 +2,7 @@
 gravity; you can grab and throw it. The buddy runs over to eat the snack or fetch the ball."""
 import math, random, time
 import tkinter as tk
-
-KEY = "#FF00FE"
+from buddy_os import KEY, make_transparent
 # 8x8 pixel sprites: letters map to the palette, '.' is see-through
 SPRITES = {
     "cookie": (["..BBBB..", ".BBDBBB.", "BBBBBDBB", "BDBBBBBB", "BBBBDBBB", "BBDBBBDB", ".BBBBBB.", "..BBBB.."],
@@ -39,8 +38,7 @@ class Item:
         self.win = tk.Toplevel(root)
         self.win.overrideredirect(True)
         self.win.attributes("-topmost", True)
-        self.win.attributes("-transparentcolor", KEY)
-        self.win.configure(bg=KEY)
+        make_transparent(self.win)
         self.cv = tk.Canvas(self.win, width=self.size, height=self.size, bg=KEY, highlightthickness=0, bd=0, cursor="hand2")
         self.cv.pack()
         rows, pal = SPRITES[kind]

@@ -3,7 +3,8 @@
 #   the player          stays running with a test video, and its bundled FFmpeg runs
 #   The Prompterinator  its engine answers on http://127.0.0.1:8787/engine.json
 #   No More Writing     --prefetch loads whisper.cpp and downloads its speech model (proves the frozen app works)
-#   Install superpack   the real window installs the three apps into a test folder (screenshots in out/shots)
+#   Buddy               its own suite (Buddy/mac-smoke.sh)
+#   Install superpack   the real window installs the apps into a test folder (screenshots in out/shots)
 set -uo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/out"
@@ -34,6 +35,10 @@ echo "$up" | grep -q '"prompterinator"' && ok "The Prompterinator engine answers
 curl -s -o "$OUT/page.html" http://127.0.0.1:8787/index.html; grep -qi "prompterinator" "$OUT/page.html" && ok "The Prompterinator page is served" || bad "The Prompterinator page"
 kill $P 2>/dev/null; pkill -f "Google Chrome.*127.0.0.1:8787" 2>/dev/null || true
 
+# ---------- Buddy (its own suite: windows, click-through, perch/peek, Claude hook, panel, friends, uninstall) ----------
+SHOTS="$OUT/shots/buddy" bash "$ROOT/Buddy/mac-smoke.sh" >"$OUT/buddy-smoke.log" 2>&1 \
+  && ok "Buddy: $(grep -c '^PASS' "$OUT/buddy-smoke.log") checks passed" || bad "Buddy: $(grep '^FAIL' "$OUT/buddy-smoke.log" | head -5)"
+
 # ---------- Install superpack (the real window, off-screen, into a test folder) ----------
 T="$OUT/install-test"; rm -rf "$T"
 INST="$OUT/stage/Install superpack.app"
@@ -47,7 +52,7 @@ kill -0 $P 2>/dev/null && { echo "installer still running after 300 s — stoppi
 wait $P; echo "installer exit code: $? after ${i}s"
 unset SUPERPACK_QA SUPERPACK_QA_DIR SUPERPACK_SHOTS ELECTRON_ENABLE_LOGGING
 echo "── installer log:"; tail -25 "$OUT/installer.log"
-for a in "the player.app" "Foldernator.app" "The Prompterinator.app" "No More Writing.app"; do
+for a in "the player.app" "Foldernator.app" "The Prompterinator.app" "No More Writing.app" "Buddy.app"; do
   [ -x "$T/$a/Contents/MacOS/$(defaults read "$T/$a/Contents/Info" CFBundleExecutable 2>/dev/null)" ] && ok "installer copied $a" || bad "installer copied $a"
 done
 [ -f "$OUT/shots/e2-done.png" ] && ok "installer reached 'All set'" || bad "installer end screen ($(ls "$OUT/shots" 2>/dev/null)) $(tail -5 "$OUT/installer.log")"

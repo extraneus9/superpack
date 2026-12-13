@@ -1,20 +1,26 @@
 """Buddy control panel (pywebview). Opens from the Start menu, the desktop icon,
 or right-click on the buddy -> Settings. Starts the buddy if it isn't running."""
-import ctypes, ctypes.wintypes as W, glob, json, os, subprocess, sys, time
+import glob, json, os, subprocess, sys, time
 import webview
+from buddy_os import IS_MAC, NOWIN, screen_rects, instance_running, single_instance, data_dir
+from buddy_os import bring_to_front as _bring_to_front
 
-kernel32, user32 = ctypes.windll.kernel32, ctypes.windll.user32
-try:
-    ctypes.windll.shcore.SetProcessDpiAwareness(2)
-except Exception:
-    pass
+if not IS_MAC:
+    import ctypes
+    try:
+        ctypes.windll.shcore.SetProcessDpiAwareness(2)
+    except Exception:
+        pass
 FROZEN = getattr(sys, "frozen", False)
-HERE = os.path.dirname(sys.executable) if FROZEN else os.path.dirname(os.path.abspath(__file__))
+HERE = data_dir(FROZEN)
 HOME = os.path.join(os.path.expanduser("~"), ".claude", "crab")
 SESS_DIR = os.path.join(HOME, "sessions")
 CONFIG = os.path.join(HOME, "config.json")
 COMMAND = os.path.join(HOME, "command.json")
-STARTUP_LNK = os.path.join(os.environ["APPDATA"], r"Microsoft\Windows\Start Menu\Programs\Startup\Buddy.lnk")
+if IS_MAC:   # macOS "start at login": a LaunchAgent that also restarts Buddy if it ever crashes
+    STARTUP_LNK = os.path.join(os.path.expanduser("~"), "Library", "LaunchAgents", "com.alva.buddy.plist")
+else:
+    STARTUP_LNK = os.path.join(os.environ.get("APPDATA", ""), r"Microsoft\Windows\Start Menu\Programs\Startup\Buddy.lnk")
 PYW = os.path.join(os.path.dirname(sys.executable), "pythonw.exe")
 if not os.path.exists(PYW):
     PYW = sys.executable
@@ -33,37 +39,19 @@ REMINDERS = os.path.join(HOME, "reminders.json")
 BOND = os.path.join(HOME, "bond.json")
 _sound = None
 
-class RECT(ctypes.Structure):
-    _fields_ = [("l", ctypes.c_long), ("t", ctypes.c_long), ("r", ctypes.c_long), ("b", ctypes.c_long)]
-class MONITORINFO(ctypes.Structure):
-    _fields_ = [("cbSize", W.DWORD), ("rcMonitor", RECT), ("rcWork", RECT), ("dwFlags", W.DWORD)]
-MonitorEnumProc = ctypes.WINFUNCTYPE(ctypes.c_int, W.HMONITOR, W.HDC, ctypes.POINTER(RECT), W.LPARAM)
-
 def monitors():
-    out = []
-    def cb(h, d, r, l):
-        mi = MONITORINFO(); mi.cbSize = ctypes.sizeof(MONITORINFO)
-        user32.GetMonitorInfoW(h, ctypes.byref(mi))
-        m = mi.rcMonitor
-        out.append({"l": m.l, "t": m.t, "r": m.r, "bottom": m.b})
-        return 1
-    user32.EnumDisplayMonitors(None, None, MonitorEnumProc(cb), 0)
     # same order as the buddy (sorted by work-area left edge == monitor left edge)
-    return sorted(out, key=lambda m: (m["l"], m["t"]))
+    return screen_rects()
 
 def buddy_running():
-    h = kernel32.OpenMutexW(0x00100000, False, "Local\\CrabBuddy")
-    if h:
-        kernel32.CloseHandle(h)
-        return True
-    return False
+    return instance_running("Local\\CrabBuddy")
 
 def pet_command():
     return [sys.executable, "--pet"] if FROZEN else [PYW, os.path.join(HERE, "crab.pyw")]
 
 def start_buddy():
     if not buddy_running():
-        subprocess.Popen(pet_command(), creationflags=0x08000000, cwd=HERE)
+        subprocess.Popen(pet_command(), creationflags=NOWIN, cwd=HERE)
 
 def load_config():
     cfg = dict(DEFAULTS)
@@ -310,36 +298,73 @@ class Api:
 
     def show_sizes(self):
         cmd = [sys.executable, "--sizes"] if FROZEN else [PYW, os.path.join(HERE, "buddy_sizes.py")]
-        subprocess.Popen(cmd, cwd=HERE, creationflags=0x08000000)
+        subprocess.Popen(cmd, cwd=HERE, creationflags=NOWIN)
         return True
 
     def set_autostart(self, on):
+        if IS_MAC:
+            return mac_autostart(on)
         if on:
             ico = os.path.join(HERE, "assets", "buddy.ico")
             ps = ("$s=(New-Object -ComObject WScript.Shell).CreateShortcut('{lnk}');$s.TargetPath='{t}';"
                   "$s.Arguments='{a}';$s.WorkingDirectory='{d}';$s.IconLocation='{i},0';$s.Save()").format(
                 lnk=STARTUP_LNK, t=pet_command()[0], a=pet_command()[1], d=HERE, i=ico)
-            subprocess.run(["powershell", "-NoProfile", "-Command", ps], creationflags=0x08000000)
+            subprocess.run(["powershell", "-NoProfile", "-Command", ps], creationflags=NOWIN)
         else:
             try: os.remove(STARTUP_LNK)
             except Exception: pass
         return os.path.exists(STARTUP_LNK)
 
 
+MAC_AGENT = """<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://www.apple.com/DTDs/PropertyList-1.0.dtd">
+<plist version="1.0">
+<dict>
+  <key>Label</key><string>com.alva.buddy</string>
+  <key>ProgramArguments</key><array><string>{exe}</string><string>--pet</string></array>
+  <key>RunAtLoad</key><true/>
+  <key>KeepAlive</key><dict><key>SuccessfulExit</key><false/></dict>
+  <key>ProcessType</key><string>Interactive</string>
+</dict>
+</plist>
+"""
+
+
+def mac_autostart(on):
+    """macOS: start at login with a LaunchAgent (launchd also restarts Buddy if it ever crashes)."""
+    if on:
+        os.makedirs(os.path.dirname(STARTUP_LNK), exist_ok=True)
+        exe = pet_command()[0] if FROZEN else sys.executable
+        with open(STARTUP_LNK, "w", encoding="utf-8") as fh:
+            fh.write(MAC_AGENT.format(exe=exe.replace("&", "&amp;").replace("<", "&lt;")))
+    else:
+        try: os.remove(STARTUP_LNK)
+        except Exception: pass
+    return os.path.exists(STARTUP_LNK)
+
+
 def main():
-    m = kernel32.CreateMutexW(None, False, "Local\\BuddyPanel")
-    if kernel32.GetLastError() == 183:
+    if not single_instance("Local\\BuddyPanel"):
         bring_to_front(); return
+    if IS_MAC:          # the bundle starts as a menu-bar app (no Dock icon); the panel is a normal window with one
+        try:
+            import AppKit
+            AppKit.NSApplication.sharedApplication().setActivationPolicy_(0)
+        except Exception:
+            pass
     start_buddy()
-    webview.create_window("Buddy", os.path.join(HERE, "panel.html"), js_api=Api(),
+    page = os.path.join(HERE, "panel.html")
+    if IS_MAC:     # macOS: hand the page over directly (a local web server would trigger the local-network prompt)
+        src = dict(html=open(page, encoding="utf-8").read())
+    else:
+        src = dict(url=page)
+    webview.create_window("Buddy", js_api=Api(), **src,
                           width=1180, height=820, resizable=False, background_color="#121110")
-    webview.start(icon=os.path.join(HERE, "assets", "buddy.ico"))
+    webview.start(icon=os.path.join(HERE, "assets", "buddy.png" if IS_MAC else "buddy.ico"))
 
 
 def bring_to_front():
-    h = user32.FindWindowW(None, "Buddy")
-    if h:
-        user32.ShowWindow(h, 9); user32.SetForegroundWindow(h)
+    _bring_to_front("Buddy")
 
 
 if __name__ == "__main__":

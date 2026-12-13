@@ -1,5 +1,5 @@
 #!/bin/bash
-# superpack for Mac — builds the three Mac apps + "Install superpack" and wraps them in one .dmg.
+# superpack for Mac — builds the Mac apps + "Install superpack" and wraps them in one .dmg.
 # Runs ON a Mac (Apple Silicon) from the repo root: GitHub Actions (.github/workflows/mac.yml) or anyone's own Mac.
 # Unsigned on purpose (open source): everything is ad-hoc signed, which Apple Silicon needs to run code at all.
 # Output: out/superpack for Mac.dmg  (+ out/shots/*.png from the installer test)
@@ -8,6 +8,17 @@ ROOT="$(cd "$(dirname "$0")/.." && pwd)"
 OUT="$ROOT/out"
 rm -rf "$OUT"; mkdir -p "$OUT/apps" "$OUT/icons" "$OUT/stage"
 cd "$ROOT"
+
+# One app only (mac/only holds its key, e.g. "buddy"): build + test just that app, no installer or .dmg
+ONLY="${SUPERPACK_ONLY:-$(cat "$ROOT/mac/only" 2>/dev/null || true)}"
+if [ "$ONLY" = "buddy" ]; then
+  echo "── Buddy only"
+  bash Buddy/build-mac.sh
+  set +e
+  SHOTS="$OUT/shots" bash Buddy/mac-smoke.sh 2>&1 | tee "$OUT/buddy-smoke.log"; code=${PIPESTATUS[0]}
+  mkdir -p "$OUT/shots"; ditto -c -k --keepParent "Buddy/dist-mac/Buddy.app" "$OUT/shots/Buddy-mac.zip"
+  exit $code
+fi
 
 # PNG → .icns (every size macOS asks for)
 mkicns() {
@@ -52,11 +63,15 @@ python3 -m venv "$OUT/venv-nmw"
 mv "$OUT/dist-nmw/NoMoreWriting.app" "$OUT/apps/No More Writing.app"
 sign "$OUT/apps/No More Writing.app"
 
+echo "── Buddy"
+bash Buddy/build-mac.sh
+cp -R "Buddy/dist-mac/Buddy.app" "$OUT/apps/"
+
 echo "── source code (the same folders as this repo)"
 mkdir -p "$OUT/source"
 cp README.md LICENSE "$OUT/source/"
-for a in "the player" "Foldernator" "The Prompterinator" "No More Writing"; do
-  rsync -a --exclude node_modules --exclude __pycache__ --exclude '*.icns' "$a/" "$OUT/source/$a/"
+for a in "the player" "Foldernator" "The Prompterinator" "No More Writing" "Buddy"; do
+  rsync -a --exclude node_modules --exclude __pycache__ --exclude '*.icns' --exclude .venv-mac --exclude dist-mac --exclude build "$a/" "$OUT/source/$a/"
 done
 
 echo "── Install superpack"

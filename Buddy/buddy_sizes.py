@@ -7,6 +7,9 @@ SIZES = [(3, "Tiny"), (4, "Small"), (5, "Medium"), (6, "Max")]       # the panel
 
 
 def main():
+    root = tk.Tk()                       # first: on macOS Tk must own the app object before AppKit is used
+    root.withdraw()
+    bp.hide_from_dock()
     cfg = bp.load_config()
     key = cfg.get("character", "crab")
     ch = bp.load_character(key, (cfg.get("colors") or {}).get(key))
@@ -27,12 +30,11 @@ def main():
     height = h * SIZES[-1][0] + label_h + 30
     x0 = L + (R - L - width) // 2
 
-    root = tk.Tk()
     root.overrideredirect(True)
     root.attributes("-topmost", True)
-    root.attributes("-transparentcolor", bp.KEY)
-    root.configure(bg=bp.KEY)
+    bp.make_transparent(root)
     root.geometry(f"{width}x{height}+{x0}+{B - height}")
+    root.deiconify()
     cv = tk.Canvas(root, width=width, height=height, bg=bp.KEY, highlightthickness=0, bd=0)
     cv.pack()
     pal = ch["palette"]
@@ -53,8 +55,8 @@ def main():
         now = s == cur
         bg = "#D97757" if now else "#FFFFFF"
         cv.create_rectangle(mid - 46, oy - 62, mid + 46, oy - 12, fill=bg, outline=bp.INK, width=2)
-        cv.create_text(mid, oy - 46, text=str(i + 1), font=("Consolas", 15, "bold"), fill=bp.INK)
-        cv.create_text(mid, oy - 25, text=name + (" · now" if now else ""), font=("Consolas", 8, "bold"), fill=bp.INK)
+        cv.create_text(mid, oy - 46, text=str(i + 1), font=(bp.MONO, 15, "bold"), fill=bp.INK)
+        cv.create_text(mid, oy - 25, text=name + (" · now" if now else ""), font=(bp.MONO, 8, "bold"), fill=bp.INK)
         x += w * s + gap
 
     root.bind("<Button-1>", lambda e: root.destroy())

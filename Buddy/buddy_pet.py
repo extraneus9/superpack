@@ -10,8 +10,10 @@ Right-click: Settings (character, size, home monitor, game mode, ...) · nap · 
 Games:     hides, or waits quietly on another monitor (Settings).
 Characters: drop a JSON in characters/ (see crab.json).
 """
-import ctypes, ctypes.wintypes as W, glob, json, math, os, random, subprocess, sys, threading, time
+import glob, json, math, os, random, subprocess, sys, threading, time
 import tkinter as tk
+from buddy_os import *                      # the OS layer: buddy_os_win.py / buddy_os_mac.py
+from buddy_os import data_dir
 from buddy_sound import Sound, REACT as SOUND_REACT
 import buddy_world as world
 from buddy_bond import Bond, SIZE as BOND_SIZE, ORDER as BOND_ORDER
@@ -19,25 +21,16 @@ from buddy_watch import ExportWatch
 from buddy_presence import Presence
 from buddy_mind import Mind
 from buddy_stats import Stats
-from buddy_tray import Tray
+if IS_MAC:
+    from buddy_tray_mac import Tray
+else:
+    from buddy_tray import Tray
 import buddy_achieve as achieve
 import buddy_toys as toys
 from buddy_friends import Friends, mutex_name
 
-user32, kernel32 = ctypes.windll.user32, ctypes.windll.kernel32
-ctypes.windll.winmm.timeBeginPeriod(1)
-try:
-    ctypes.windll.shcore.SetProcessDpiAwareness(2)
-except Exception:
-    user32.SetProcessDPIAware()
-
-try:   # display scaling (100% = 1.0, 150% laptop = 1.5): sizes are picked at 100% and scaled to match
-    DPI_SCALE = max(1.0, user32.GetDpiForSystem() / 96)
-except Exception:
-    DPI_SCALE = 1.0
-
 FROZEN = getattr(sys, "frozen", False)
-HERE = os.path.dirname(sys.executable) if FROZEN else os.path.dirname(os.path.abspath(__file__))
+HERE = data_dir(FROZEN)
 CHAR_DIR = os.path.join(HERE, "characters")
 HOME = os.path.join(os.path.expanduser("~"), ".claude", "crab")
 SESS_DIR = os.path.join(HOME, "sessions")
@@ -46,8 +39,8 @@ GAMEWATCH = next((g for g in (os.path.join(HERE, "assets", "gamewatch.exe"),
                   os.path.join(HERE, "_internal", "assets", "gamewatch.exe")) if os.path.exists(g)), "")
 os.makedirs(SESS_DIR, exist_ok=True)
 
-KEY, INK, RED, GREEN = "#FF00FE", "#1B1B1B", "#E5484D", "#7BD88F"
-FONT = ("Consolas", 10, "bold")
+INK, RED, GREEN = "#1B1B1B", "#E5484D", "#7BD88F"     # KEY (the see-through colour) comes from the OS layer
+FONT = (MONO, 10, "bold")
 DEFAULTS = {
     "character": "crab", "scale": 5, "home": "all", "game_mode": "hide", "sleep_after_min": 3,
     "speed": 1.0, "alert_runs_to_cursor": True, "bubbles": True, "reactions": True, "eyes_follow": True,
@@ -58,6 +51,7 @@ DEFAULTS = {
     "bond": True, "grow": True, "friends": [], "export_watch": True, "export_folders": [], "proc_watch": False,
 }
 REMINDERS = os.path.join(HOME, "reminders.json")
+TRACE = os.environ.get("BUDDY_TRACE") == "1"         # tests: write what the buddy is doing to trace-<id>.json
 SIZE_MIN, SIZE_MAX = 3, 6            # smallest..biggest size the buddy can have
 OWNER = False
 LINES_DIR = os.path.join(HERE, "lines")
@@ -92,7 +86,14 @@ APPS = {"chrome": "Chrome", "brave": "Brave", "msedge": "Edge", "firefox": "Fire
         "afterfx": "After Effects", "adobe premiere pro": "Premiere", "blender": "Blender", "capcut": "CapCut",
         "claude": "Claude", "whatsapp": "WhatsApp", "slack": "Slack", "notion": "Notion", "figma": "Figma",
         "obs64": "OBS", "telegram": "Telegram", "winword": "Word", "excel": "Excel", "powerpnt": "PowerPoint",
-        "windowsterminal": "Terminal", "steam": "Steam", "illustrator": "Illustrator", "lightroom": "Lightroom"}
+        "windowsterminal": "Terminal", "steam": "Steam", "illustrator": "Illustrator", "lightroom": "Lightroom",
+        # macOS app names
+        "google chrome": "Chrome", "brave browser": "Brave", "microsoft edge": "Edge", "safari": "Safari",
+        "davinci resolve": "Resolve", "visual studio code": "VS Code", "finder": "Explorer", "adobe photoshop": "Photoshop",
+        "adobe after effects": "After Effects", "adobe illustrator": "Illustrator", "adobe lightroom": "Lightroom",
+        "adobe lightroom classic": "Lightroom", "obs": "OBS", "obs studio": "OBS", "microsoft word": "Word",
+        "microsoft excel": "Excel", "microsoft powerpoint": "PowerPoint", "terminal": "Terminal", "iterm2": "Terminal",
+        "final cut pro": "Final Cut"}
 EDIT_APPS = {"Resolve", "Premiere", "After Effects", "CapCut", "Blender", "Photoshop", "Illustrator", "Lightroom", "Figma"}
 CHAT_APPS = {"WhatsApp", "Discord", "Telegram", "Slack"}
 GREEN_SICK = "#8BC34A"
@@ -147,14 +148,6 @@ def list_languages():
         except Exception: pass
     return out
 
-class LASTINPUTINFO(ctypes.Structure):
-    _fields_ = [("cbSize", W.UINT), ("dwTime", W.DWORD)]
-
-def user_idle_secs():
-    li = LASTINPUTINFO(); li.cbSize = ctypes.sizeof(LASTINPUTINFO)
-    user32.GetLastInputInfo(ctypes.byref(li))
-    return (kernel32.GetTickCount() - li.dwTime) / 1000.0
-
 
 def load_config():
     cfg = dict(DEFAULTS)
@@ -191,47 +184,6 @@ def load_character(key, color=None):
     c["h"] = len(c["poses"]["stand"]["rows"])
     return c
 
-# ---------------------------------------------------------------- other windows (perch on / hide behind)
-EnumWindowsProc = ctypes.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
-for _f, _a in (("IsWindowVisible", [W.HWND]), ("IsIconic", [W.HWND]), ("IsZoomed", [W.HWND]), ("IsWindow", [W.HWND]),
-               ("GetWindowTextLengthW", [W.HWND]), ("GetClassNameW", [W.HWND, W.LPWSTR, ctypes.c_int]),
-               ("GetWindowLongW", [W.HWND, ctypes.c_int])):
-    getattr(user32, _f).argtypes = _a
-user32.SetWindowPos.argtypes = [W.HWND, W.HWND, ctypes.c_int, ctypes.c_int, ctypes.c_int, ctypes.c_int, W.UINT]
-_dwm = ctypes.windll.dwmapi
-SKIP_CLASSES = {"Shell_TrayWnd", "Shell_SecondaryTrayWnd", "Progman", "WorkerW", "Windows.UI.Core.CoreWindow", "TkTopLevel"}
-
-def win_rect(h):
-    r = RECT()
-    if _dwm.DwmGetWindowAttribute(W.HWND(h), 9, ctypes.byref(r), ctypes.sizeof(r)) != 0:   # visible frame, no shadow
-        user32.GetWindowRect(W.HWND(h), ctypes.byref(r))
-    return (r.l, r.t, r.r, r.b)
-
-def win_ok(h):
-    if not h or not user32.IsWindow(h) or not user32.IsWindowVisible(h) or user32.IsIconic(h) or user32.IsZoomed(h):
-        return False
-    c = ctypes.c_int(0)
-    _dwm.DwmGetWindowAttribute(W.HWND(h), 14, ctypes.byref(c), 4)        # cloaked (other virtual desktop etc.)
-    return c.value == 0
-
-def top_windows(own):
-    """Normal app windows, front to back."""
-    out = []
-    def cb(h, l):
-        if h in own or not win_ok(h) or user32.GetWindowTextLengthW(h) == 0:
-            return True
-        if user32.GetWindowLongW(h, -20) & 0x80:                           # tool window
-            return True
-        buf = ctypes.create_unicode_buffer(64); user32.GetClassNameW(h, buf, 64)
-        if buf.value in SKIP_CLASSES:
-            return True
-        L, T, Rr, B = win_rect(h)
-        if Rr - L >= 320 and B - T >= 160:
-            out.append((h, (L, T, Rr, B)))
-        return True
-    user32.EnumWindows(EnumWindowsProc(cb), 0)
-    return out
-
 # personality -> which antics it likes (weights) + how it moves
 PERSONALITIES = {
     "curious": dict(look=3, perch=5, peek=2, chase=3, sing=1, dance=1, joke=2, wave=1, yawn=1, trip=1, zoomies=1, explore=3),
@@ -251,98 +203,22 @@ GENTLE = {"look", "yawn", "perch", "peek", "nap", "wave", "explore", "status"}
 FALLBACK = {"walk_a": "stand", "walk_b": "stand", "type_a": "stand", "type_b": "stand", "wave_a": "arms_up",
             "wave_b": "stand", "dangle_a": "arms_up", "dangle_b": "arms_up", "arms_up": "stand", "sit": "stand"}
 
-# ---------------------------------------------------------------- win32 helpers
-class RECT(ctypes.Structure):
-    _fields_ = [("l", ctypes.c_long), ("t", ctypes.c_long), ("r", ctypes.c_long), ("b", ctypes.c_long)]
-class MONITORINFO(ctypes.Structure):
-    _fields_ = [("cbSize", W.DWORD), ("rcMonitor", RECT), ("rcWork", RECT), ("dwFlags", W.DWORD)]
-MonitorEnumProc = ctypes.WINFUNCTYPE(ctypes.c_int, W.HMONITOR, W.HDC, ctypes.POINTER(RECT), W.LPARAM)
-user32.MonitorFromWindow.restype = W.HMONITOR
-user32.GetForegroundWindow.restype = W.HWND
-
-def _work(hmon):
-    mi = MONITORINFO(); mi.cbSize = ctypes.sizeof(MONITORINFO)
-    user32.GetMonitorInfoW(hmon, ctypes.byref(mi))
-    w = mi.rcWork
-    return (w.l, w.t, w.r, w.b)
-
-def get_monitors():
-    out = []
-    user32.EnumDisplayMonitors(None, None, MonitorEnumProc(lambda h, d, r, l: out.append(_work(h)) or 1), 0)
-    return sorted(out) or [(0, 0, 1920, 1040)]
-
-def foreground_monitor():
-    h = user32.GetForegroundWindow()
-    return _work(user32.MonitorFromWindow(h, 2)) if h else None
-
-kernel32.OpenProcess.restype = W.HANDLE
-kernel32.OpenProcess.argtypes = [W.DWORD, W.BOOL, W.DWORD]
-kernel32.CloseHandle.argtypes = [W.HANDLE]
-kernel32.QueryFullProcessImageNameW.argtypes = [W.HANDLE, W.DWORD, W.LPWSTR, ctypes.POINTER(W.DWORD)]
-user32.GetForegroundWindow.restype = W.HWND
-user32.GetWindowThreadProcessId.argtypes = [W.HWND, ctypes.POINTER(W.DWORD)]
-
 def foreground_app():
-    """(hwnd, friendly name or None) of the active window. Only the program name is read, never its title."""
-    h = user32.GetForegroundWindow()
-    if not h:
-        return None, None
-    pid = W.DWORD(0)
-    user32.GetWindowThreadProcessId(h, ctypes.byref(pid))
-    hp = kernel32.OpenProcess(0x1000, False, pid.value)
-    if not hp:
+    """(handle, friendly name or None) of the active app. Only the program name is read, never a title."""
+    h, exe = foreground_exe()
+    if not exe:
         return h, None
-    try:
-        buf = ctypes.create_unicode_buffer(520); n = W.DWORD(520)
-        if not kernel32.QueryFullProcessImageNameW(hp, 0, buf, ctypes.byref(n)):
-            return h, None
-        exe = os.path.splitext(os.path.basename(buf.value))[0].lower()
-    finally:
-        kernel32.CloseHandle(hp)
-    if exe == "buddy":
-        return h, "self"
-    return h, APPS.get(exe)
-
-def clipboard_state():
-    """(sequence number, is_image) - the content itself is never read."""
-    seq = user32.GetClipboardSequenceNumber()
-    img = bool(user32.IsClipboardFormatAvailable(2) or user32.IsClipboardFormatAvailable(8))
-    return seq, img
-
-def input_tick():
-    li = LASTINPUTINFO(); li.cbSize = ctypes.sizeof(LASTINPUTINFO)
-    user32.GetLastInputInfo(ctypes.byref(li))
-    return li.dwTime
-
-def cursor_pos():
-    p = W.POINT(); user32.GetCursorPos(ctypes.byref(p)); return p.x, p.y
-
-
-def fg_fullscreen():
-    """True when the window in front fills its whole monitor (a movie, a video call, a presentation)."""
-    try:
-        h = user32.GetForegroundWindow()
-        if not h or h == user32.GetShellWindow() or h == user32.GetDesktopWindow():
-            return False
-        r = W.RECT(); user32.GetWindowRect(h, ctypes.byref(r))
-        mon = user32.MonitorFromWindow(h, 2)
-        class MI(ctypes.Structure):
-            _fields_ = [("cbSize", W.DWORD), ("rcMonitor", W.RECT), ("rcWork", W.RECT), ("dwFlags", W.DWORD)]
-        mi = MI(); mi.cbSize = ctypes.sizeof(MI)
-        user32.GetMonitorInfoW(mon, ctypes.byref(mi))
-        m = mi.rcMonitor
-        cls = ctypes.create_unicode_buffer(64); user32.GetClassNameW(h, cls, 64)
-        if cls.value in ("WorkerW", "Progman"):
-            return False
-        return r.left <= m.left and r.top <= m.top and r.right >= m.right and r.bottom >= m.bottom
-    except Exception:
-        return False
+    return h, ("self" if exe == "buddy" else APPS.get(exe))
 
 
 # ---------------------------------------------------------------- the buddy
 class Buddy:
     def __init__(self, fid=0):
         self.fid = fid
+        # macOS: Tk must create the app object before anything else touches AppKit (screens, notifications…)
+        self.root = tk.Tk() if IS_MAC else None
+        if IS_MAC:
+            hide_from_dock()                  # it lives in the menu bar, not the Dock
         self.sound, self.bond, self.weather = Sound(HOME), Bond(HOME), world.Weather()
         self.watch = ExportWatch() if fid == 0 else None
         self.presence = Presence(HOME) if fid == 0 else None
@@ -355,11 +231,10 @@ class Buddy:
         self.look, self.look_t, self.stay, self.bond_t, self.remind_t, self.last_weather = None, 0, False, 0, 0, None
         self.said_today = {}
         self.cfg = self.load_cfg()
-        self.root = tk.Tk()
+        self.root = self.root or tk.Tk()
         self.root.overrideredirect(True)
         self.root.attributes("-topmost", True)
-        self.root.attributes("-transparentcolor", KEY)
-        self.root.configure(bg=KEY)
+        make_transparent(self.root)
         self.cv = tk.Canvas(self.root, bg=KEY, highlightthickness=0, bd=0)
         self.cv.pack()
         self.hwnd = None
@@ -401,7 +276,7 @@ class Buddy:
         self.cur_hist, self.notice_next, self.notice_cd, self.typing_last = [], 0, {}, None
         self.sense_t, self.sense_slow_t, self.last_in, self.typing_since, self.typing_ticks = 0, 0, None, None, 0
         self.fg_app, self.fg_since, self.fg_said, self.known_wins = None, 0, None, None
-        self.clip, self.caps = clipboard_state(), bool(user32.GetKeyState(0x14) & 1)
+        self.clip, self.caps = clipboard_state(), caps_on()
         self.events = []
         self.prev_states, self.say_q, self.nagged = {}, [], {}
         self.next_antic = time.time() + 60
@@ -411,15 +286,16 @@ class Buddy:
 
         self.place()
         self.root.update()
-        self.hwnd = user32.GetParent(self.root.winfo_id()) or self.root.winfo_id()
-        ex = user32.GetWindowLongW(self.hwnd, -20)
-        user32.SetWindowLongW(self.hwnd, -20, ex | 0x08000000 | 0x00000080)  # NOACTIVATE | TOOLWINDOW
+        self.hwnd = prep_window(self.root, f"Buddy pet {fid}")
 
         self.cv.bind("<ButtonPress-1>", self.on_press)
         self.cv.bind("<B1-Motion>", self.on_drag)
         self.cv.bind("<ButtonRelease-1>", self.on_release)
         self.cv.bind("<Double-Button-1>", lambda e: self.toggle_info())
         self.cv.bind("<Button-3>", lambda e: self.menu.tk_popup(e.x_root, e.y_root))
+        if IS_MAC:                                   # Tk on macOS: right click is Button-2 (and Control-click)
+            self.cv.bind("<Button-2>", lambda e: self.menu.tk_popup(e.x_root, e.y_root))
+            self.cv.bind("<Control-Button-1>", lambda e: self.menu.tk_popup(e.x_root, e.y_root))
         self.menu = tk.Menu(self.root, tearoff=0, postcommand=self.build_menu)
         self.build_menu()
         self.settings_win = None
@@ -485,7 +361,7 @@ class Buddy:
             return
         try:
             self.gw = subprocess.Popen([GAMEWATCH], stdin=subprocess.PIPE, stdout=subprocess.PIPE,
-                                       stderr=subprocess.DEVNULL, creationflags=0x08000000, text=True)
+                                       stderr=subprocess.DEVNULL, creationflags=NOWIN, text=True)
         except Exception:
             return
         def read():
@@ -581,6 +457,24 @@ class Buddy:
     def feet(self):
         return self.ground() - self.yoff
 
+    def write_trace(self, now):
+        try:
+            t = {"t": now, "x": round(self.x), "feet": round(self.feet()), "mood": self.mood, "char": self.char_key,
+                 "S": self.S, "window": self.hwnd is not None, "mons": self.mons, "surface": (self.surface or {}).get("kind"),
+                 "react": (self.react or {}).get("kind"), "game": self.game, "app": self.fg_app,
+                 "cursor": list(cursor_pos()), "sessions": len(getattr(self, "sessions", []) or [])}
+            with open(os.path.join(HOME, f"trace-{self.fid}.json"), "w", encoding="utf-8") as fh:
+                json.dump(t, fh, default=str)
+        except Exception:
+            pass
+
+    def mac_click_through(self):
+        """macOS: only the buddy's own body catches clicks; the rest of its window lets them through."""
+        cx, cy = cursor_pos()
+        hw, hh = self.char["w"] * self.S / 2 + 12, self.char["h"] * self.S + 12
+        fy = self.feet()
+        click_through(self.hwnd, bool(self.dragging or (abs(cx - self.x) <= hw and fy - hh <= cy <= fy + 12)))
+
     def leave_surface(self, fall=True, jump=0.0):
         """Step off a window: keep the same spot on screen, then gravity takes over."""
         if not self.surface:
@@ -594,7 +488,7 @@ class Buddy:
             self.yoff = max(self.yoff, 0.1); self.falling = True
         self.target = self.x
         if was_peek:
-            user32.SetWindowPos(self.hwnd, W.HWND(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010)
+            z_top(self.hwnd)
 
     def update_surface(self, now):
         s = self.surface
@@ -618,8 +512,7 @@ class Buddy:
             s["sink"] += max(-6, min(6, goal - s["sink"]))
             if now - s.get("zat", 0) > 0.5:            # stay tucked right behind that window
                 s["zat"] = now
-                user32.SetWindowPos(self.hwnd, W.HWND(-2), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010)
-                user32.SetWindowPos(self.hwnd, W.HWND(s["hwnd"]), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010)
+                z_behind(self.hwnd, s["hwnd"])
             cx, cy = self.cursor
             if s["goal"] > 0 and (abs(cx - self.x) < 140 and abs(cy - T) < 120):
                 self.pop_out(now)
@@ -627,7 +520,7 @@ class Buddy:
                 s["goal"] = self.char["h"] * self.S          # duck back down...
             elif s["goal"] >= self.char["h"] * self.S and s["sink"] >= s["goal"] - 1 and now > s["until"]:
                 self.surface = None; self.yoff = 0              # ...and reappear on the taskbar
-                user32.SetWindowPos(self.hwnd, W.HWND(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010)
+                z_top(self.hwnd)
                 self.x = self.target
         elif now > s["until"] and not self.react:          # done up here: hop off
             edge = 1 if random.random() < 0.5 else -1
@@ -638,13 +531,13 @@ class Buddy:
     def pop_out(self, now):
         """Caught peeking: jump up onto the window it was hiding behind."""
         s = self.surface
-        user32.SetWindowPos(self.hwnd, W.HWND(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010)
+        z_top(self.hwnd)
         s["kind"], s["until"] = "perch", now + random.uniform(15, 35)
         self.yoff, self.vy = 0.1, 9
         self.set_react("say", 1.6, self.line("boo"))
 
     def pick_window(self, need_room):
-        own = {self.hwnd, user32.FindWindowW(None, "Buddy")}
+        own = own_windows(self.hwnd)
         allowed = self.allowed()
         hs = self.char["h"] * self.S
         out = []
@@ -666,9 +559,7 @@ class Buddy:
         if (gx, gy) == getattr(self, "_placed", None):   # nothing moved: skip the window call
             return
         self._placed = (gx, gy)
-        if self.hwnd:   # NOSIZE|NOZORDER|NOACTIVATE|NOSENDCHANGING|DEFERERASE|ASYNCWINDOWPOS: move without waiting
-            user32.SetWindowPos(self.hwnd, 0, gx, gy, 0, 0, 0x0001 | 0x0004 | 0x0010 | 0x0400 | 0x2000 | 0x4000)
-        else:
+        if not (self.hwnd and move_win(self.hwnd, gx, gy)):
             self.root.geometry(f"{self.win_w}x{self.win_h}+{gx}+{gy}")
 
     def path_ok(self, a, b):
@@ -881,7 +772,7 @@ class Buddy:
         now = time.time()
         if now - self.win_cache_t > 0.4:
             self.win_cache_t = now
-            self.win_cache = top_windows({self.hwnd, user32.FindWindowW(None, "Buddy")})[:8]
+            self.win_cache = top_windows(own_windows(self.hwnd))[:8]
         fy = self.floor() - self.yoff
         prev = self.prev_fy
         self.prev_fy = fy
@@ -955,7 +846,7 @@ class Buddy:
         if clip[0] != self.clip[0]:
             ev.append("shot" if clip[1] else "copy")
         self.clip = clip
-        caps = bool(user32.GetKeyState(0x14) & 1)
+        caps = caps_on()
         if caps and not self.caps: ev.append("caps")
         self.caps = caps
         hr = time.localtime().tm_hour
@@ -1678,7 +1569,7 @@ class Buddy:
         if self.mood == "sleep" and not info:
             for i in range(zz + 1):
                 cv.create_text(self.win_w / 2 + gw * S / 2 + i * 10, oy - 6 - i * 12, text="z", fill="#9AA0A6",
-                               font=("Consolas", 10 + i * 2, "bold"))
+                               font=(MONO, 10 + i * 2, "bold"))
         if r == "sing":
             for i in range(2):
                 yy = oy - 10 - ((hearts * 6 + i * 22) % 50)
@@ -1806,8 +1697,7 @@ class Buddy:
             self.surface = {"hwnd": h, "kind": "peek", "rect": (L, T, Rr, B), "sink": hs,
                             "goal": hs - min(self.char["h"], eyes_bottom) * S, "until": now + random.uniform(12, 30)}
             self.yoff, self.vy, self.vx = 0, 0, 0
-            user32.SetWindowPos(self.hwnd, W.HWND(-2), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010)
-            user32.SetWindowPos(self.hwnd, W.HWND(h), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010)
+            z_behind(self.hwnd, h)
             self.place()
             return True
         pick = self.pick_window(need_room=10)
@@ -2118,11 +2008,11 @@ class Buddy:
 
     def open_panel(self):
         if FROZEN:
-            subprocess.Popen([sys.executable], creationflags=0x08000000, cwd=HERE)
+            subprocess.Popen([sys.executable], creationflags=NOWIN, cwd=HERE)
             return
         pyw = os.path.join(os.path.dirname(sys.executable), "pythonw.exe")
         subprocess.Popen([pyw if os.path.exists(pyw) else sys.executable, os.path.join(HERE, "panel.pyw")],
-                         creationflags=0x08000000, cwd=HERE)
+                         creationflags=NOWIN, cwd=HERE)
 
     def open_settings(self):
         if self.settings_win and self.settings_win.winfo_exists():
@@ -2224,6 +2114,8 @@ class Buddy:
                 if self.fid and not self.friends.follow_main():
                     self.quit(); return
                 self.world_tick(now)
+                if TRACE:
+                    self.write_trace(now)
                 if self.tray:
                     a, w = self.count("asking"), self.count("working")
                     self.tray.title("Buddy" + (f" · {a} need you" if a else "") + (f" · {w} working" if w else ""))
@@ -2265,8 +2157,10 @@ class Buddy:
             if self.fid == 0:
                 self.toys_tick(now, f)
             self.render(now)
+            if IS_MAC:
+                self.mac_click_through()
             if now - self.last_top > 3 and not (self.surface and self.surface["kind"] == "peek"):
-                user32.SetWindowPos(self.hwnd, W.HWND(-1), 0, 0, 0, 0, 0x0001 | 0x0002 | 0x0010)
+                z_top(self.hwnd)
                 self.last_top = now
             # frame budget: smooth while something moves, near-idle otherwise (keeps CPU low)
             if self.dragging:
@@ -2317,8 +2211,7 @@ def main():
     if "--friend" in sys.argv:
         try: fid = max(1, min(3, int(sys.argv[sys.argv.index("--friend") + 1])))
         except Exception: return
-    m = kernel32.CreateMutexW(None, False, mutex_name(fid))
-    if kernel32.GetLastError() == 183:
+    if not single_instance(mutex_name(fid)):
         return
     global OWNER
     OWNER = True                     # only the real, single-instance buddy may start friend processes

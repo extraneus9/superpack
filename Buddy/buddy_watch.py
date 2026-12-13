@@ -1,41 +1,58 @@
 """Export watcher: tells you when a render/export lands in a folder you chose (Resolve, Premiere, CapCut,
 Blender, ffmpeg, anything that writes a file), and optionally when a command-line render process ends.
 Only file names and sizes are looked at, never file contents."""
-import ctypes, ctypes.wintypes as W, os, threading, time
+import os, subprocess, sys, threading, time
 
 EXTS = {".mp4", ".mov", ".mxf", ".mkv", ".avi", ".webm", ".m4v", ".wav", ".mp3", ".aac", ".m4a", ".flac",
         ".png", ".jpg", ".jpeg", ".tif", ".tiff", ".exr", ".psd", ".gif", ".blend", ".pdf", ".zip"}
 SKIP = (".tmp", ".part", ".crdownload", "~")
-PROCS = {"ffmpeg.exe": "ffmpeg", "handbrakecli.exe": "HandBrake"}
+PROCS = {"ffmpeg.exe": "ffmpeg", "handbrakecli.exe": "HandBrake", "ffmpeg": "ffmpeg", "handbrakecli": "HandBrake"}
 
 
-class _PE(ctypes.Structure):
-    _fields_ = [("dwSize", W.DWORD), ("cntUsage", W.DWORD), ("th32ProcessID", W.DWORD),
-                ("th32DefaultHeapID", ctypes.c_void_p), ("th32ModuleID", W.DWORD), ("cntThreads", W.DWORD),
-                ("th32ParentProcessID", W.DWORD), ("pcPriClassBase", ctypes.c_long), ("dwFlags", W.DWORD),
-                ("szExeFile", ctypes.c_wchar * 260)]
+if sys.platform == "win32":
+    import ctypes, ctypes.wintypes as W
+
+    class _PE(ctypes.Structure):
+        _fields_ = [("dwSize", W.DWORD), ("cntUsage", W.DWORD), ("th32ProcessID", W.DWORD),
+                    ("th32DefaultHeapID", ctypes.c_void_p), ("th32ModuleID", W.DWORD), ("cntThreads", W.DWORD),
+                    ("th32ParentProcessID", W.DWORD), ("pcPriClassBase", ctypes.c_long), ("dwFlags", W.DWORD),
+                    ("szExeFile", ctypes.c_wchar * 260)]
 
 
-def processes():
-    k = ctypes.windll.kernel32
-    k.CreateToolhelp32Snapshot.restype = W.HANDLE
-    k.Process32FirstW.argtypes = k.Process32NextW.argtypes = [W.HANDLE, ctypes.POINTER(_PE)]
-    k.CloseHandle.argtypes = [W.HANDLE]
-    snap = k.CreateToolhelp32Snapshot(2, 0)
-    out = {}
-    if not snap or snap == W.HANDLE(-1).value:
+    def processes():
+        k = ctypes.windll.kernel32
+        k.CreateToolhelp32Snapshot.restype = W.HANDLE
+        k.Process32FirstW.argtypes = k.Process32NextW.argtypes = [W.HANDLE, ctypes.POINTER(_PE)]
+        k.CloseHandle.argtypes = [W.HANDLE]
+        snap = k.CreateToolhelp32Snapshot(2, 0)
+        out = {}
+        if not snap or snap == W.HANDLE(-1).value:
+            return out
+        try:
+            e = _PE(); e.dwSize = ctypes.sizeof(_PE)
+            ok = k.Process32FirstW(snap, ctypes.byref(e))
+            while ok:
+                n = e.szExeFile.lower()
+                if n in PROCS:
+                    out[e.th32ProcessID] = n
+                ok = k.Process32NextW(snap, ctypes.byref(e))
+        finally:
+            k.CloseHandle(snap)
         return out
-    try:
-        e = _PE(); e.dwSize = ctypes.sizeof(_PE)
-        ok = k.Process32FirstW(snap, ctypes.byref(e))
-        while ok:
-            n = e.szExeFile.lower()
-            if n in PROCS:
-                out[e.th32ProcessID] = n
-            ok = k.Process32NextW(snap, ctypes.byref(e))
-    finally:
-        k.CloseHandle(snap)
-    return out
+else:
+    def processes():
+        """macOS: pid -> program name for the renders we watch (from ps; names only)."""
+        out = {}
+        try:
+            r = subprocess.run(["ps", "-axo", "pid=,comm="], capture_output=True, text=True, timeout=5)
+            for line in r.stdout.splitlines():
+                pid, _, comm = line.strip().partition(" ")
+                n = os.path.basename(comm.strip()).lower()
+                if n in PROCS and pid.isdigit():
+                    out[int(pid)] = n
+        except Exception:
+            pass
+        return out
 
 
 class ExportWatch:

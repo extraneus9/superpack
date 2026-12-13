@@ -19,7 +19,7 @@ One installer puts them on your computer: pick all of them or only the ones you 
 | [**FrameHUD**](./FrameHUD) | Your FPS and PC stats over any game. | Windows |
 | [**DepthMotion**](./DepthMotion) | Real footage in, pure motion out. | Windows |
 | [**Sentinel**](./Sentinel) | A free antivirus that catches and quarantines real malware. | Windows |
-| [**Buddy**](./Buddy) | A little pixel pet that lives on your taskbar. | Windows |
+| [**Buddy**](./Buddy) | A little pixel pet that lives on your taskbar. | Windows · Mac |
 
 ### the player
 A modern video and audio player that opens anything — MP4, MKV, MOV, AVI, FLAC, WAV and more — in a blink.
@@ -157,9 +157,9 @@ A pixel companion that walks along your taskbar, climbs your windows and reacts 
 - Talks in 7 languages, with jokes and thoughts of its own; choose how playful it is.
 - Stays out of the way: hides when a game is open, and uses very little of your PC.
 
-> Windows only. Starts with Windows; one switch in its panel turns that off. The Claude Code part is optional: without it, Buddy is simply a pet.
+> Windows and Mac. Starts when you sign in; one switch in its panel turns that off. On a Mac it lives in the menu bar. The Claude Code part is optional: without it, Buddy is simply a pet.
 
-**Runs on:** Windows · **Code:** [`Buddy/`](./Buddy) — its README explains how to run and build it.
+**Runs on:** Windows · Mac · **Code:** [`Buddy/`](./Buddy) — its README explains how to run and build it.
 
 ## What else is in here
 - [`installer/`](./installer) — the superpack setup window (the screen where you pick your apps), for Windows and Mac.

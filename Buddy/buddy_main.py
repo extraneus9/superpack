@@ -1,4 +1,4 @@
-"""Buddy.exe entry point.  Buddy.exe = control panel (starts the pet) · Buddy.exe --pet = the walking buddy."""
+"""Buddy entry point (Buddy.exe / Buddy.app).  No arguments = control panel (starts the pet) · --pet = the walking buddy."""
 import ctypes, sys
 
 APP_ID = "alva.buddy"
@@ -16,6 +16,8 @@ if __name__ == "__main__":
         except Exception:
             pass
         try: os.remove(os.path.join(os.environ["APPDATA"], r"Microsoft\Windows\Start Menu\Programs\Startup\Buddy.lnk"))
+        except Exception: pass
+        try: os.remove(os.path.join(os.path.expanduser("~"), "Library", "LaunchAgents", "com.alva.buddy.plist"))   # macOS
         except Exception: pass
     elif "--sizes" in sys.argv:
         import buddy_sizes

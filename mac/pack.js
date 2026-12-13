@@ -69,6 +69,7 @@ function manifest() {
     { key: 'foldernator', name: 'Foldernator', bundle: 'Foldernator.app' },
     { key: 'prompterinator', name: 'The Prompterinator', bundle: 'The Prompterinator.app' },
     { key: 'nomorewriting', name: 'No More Writing', bundle: 'No More Writing.app', extra: '+ 5 GB of AI models' },
+    { key: 'buddy', name: 'Buddy', bundle: 'Buddy.app' },
   ].filter((a) => fs.existsSync(path.join(OUT, 'apps', a.bundle))).map((a) => {
     const bytes = du(path.join(OUT, 'apps', a.bundle));
     return { ...a, bytes, size: human(bytes), exe: a.bundle };

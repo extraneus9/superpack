@@ -1,9 +1,8 @@
 """Friends: up to 3 extra buddies, each its own small process (Buddy.exe --pet --friend N).
 They share where they are through tiny files in ~/.claude/crab/friends/ and use them to greet each other,
 bump into each other and play tag. The main buddy (id 0) starts/stops them and owns sessions, games and naps."""
-import json, math, os, random, subprocess, sys, time, ctypes
-
-kernel32 = ctypes.windll.kernel32
+import json, math, os, random, subprocess, sys, time
+from buddy_os import instance_running, NOWIN
 GHOSTS = {"blinky", "pinky", "inky", "clyde", "phantom", "ghost"}
 CHOMPERS = {"pacman", "munch"}            # ghosts always chase a chomper
 
@@ -13,11 +12,7 @@ def mutex_name(fid):
 
 
 def running(fid):
-    h = kernel32.OpenMutexW(0x00100000, False, mutex_name(fid))
-    if h:
-        kernel32.CloseHandle(h)
-        return True
-    return False
+    return instance_running(mutex_name(fid))
 
 
 class Friends:
@@ -108,7 +103,7 @@ class Friends:
                     cmd = [pyw if os.path.exists(pyw) else sys.executable, os.path.join(self.here, "buddy_main.py"),
                            "--pet", "--friend", str(slot)]
                 try:
-                    self.procs[slot] = subprocess.Popen(cmd, cwd=self.here, creationflags=0x08000000)
+                    self.procs[slot] = subprocess.Popen(cmd, cwd=self.here, creationflags=NOWIN)
                 except Exception:
                     pass
 

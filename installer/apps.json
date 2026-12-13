@@ -134,6 +134,6 @@
       "Talks in 7 languages, with jokes and thoughts of its own; choose how playful it is.",
       "Stays out of the way: hides when a game is open, and uses very little of your PC."
     ],
-    "note": "Windows only. Starts with Windows; one switch in its panel turns that off. The Claude Code part is optional: without it, Buddy is simply a pet."
+    "note": "Windows and Mac. Starts when you sign in; one switch in its panel turns that off. On a Mac it lives in the menu bar. The Claude Code part is optional: without it, Buddy is simply a pet."
   }
 }

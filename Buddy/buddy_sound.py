@@ -4,8 +4,10 @@ import math, os, random, struct, threading, time, wave, hashlib
 
 try:
     import winsound
-except Exception:          # not Windows: stay silent
+except Exception:          # not Windows
     winsound = None
+import subprocess, sys
+AFPLAY = sys.platform == "darwin" and os.path.exists("/usr/bin/afplay")    # macOS plays the same WAVs with afplay
 
 SR = 22050
 SIG = {"crab": "click", "ghost": "woo", "cat": "meow", "frog": "ribbit", "robot": "beep", "slime": "blorp",
@@ -146,7 +148,7 @@ class Sound:
         return path
 
     def _play(self, key, make, force=False):
-        if not winsound or (not self.enabled and not force) or self.volume <= 0:
+        if not (winsound or AFPLAY) or (not self.enabled and not force) or self.volume <= 0:
             return
         now = time.time()
         if now - self.last < 0.12 and not force:
@@ -157,7 +159,11 @@ class Sound:
             try:
                 with self.lock:
                     f = self._file(key, make)
-                winsound.PlaySound(f, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+                if winsound:
+                    winsound.PlaySound(f, winsound.SND_FILENAME | winsound.SND_ASYNC | winsound.SND_NODEFAULT)
+                else:
+                    self.stop()                    # one sound at a time, like winsound
+                    self.proc = subprocess.Popen(["/usr/bin/afplay", f], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
             except Exception:
                 pass
         threading.Thread(target=go, daemon=True).start()
@@ -180,6 +186,10 @@ class Sound:
     def stop(self):
         if winsound:
             try: winsound.PlaySound(None, 0)
+            except Exception: pass
+        p = getattr(self, "proc", None)
+        if p and p.poll() is None:
+            try: p.terminate()
             except Exception: pass
 
     def clear_cache(self):
