@@ -269,16 +269,22 @@ class MacHelper extends EventEmitter {
   // ---------- clipboard: real file copies Finder can paste ----------
   // the general pasteboard as file URLs, exactly what Finder's ⌘C / ⌘V use
   async clipboardSet(paths, cut) {
-    await jxa(`ObjC.import('AppKit');
+    const stamp = await jxa(`ObjC.import('AppKit');
       const pb = $.NSPasteboard.generalPasteboard; pb.clearContents;
       pb.writeObjects($(argv.map((p) => $.NSURL.fileURLWithPath(p))));
-      return 'ok';`, paths);
+      return String(pb.changeCount);`, paths);
+    // remember what we put there: macOS 15 may block silent clipboard reads, so our own copies never need one
+    this.mine = { paths: paths.slice(), count: String(stamp).trim() };
     this.cut = cut ? paths.slice() : null;
     return true;
   }
   async clipboardGet() {
     let paths = [];
-    try {
+    try {   // the change counter is readable without a privacy prompt; unchanged = still our own copy
+      const count = (await jxa(`ObjC.import('AppKit'); return String($.NSPasteboard.generalPasteboard.changeCount);`)).trim();
+      if (this.mine && count === this.mine.count) paths = this.mine.paths.slice();
+    } catch {}
+    if (!paths.length) try {
       const out = await jxa(`ObjC.import('AppKit');
         const urls = $.NSPasteboard.generalPasteboard.readObjectsForClassesOptions($([$.NSURL]), $({ NSPasteboardURLReadingFileURLsOnlyKey: true }));
         const list = []; if (urls) for (let i = 0; i < urls.count; i++) list.push(ObjC.unwrap(urls.objectAtIndex(i).path));
