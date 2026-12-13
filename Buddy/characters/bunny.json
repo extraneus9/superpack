@@ -1,0 +1,86 @@
+{
+ "name": "Hops (bunny)",
+ "palette": {
+  "B": "#F4F1EC",
+  "P": "#F7A1B5",
+  "E": "#1B1B1B"
+ },
+ "eyes": [
+  [
+   3,
+   5
+  ],
+  [
+   6,
+   5
+  ]
+ ],
+ "eye_h": 2,
+ "poses": {
+  "stand": {
+   "rows": [
+    "..B....B..",
+    ".BPB..BPB.",
+    ".BPB..BPB.",
+    ".BBB..BBB.",
+    ".BBBBBBBB.",
+    "BBBBBBBBBB",
+    "BBBBBBBBBB",
+    "BBPBBBBPBB",
+    ".BBBBBBBB.",
+    ".BBBBBBBB.",
+    ".BBBBBBBB.",
+    "..BB..BB.."
+   ]
+  },
+  "walk_a": {
+   "rows": [
+    "..B....B..",
+    ".BPB..BPB.",
+    ".BPB..BPB.",
+    ".BBB..BBB.",
+    ".BBBBBBBB.",
+    "BBBBBBBBBB",
+    "BBBBBBBBBB",
+    "BBPBBBBPBB",
+    ".BBBBBBBB.",
+    ".BBBBBBBB.",
+    ".BBBBBBBB.",
+    ".BB....BB."
+   ]
+  },
+  "walk_b": {
+   "rows": [
+    "..B....B..",
+    ".BPB..BPB.",
+    ".BPB..BPB.",
+    ".BBB..BBB.",
+    ".BBBBBBBB.",
+    "BBBBBBBBBB",
+    "BBBBBBBBBB",
+    "BBPBBBBPBB",
+    ".BBBBBBBB.",
+    ".BBBBBBBB.",
+    ".BBBBBBBB.",
+    "...BBBB..."
+   ]
+  },
+  "sit": {
+   "eye_dy": 1,
+   "rows": [
+    "..........",
+    "..B....B..",
+    ".BPB..BPB.",
+    ".BPB..BPB.",
+    ".BBB..BBB.",
+    ".BBBBBBBB.",
+    "BBBBBBBBBB",
+    "BBBBBBBBBB",
+    "BBPBBBBPBB",
+    ".BBBBBBBB.",
+    ".BBBBBBBB.",
+    ".BBBBBBBB."
+   ]
+  }
+ }
+}

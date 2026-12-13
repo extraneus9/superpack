@@ -87,7 +87,7 @@ function welcome() {
     : 'Thanks for installing superpack. I built every one of these apps by hand, for my own creative work, and I\'m giving them to you for free.';
   $('#w-p2').textContent = `${one ? "It's" : "They're"} made to be easy to use and to bend to the way you work — change the look, the keys, the motion, almost everything. No accounts, no ads, nothing sent anywhere.`;
   // the apps, scattered like stickers
-  const spots = one ? [[60, 70, 180, -5]] : [[10, 20, 118, -8], [150, 0, 104, 7], [30, 168, 104, 5], [164, 150, 120, -6], [96, 96, 88, 9], [6, 100, 80, -10], [196, 84, 84, 11]];
+  const spots = one ? [[60, 70, 180, -5]] : [[10, 20, 118, -8], [150, 0, 104, 7], [30, 168, 104, 5], [164, 150, 120, -6], [96, 96, 88, 9], [6, 100, 80, -10], [196, 84, 84, 11], [118, 186, 78, -4], [214, 196, 70, 8]];
   // (positions set through the DOM: the window's security policy ignores inline style attributes)
   $('#w-art').innerHTML = '';
   M.apps.slice(0, spots.length).forEach((a, i) => {

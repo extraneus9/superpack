@@ -1,0 +1,865 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Buddy</title>
+<style>
+  :root{
+    --bg:#121110; --surface:#1B1A18; --raised:#24221F; --line:#2E2B28;
+    --fg:#EDE9E3; --muted:#8C877F; --dim:#5E5A55;
+    --accent:#D97757; --ink:#1B1B1B;
+    --red:#E5484D; --green:#7BD88F; --amber:#F2C14E;
+    --ease:cubic-bezier(.16,1,.3,1);
+    --mono:"Cascadia Mono","Consolas",monospace;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{height:100%;background:var(--bg);color:var(--fg);
+    font-family:"Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;font-size:14px;
+    -webkit-font-smoothing:antialiased;user-select:none;overflow:hidden}
+  .app{display:grid;grid-template-columns:330px 1fr;grid-template-rows:100%;height:100vh;overflow:hidden}
+
+  /* ---------- stage */
+  .stage{background:var(--surface);border-right:1px solid var(--line);display:flex;flex-direction:column;padding:26px 24px 22px;min-height:0;overflow-y:auto}
+  .brand{font-family:var(--mono);font-size:11px;letter-spacing:.18em;color:var(--muted)}
+  .brand b{color:var(--accent);font-weight:700}
+  .scene{position:relative;margin:26px -24px 0;height:210px;background:
+      radial-gradient(120% 90% at 50% 110%, color-mix(in oklab,var(--accent) 22%,transparent), transparent 60%);
+      overflow:hidden}
+  .scene canvas{position:absolute;inset:0;width:100%;height:100%;image-rendering:pixelated}
+  .taskbar{position:absolute;left:0;right:0;bottom:0;height:26px;background:#0B0A0A;border-top:1px solid var(--line)}
+  .name{margin-top:20px;font-size:30px;font-weight:650;letter-spacing:-.02em;line-height:1}
+  .mood{margin-top:8px;color:var(--muted);font-size:13px;min-height:18px}
+  .counts{display:flex;gap:18px;margin-top:22px}
+  .count{display:flex;flex-direction:column;gap:2px}
+  .count .n{font-family:var(--mono);font-size:26px;font-weight:700;line-height:1}
+  .count .l{font-size:11px;color:var(--muted);letter-spacing:.06em;text-transform:uppercase}
+  .count.ask .n{color:var(--red)} .count.work .n{color:var(--accent)} .count.done .n{color:var(--green)}
+  .grow{flex:1}
+  .power{display:flex;gap:8px}
+  .btn{flex:1;height:38px;border-radius:9px;border:1px solid var(--line);background:var(--raised);color:var(--fg);
+    font:600 13px inherit;font-family:inherit;cursor:pointer;transition:background .15s var(--ease),border-color .15s}
+  .btn:hover{border-color:var(--dim)}
+  .btn.primary{background:var(--accent);border-color:var(--accent);color:#141210}
+  .btn.primary:hover{filter:brightness(1.08)}
+  .boot{display:flex;align-items:center;justify-content:space-between;margin-top:14px;color:var(--muted);font-size:13px}
+
+  /* ---------- right side */
+  .main{display:flex;flex-direction:column;min-width:0;min-height:0}
+  nav{display:flex;gap:4px;padding:20px 30px 0;border-bottom:1px solid var(--line)}
+  nav button{background:none;border:0;color:var(--muted);font:600 13px inherit;font-family:inherit;padding:10px 12px 14px;
+    cursor:pointer;position:relative;transition:color .15s}
+  nav button:hover{color:var(--fg)}
+  nav button.on{color:var(--fg)}
+  nav button.on::after{content:"";position:absolute;left:12px;right:12px;bottom:-1px;height:2px;background:var(--accent)}
+  .pages{flex:1;min-height:0;overflow-y:auto;padding:26px 30px 40px}
+  .pages::-webkit-scrollbar{width:8px} .pages::-webkit-scrollbar-thumb{background:var(--line);border-radius:4px}
+  .page{display:none;animation:in .25s var(--ease)} .page.on{display:block}
+  @keyframes in{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+
+  h2{font-size:12px;font-family:var(--mono);letter-spacing:.14em;color:var(--muted);font-weight:600;margin:30px 0 12px;text-transform:uppercase}
+  h2:first-child{margin-top:0}
+  .hint{color:var(--dim);font-size:12.5px;margin-top:10px;line-height:1.5}
+  .hint code{font-family:var(--mono);color:var(--muted)}
+
+  /* characters */
+  .chars{display:flex;gap:12px;flex-wrap:wrap}
+  .char{width:150px;border-radius:12px;border:1px solid var(--line);background:var(--surface);padding:14px 12px 12px;cursor:pointer;
+    transition:border-color .15s,transform .2s var(--ease)}
+  .char:hover{transform:translateY(-2px)}
+  .char.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .char canvas{width:100%;height:84px;image-rendering:pixelated;display:block}
+  .char .cn{margin-top:8px;font-weight:600;font-size:13px}
+  .char.new{display:flex;flex-direction:column;justify-content:center;align-items:center;color:var(--dim);border-style:dashed;text-align:center;font-size:12px;line-height:1.45}
+  .char.new b{font-size:22px;color:var(--muted);font-weight:400}
+
+  /* segmented */
+  .seg{display:inline-flex;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:3px;gap:2px}
+  .seg button{background:none;border:0;color:var(--muted);font:600 13px inherit;font-family:inherit;padding:8px 14px;border-radius:7px;cursor:pointer;transition:all .15s var(--ease)}
+  .seg button:hover{color:var(--fg)}
+  .seg button.on{background:var(--raised);color:var(--fg);box-shadow:0 1px 0 rgba(255,255,255,.04) inset}
+
+  /* playfulness */
+  .play{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .play button{text-align:left;background:var(--surface);border:1px solid var(--line);border-radius:11px;padding:12px;color:var(--fg);cursor:pointer;font-family:inherit;transition:border-color .15s}
+  .play button .t{font-weight:650;font-size:13.5px;display:flex;align-items:center;gap:8px}
+  .play button .d{color:var(--muted);font-size:12px;margin-top:5px;line-height:1.4}
+  .play button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .pers{grid-template-columns:repeat(5,1fr)}
+  .sw8{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+  .sw8 button{width:34px;height:34px;border-radius:9px;border:2px solid transparent;cursor:pointer;padding:0;box-shadow:0 0 0 1px var(--line) inset;transition:transform .12s var(--ease)}
+  .sw8 button:hover{transform:translateY(-2px)}
+  .sw8 button.on{border-color:var(--fg)}
+  .sw8 .def{background:none;color:var(--muted);font:600 11px var(--mono);width:auto;padding:0 12px}
+  .sw8 input[type=color]{width:34px;height:34px;border:0;border-radius:9px;padding:0;background:none;cursor:pointer}
+  .char .ct{font:600 10.5px var(--mono);color:var(--muted);letter-spacing:.04em;margin-top:2px}
+  .dots{font-family:var(--mono);color:var(--accent);letter-spacing:1px;font-size:11px}
+
+  /* toggles */
+  .rows{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .row{display:flex;align-items:center;gap:16px;padding:13px 16px;background:var(--surface);border-top:1px solid var(--line)}
+  .row:first-child{border-top:0}
+  .row .txt{flex:1}
+  .row .txt .a{font-weight:600}
+  .row .txt .b{color:var(--muted);font-size:12.5px;margin-top:2px}
+  .sw{width:38px;height:22px;border-radius:11px;background:var(--line);position:relative;cursor:pointer;flex:none;transition:background .18s var(--ease)}
+  .sw::after{content:"";position:absolute;top:3px;left:3px;width:16px;height:16px;border-radius:50%;background:var(--fg);transition:transform .18s var(--ease)}
+  .sw.on{background:var(--accent)} .sw.on::after{transform:translateX(16px);background:#141210}
+  input[type=range]{-webkit-appearance:none;width:220px;height:4px;border-radius:2px;background:var(--line);outline:none}
+  input[type=range]::-webkit-slider-thumb{-webkit-appearance:none;width:16px;height:16px;border-radius:50%;background:var(--accent);cursor:pointer;border:3px solid var(--bg)}
+  .val{font-family:var(--mono);color:var(--muted);width:56px;text-align:right;font-size:12.5px}
+
+  /* monitors */
+  .mons{position:relative;height:190px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+  .mon{position:absolute;border:2px solid var(--line);border-radius:6px;background:#141312;cursor:pointer;display:flex;align-items:flex-end;justify-content:center;
+    transition:border-color .15s,background .15s}
+  .mon:hover{border-color:var(--dim)}
+  .mon.on{border-color:var(--accent);background:color-mix(in oklab,var(--accent) 10%,#141312)}
+  .mon .lab{position:absolute;top:8px;left:10px;font-family:var(--mono);font-size:11px;color:var(--muted)}
+  .mon .bar{height:7px;width:100%;background:#0B0A0A;border-top:1px solid var(--line)}
+  .mon .tiny{position:absolute;bottom:8px;width:14px;height:8px;background:var(--accent);display:none;image-rendering:pixelated}
+  .mon.on .tiny{display:block}
+  .games{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .opt{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:15px 16px;cursor:pointer;transition:border-color .15s}
+  .opt.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .opt .a{font-weight:650} .opt .b{color:var(--muted);font-size:12.5px;margin-top:5px;line-height:1.45}
+
+  /* sessions */
+  .sess{border:1px solid var(--line);border-radius:12px;overflow:hidden}
+  .conn{margin-top:18px;padding:16px;border-radius:14px;border:1px solid color-mix(in oklab,var(--accent) 60%,var(--line));
+    background:color-mix(in oklab,var(--accent) 14%,var(--surface))}
+  .conn .ct{font-weight:650;font-size:15px}
+  .conn .cd{color:var(--muted);font-size:12.5px;line-height:1.4;margin:6px 0 12px}
+  .conn .btn{width:100%}
+  /* ---------- diary */
+  .diary{display:grid;grid-template-columns:170px 1fr;gap:18px;margin-top:8px;align-items:start}
+  .dlist{display:flex;flex-direction:column;gap:6px;max-height:640px;overflow-y:auto;padding-right:4px}
+  .dlist button{all:unset;cursor:pointer;padding:10px 12px;border-radius:10px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:3px}
+  .dlist button.on{border-color:var(--accent);background:color-mix(in oklab,var(--accent) 14%,var(--surface))}
+  .dlist .dd{font-weight:650;font-size:13.5px}
+  .dlist .ds{font:600 10.5px var(--mono);color:var(--muted)}
+  .paper{position:relative;background:#F4ECDD;color:#2E2620;border-radius:6px;padding:34px 38px 30px 52px;min-height:520px;
+    box-shadow:0 18px 40px -18px #000,inset 0 0 0 1px #E2D6C0;
+    background-image:repeating-linear-gradient(transparent 0 29px,#E3D5BC 29px 30px);background-position:0 70px}
+  .paper:before{content:"";position:absolute;left:34px;top:0;bottom:0;width:2px;background:#E8A598}
+  .paper h3{font-family:"Ink Free","Segoe Print",cursive;font-size:30px;font-weight:700;color:var(--accent);margin-bottom:4px;line-height:1.1}
+  .paper .when{font:600 11px var(--mono);letter-spacing:.12em;text-transform:uppercase;color:#9A8B76;margin-bottom:18px}
+  .paper p.t{font-family:"Ink Free","Segoe Print",cursive;font-size:19px;line-height:30px;margin-bottom:30px}
+  .paper .sign{font-family:"Ink Free","Segoe Print",cursive;font-size:22px;text-align:right;color:var(--accent)}
+  .paper canvas.me{position:absolute;right:26px;top:22px;width:84px;height:70px;image-rendering:pixelated}
+  .daystats{display:flex;gap:10px;margin-bottom:14px;flex-wrap:wrap}
+  .daystats div{padding:8px 12px;border-radius:10px;background:var(--surface);border:1px solid var(--line)}
+  .daystats b{display:block;font-size:20px;line-height:1.1}
+  .daystats span{font:600 10px var(--mono);letter-spacing:.08em;text-transform:uppercase;color:var(--muted)}
+  /* ---------- badges */
+  .bhead{display:flex;align-items:baseline;gap:10px;margin:10px 0 16px}
+  .bhead b{font-size:40px;font-weight:700;color:var(--accent);line-height:1}
+  .bhead span{color:var(--muted)}
+  .badges{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}
+  .badge{border-radius:14px;padding:16px 14px;border:1px solid var(--line);background:var(--surface);display:flex;flex-direction:column;gap:6px}
+  .badge.got{border-color:color-mix(in oklab,var(--accent) 55%,var(--line));background:color-mix(in oklab,var(--accent) 12%,var(--surface))}
+  .badge .ic{font-size:30px;line-height:1;filter:grayscale(1);opacity:.35}
+  .badge.got .ic{filter:none;opacity:1}
+  .badge .bn{font-weight:650;font-size:14px}
+  .badge .bd{font-size:12px;color:var(--muted);line-height:1.35;min-height:32px}
+  .badge .bar{height:5px;border-radius:3px;background:var(--line);overflow:hidden;margin-top:4px}
+  .badge .bar i{display:block;height:100%;background:var(--accent)}
+  .badge .bw{font:600 10px var(--mono);color:var(--muted);letter-spacing:.06em}
+  .badge.got .bw{color:var(--green)}
+  .s{display:grid;grid-template-columns:22px 1fr auto;gap:12px;align-items:center;padding:12px 16px;background:var(--surface);border-top:1px solid var(--line)}
+  .s:first-child{border-top:0}
+  .dot{width:9px;height:9px;border-radius:2px}
+  .s .a{font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .s .b{color:var(--muted);font-size:12px;margin-top:2px;font-family:var(--mono)}
+  .s .st{font-family:var(--mono);font-size:11.5px;letter-spacing:.06em;text-transform:uppercase}
+  .empty{padding:40px;text-align:center;color:var(--dim)}
+  /* new tabs */
+  .two{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+  .field{display:flex;gap:8px;align-items:center}
+  .inp{height:36px;border-radius:9px;border:1px solid var(--line);background:var(--surface);color:var(--fg);padding:0 12px;font:13px inherit;font-family:inherit;outline:none;min-width:0}
+  .inp:focus{border-color:var(--accent)}
+  .btn.sm{flex:none;height:36px;padding:0 14px}
+  .pill{display:inline-flex;align-items:center;gap:8px;height:32px;padding:0 6px 0 12px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-size:12.5px;margin:0 6px 6px 0}
+  .pill button{background:none;border:0;color:var(--dim);cursor:pointer;font-size:15px;width:22px;height:22px;border-radius:5px}
+  .pill button:hover{color:var(--red);background:var(--raised)}
+  .slots{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:16px}
+  .slots .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:12px}
+  .slots .k{font-weight:650}
+  .slots .k span{font:600 11px var(--mono);color:var(--muted);letter-spacing:.08em;margin-left:8px}
+  .mini{position:relative;width:58px;height:58px}
+  .mini .no{position:absolute;top:-7px;right:-7px;width:20px;height:20px;border-radius:50%;background:var(--accent);color:#141210;font:700 11px var(--mono);display:none;align-items:center;justify-content:center}
+  .mini.on .no{display:flex}
+  .mini.me{opacity:.35;cursor:default}
+  .mini.full{opacity:.45}
+  .slot{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px}
+  .slot .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px}
+  .slot .k{font:600 11px var(--mono);letter-spacing:.12em;color:var(--muted)}
+  .minis{display:flex;flex-wrap:wrap;gap:6px}
+  .mini{width:46px;height:46px;border-radius:9px;border:1px solid var(--line);background:#141312;cursor:pointer;padding:3px}
+  .mini.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .mini canvas{width:100%;height:100%;image-rendering:pixelated;display:block}
+  .bond{display:grid;grid-template-columns:repeat(auto-fill,minmax(200px,1fr));gap:10px}
+  .bc{border:1px solid var(--line);border-radius:12px;background:var(--surface);padding:14px;display:grid;grid-template-columns:52px 1fr;gap:12px;align-items:center}
+  .bc canvas{width:52px;height:52px;image-rendering:pixelated}
+  .bc .n{font-weight:650}
+  .bc .lv{font:600 11px var(--mono);letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+  .meter{height:6px;border-radius:3px;background:var(--line);margin-top:8px;position:relative;overflow:hidden}
+  .meter i{position:absolute;top:0;bottom:0;border-radius:3px}
+  .bc .st{color:var(--muted);font-size:11.5px;margin-top:7px;font-family:var(--mono);line-height:1.5}
+  .outfits{display:flex;flex-wrap:wrap;gap:8px}
+  .outfits button{background:var(--surface);border:1px solid var(--line);border-radius:10px;color:var(--fg);padding:9px 14px;font:600 13px inherit;font-family:inherit;cursor:pointer}
+  .outfits button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .sfx{display:flex;flex-wrap:wrap;gap:6px}
+  .sfx button{background:var(--surface);border:1px solid var(--line);border-radius:8px;color:var(--muted);padding:7px 11px;font:600 11.5px var(--mono);cursor:pointer}
+  .sfx button:hover{color:var(--fg);border-color:var(--dim)}
+  .wx{font-family:var(--mono);font-size:12.5px;color:var(--muted);margin-top:10px}
+  .sbond{margin-top:26px;border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px;background:var(--bg)}
+  .sbond .h{display:flex;justify-content:space-between;align-items:baseline;font:600 11px var(--mono);letter-spacing:.14em;color:var(--muted)}
+  .sbond .h b{font-size:13px;letter-spacing:.04em;text-transform:capitalize}
+  .meter.big{height:8px;margin-top:12px;overflow:visible}
+  .meter.big u{position:absolute;top:-3px;bottom:-3px;width:2px;background:var(--bg)}
+  .ladder{display:grid;grid-template-columns:repeat(4,1fr);gap:4px;margin-top:12px;align-items:end}
+  .ladder div{display:flex;flex-direction:column;align-items:center;gap:5px;opacity:.38}
+  .ladder div.got{opacity:1} .ladder div.cur .l{color:var(--fg)}
+  .ladder canvas{width:100%;height:34px;image-rendering:pixelated}
+  .ladder .l{font:600 9.5px var(--mono);color:var(--muted);letter-spacing:.04em;text-transform:uppercase;text-align:center;line-height:1.2}
+  .sbond .nx{font-size:12.5px;margin-top:9px;color:var(--fg)}
+  .sbond .st{color:var(--muted);font-size:12px;margin-top:10px}
+  .sizes{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+  .sizes button{background:var(--surface);border:1px solid var(--line);border-radius:11px;color:var(--fg);cursor:pointer;font-family:inherit;padding:10px 8px 10px;display:flex;flex-direction:column;align-items:center;gap:6px}
+  .sizes button.on{border-color:var(--accent);box-shadow:0 0 0 1px var(--accent) inset}
+  .sizes button.locked{opacity:.4;cursor:default}
+  .sizes .lock{font:600 10px var(--mono);color:var(--amber)}
+  .sizes canvas{width:100%;height:64px;image-rendering:pixelated}
+  .sizes .t{font-weight:650;font-size:13px} .sizes .d{font:600 10.5px var(--mono);color:var(--muted)}
+  .saved{position:fixed;right:22px;bottom:18px;font-family:var(--mono);font-size:11px;color:var(--muted);opacity:0;transition:opacity .3s}
+  .saved.show{opacity:1}
+</style>
+</head>
+<body>
+<div class="app">
+  <aside class="stage">
+    <div class="brand"><b>■</b> BUDDY · CLAUDE COMPANION</div>
+    <div class="scene"><canvas id="stage"></canvas><div class="taskbar"></div></div>
+    <div class="name" id="cname">—</div>
+    <div class="mood" id="mood">&nbsp;</div>
+    <div class="counts">
+      <div class="count ask"><span class="n" id="nAsk">0</span><span class="l">Need you</span></div>
+      <div class="count work"><span class="n" id="nWork">0</span><span class="l">Working</span></div>
+      <div class="count done"><span class="n" id="nDone">0</span><span class="l">Done</span></div>
+    </div>
+    <div class="conn" id="sbConn" hidden>
+      <div class="ct">Connect to Claude</div>
+      <div class="cd">So your buddy can see your Claude sessions and tell you when they need you.</div>
+      <button class="btn" id="sbConnBtn">Connect</button>
+    </div>
+    <div class="sbond" id="sbond">
+      <div class="h"><span>YOUR BOND</span><b id="sbLv">—</b></div>
+      <div class="ladder" id="ladder"></div>
+      <div class="meter big"><i id="sbBar"></i><u style="left:20%"></u><u style="left:45%"></u><u style="left:75%"></u></div>
+      <div class="nx" id="sbNext"></div>
+      <div class="st" id="sbSt"></div>
+    </div>
+    <div class="grow"></div>
+    <div class="power">
+      <button class="btn primary" id="runBtn">Start buddy</button>
+      <button class="btn" id="napBtn">Nap 1 h</button>
+    </div>
+    <div class="boot"><span>Start with Windows</span><div class="sw" id="autostart"></div></div>
+  </aside>
+
+  <section class="main">
+    <nav id="tabs">
+      <button data-p="char" class="on">Character</button>
+      <button data-p="pers">Personality</button>
+      <button data-p="where">Screens &amp; games</button>
+      <button data-p="friends">Friends &amp; bond</button>
+      <button data-p="world">Sound &amp; looks</button>
+      <button data-p="alerts">Alerts</button>
+      <button data-p="diary">Diary</button>
+      <button data-p="badges">Badges</button>
+      <button data-p="sess">Sessions</button>
+    </nav>
+    <div class="pages">
+      <!-- CHARACTER -->
+      <div class="page on" id="p-char">
+        <h2>Size</h2>
+        <div class="sizes" id="sizes"></div>
+        <div class="row" style="border:1px solid var(--line);border-radius:12px;margin-top:12px">
+          <div class="txt"><div class="a">Grows with your bond</div><div class="b">Starts Tiny. Grows to Small as Friendly, Medium as Close friend, Max as Besties. You can always pick a smaller size.</div></div><div class="sw" data-k="grow"></div></div>
+        <div style="display:flex;align-items:center;gap:14px;margin-top:12px"><button class="btn sm" id="seeSizes">See sizes on my screen</button>
+          <span class="hint" style="margin:0">Puts all four on your taskbar for real. Click one to close.</span></div>
+        <h2>Who lives on your taskbar</h2>
+        <div class="chars" id="chars"></div>
+        <p class="hint">New characters are one small file in <code>characters/</code>. Ask Claude "make me a new buddy character" with an idea or a reference image.</p>
+        <h2>Colour</h2>
+        <div class="sw8" id="colors"></div>
+        <p class="hint">Recolours the selected character's body. Each character remembers its own colour.</p>
+      </div>
+
+      <!-- PERSONALITY -->
+      <div class="page" id="p-pers">
+        <h2>Language</h2>
+        <div class="seg" id="lang"></div>
+        <h2>Personality</h2>
+        <div class="play pers" id="pers"></div>
+        <h2>Playfulness</h2>
+        <div class="play" id="play"></div>
+        <h2>What it says</h2>
+        <div class="rows" id="talk"></div>
+        <h2>How it moves</h2>
+        <div class="rows">
+          <div class="row"><div class="txt"><div class="a">Walk speed</div><div class="b">From slow stroll to scuttle</div></div>
+            <input type="range" id="speed" min="0.5" max="2.5" step="0.1"><span class="val" id="speedV"></span></div>
+          <div class="row"><div class="txt"><div class="a">Falls asleep after</div><div class="b">Minutes with no sessions running</div></div>
+            <input type="range" id="sleep" min="1" max="30" step="1"><span class="val" id="sleepV"></span></div>
+        </div>
+        <h2>Reactions</h2>
+        <div class="rows" id="react"></div>
+      </div>
+
+      <!-- WHERE -->
+      <div class="page" id="p-where">
+        <h2>Where it lives</h2>
+        <div class="seg" id="homeSeg"><button data-h="all">All monitors</button><button data-h="one">One monitor</button></div>
+        <div class="mons" id="mons" style="margin-top:12px"></div>
+        <p class="hint">Click a screen to keep the buddy there. With "All monitors" it roams everywhere.</p>
+        <h2>When a game is open</h2>
+        <div class="games">
+          <div class="opt" data-g="hide"><div class="a">Hide completely</div><div class="b">Gone until the game closes. Nothing on any screen.</div></div>
+          <div class="opt" data-g="other_monitor"><div class="a">Wait on another monitor</div><div class="b">Sits quietly on a screen the game isn't on. No talking, no running, never crosses onto the game.</div></div>
+        </div>
+        <p class="hint">Games are detected automatically: full-screen apps, known games and anything in a game library folder.</p>
+      </div>
+
+      <!-- FRIENDS & BOND -->
+      <div class="page" id="p-friends">
+        <h2>Friends on screen</h2>
+        <div class="slots"><div class="top"><div class="k">Who joins your buddy <span id="frCount">NONE</span></div><button class="btn sm" id="frClear">Clear all</button></div>
+          <div class="minis" id="slots"></div></div>
+        <p class="hint">Tap a character to add it, tap again to send it home. Up to three friends. They greet each other, bump into each other and play tag (ghosts always chase the chompers). Only the main buddy talks about your sessions.</p>
+        <h2>Bond</h2>
+        <div class="rows">
+          <div class="row"><div class="txt"><div class="a">Remembers how you treat it</div><div class="b">Petting and attention make it happier and more cuddly. Throwing it around and making it angry make it wary for a while. Bad moods fade on their own.</div></div><div class="sw" data-k="bond"></div></div>
+        </div>
+        <div class="bond" id="bond" style="margin-top:12px"></div>
+        <div style="margin-top:12px"><button class="btn sm" id="bondReset">Reset all bonds</button></div>
+      </div>
+
+      <!-- SOUND & LOOKS -->
+      <div class="page" id="p-world">
+        <h2>Sound</h2>
+        <div class="rows">
+          <div class="row"><div class="txt"><div class="a">Sounds</div><div class="b">Tiny pixel blips for clicks, landings, chomps and alerts. Always muted while a game is open.</div></div><div class="sw" data-k="sound"></div></div>
+          <div class="row"><div class="txt"><div class="a">Volume</div><div class="b">Kept soft on purpose</div></div>
+            <input type="range" id="volume" min="0" max="100" step="5"><span class="val" id="volumeV"></span></div>
+          <div class="row"><div class="txt"><div class="a">Talking blips</div><div class="b">A little babble in its own voice when it says something</div></div><div class="sw" data-k="babble"></div></div>
+        </div>
+        <div class="sfx" id="sfx" style="margin-top:12px"></div>
+        <h2>Outfit</h2>
+        <div class="outfits" id="outfits"></div>
+        <div class="row" style="border:1px solid var(--line);border-radius:12px;margin-top:12px">
+          <div class="txt"><div class="a">Your birthday</div><div class="b">Party hat and a song that day</div></div>
+          <input class="inp" type="date" id="bday" style="width:170px">
+        </div>
+        <p class="hint">Seasonal: Santa hat in December, witch hat late October, party hat at New Year, a heart on Valentine's, a nightcap late at night.</p>
+        <h2>Weather &amp; time of day</h2>
+        <div class="rows">
+          <div class="row"><div class="txt"><div class="a">Live weather</div><div class="b">Scarf when it's cold, sunglasses on hot sunny days, umbrella in the rain, snowflakes. Only the city you type is sent to Open-Meteo (free, no account).</div></div><div class="sw" data-k="weather"></div></div>
+          <div class="row"><div class="txt"><div class="a">City</div><div class="b" id="cityNow">Not set</div></div>
+            <div class="field"><input class="inp" id="city" placeholder="e.g. Madrid" style="width:180px"><button class="btn sm" id="citySet">Set</button></div></div>
+          <div class="row"><div class="txt"><div class="a">Units</div><div class="b">For the temperature it mentions</div></div>
+            <div class="seg" id="units"><button data-u="C">°C</button><button data-u="F">°F</button></div></div>
+        </div>
+        <div class="wx" id="wx"></div>
+        <p class="hint">Time of day works without weather: it gets sleepy and puts on a nightcap late at night, and naps sooner.</p>
+      </div>
+
+      <!-- ALERTS -->
+      <div class="page" id="p-alerts">
+        <h2>Export &amp; render watcher</h2>
+        <div class="rows">
+          <div class="row"><div class="txt"><div class="a">Tell me when an export lands</div><div class="b">Watches the folders below. When a new video, audio, image or project file finishes writing, it celebrates and says its name.</div></div><div class="sw" data-k="export_watch"></div></div>
+          <div class="row"><div class="txt"><div class="a">Command-line renders</div><div class="b">Also tells you when a long ffmpeg or HandBrake job ends</div></div><div class="sw" data-k="proc_watch"></div></div>
+        </div>
+        <div id="folders" style="margin-top:12px"></div>
+        <button class="btn sm" id="addFolder" style="margin-top:4px">+ Add export folder</button>
+        <p class="hint">Point it at your Resolve / Premiere / CapCut render folders. It only looks at file names and sizes, never the contents.</p>
+        <h2>Reminders</h2>
+        <div class="field">
+          <input class="inp" id="remText" placeholder="What should it remind you about?" style="flex:1">
+          <input class="inp" id="remMin" type="number" min="1" max="600" value="15" style="width:80px"><span style="color:var(--muted)">min</span>
+          <button class="btn sm primary" id="remAdd">Remind me</button>
+        </div>
+        <div class="sess" id="remList" style="margin-top:12px"></div>
+        <p class="hint">Also from the buddy: right-click → Remind me. When it's time it runs to your screen, jumps and waves a red bubble. Click it to dismiss.</p>
+      </div>
+
+      <!-- SESSIONS -->
+      <div class="page" id="p-diary">
+        <div class="diary">
+          <div class="dlist" id="dlist"></div>
+          <div class="paper" id="paper"><p class="hint">No diary pages yet. Your buddy writes one for every day you spend together.</p></div>
+        </div>
+      </div>
+      <div class="page" id="p-badges">
+        <div class="bhead"><b id="bcount">0</b><span id="btotal">of 0 badges</span></div>
+        <div class="badges" id="badges"></div>
+      </div>
+      <div class="page" id="p-sess">
+        <h2>Claude connection</h2>
+        <div class="row" style="border:1px solid var(--line);border-radius:12px">
+          <div class="txt"><div class="a" id="cnA">Checking…</div><div class="b" id="cnB"></div></div>
+          <button class="btn sm" id="cnBtn" hidden>Connect</button></div>
+        <h2>Live Claude sessions</h2>
+        <div class="sess" id="sessList"></div>
+        <p class="hint">Fed by Claude hooks. Sessions drop off two days after they end.</p>
+      </div>
+    </div>
+  </section>
+</div>
+<div class="saved" id="saved">SAVED</div>
+
+<script>
+let S = null, cfg = null, chars = {}, frameT = 0;
+const $ = id => document.getElementById(id);
+const api = () => window.pywebview.api;
+
+const PLAY = [
+  {t:"Quiet", d:"Only reacts to sessions and touch. Never talks on its own."},
+  {t:"Calm", d:"A little stretch or a look around every few minutes."},
+  {t:"Playful", d:"Jokes, dances, chases your cursor now and then."},
+  {t:"Chaotic", d:"Zoomies. Constant antics. You asked for it."},
+];
+const PERS = [
+  ["curious","Curious","Explores. Climbs onto your windows to look around."],
+  ["shy","Shy","Hides behind your windows and peeks out. Gets bashful fast."],
+  ["lazy","Lazy","Naps on top of windows. Slow. Sleeps early."],
+  ["hyper","Hyper","Zoomies, parkour onto windows, trips over itself."],
+  ["chatty","Chatty","Jokes, songs, running commentary on your sessions."],
+];
+const SWATCH = ["#D97757","#E5484D","#F2C14E","#7CC56B","#5EE6C1","#4FA3F7","#B9A6FF","#E86AA6","#F4F1EC","#3A3A40"];
+const TALK = [
+  ["updates","Session updates","\"STEREN is done\", \"motion-picker needs you\", long-wait reminders"],
+  ["jokes","Jokes","Drops a joke now and then (depends on playfulness)"],
+  ["thoughts","Thinks out loud","Random thoughts, questions, silly facts and little scenes. Notices the time, the weather, your app and your friendship. Rarely says the same thing twice"],
+  ["greetings","Welcome back","Greets you when you return and says what finished while you were away"],
+  ["presence","Notices when you're away","Stop using the mouse and keyboard and it asks \"hello?\", then goes looking for you. Quiet while you watch something full screen"],
+  ["power_greet","Hello and goodbye","Good morning when the PC starts, waves goodbye when you shut down, naps when the PC sleeps, says bye when you lock"],
+  ["windows","Uses your windows","Climbs on top of app windows and hides behind them to peek out"],
+  ["bubbles","Status bubbles","\"3 working\" badge and green done bubbles"],
+];
+const REACT = [
+  ["reactions","Touch reactions","Pokes, angry when spammed, shy when stared at, petting"],
+  ["eyes_follow","Eyes follow cursor","It watches what you do"],
+  ["alert_runs_to_cursor","Run to me when needed","When a session asks something, it runs to the screen your mouse is on"],
+];
+
+function save(patch){
+  Object.assign(cfg, patch);
+  api().set_config(patch);
+  const s = $("saved"); s.classList.add("show"); clearTimeout(s._t); s._t = setTimeout(()=>s.classList.remove("show"), 900);
+  paint();
+}
+
+/* ---------- pixel drawing (same JSON the desktop buddy uses) */
+const FALL = {walk_a:"stand",walk_b:"stand",type_a:"stand",type_b:"stand",wave_a:"arms_up",wave_b:"stand",arms_up:"stand",sit:"stand"};
+function eff(k){ const ch = chars[k]; const c = (cfg && cfg.colors || {})[k];
+  return (ch && c) ? Object.assign({}, ch, {palette: Object.assign({}, ch.palette, {B: c})}) : ch; }
+function pose(ch, name){ while(!ch.poses[name]) name = FALL[name] || "stand"; return ch.poses[name]; }
+function drawChar(ctx, ch, poseName, px, ox, oy, eyes="open", look=0){
+  const p = pose(ch, poseName), pal = ch.palette;
+  p.rows.forEach((row, r) => [...row].forEach((k, c) => {
+    if (k === ".") return;
+    ctx.fillStyle = pal[k] || pal.B; ctx.fillRect(ox + c*px, oy + r*px, px, px);
+  }));
+  ctx.fillStyle = pal.E || "#1B1B1B";
+  const eh = ch.eye_h || 2, dy = p.eye_dy || 0;
+  ch.eyes.forEach(([ex, ey]) => {
+    const cells = eyes === "closed" ? [eh-1] : [...Array(eh).keys()];
+    cells.forEach(i => ctx.fillRect(ox + (ex+look)*px, oy + (ey+dy+i)*px, px, px));
+  });
+}
+function fitCanvas(cv){ const r = cv.getBoundingClientRect(); const d = devicePixelRatio||1;
+  if (cv.width !== Math.round(r.width*d)) { cv.width = Math.round(r.width*d); cv.height = Math.round(r.height*d); } return d; }
+
+/* stage: the selected buddy walks back and forth on a tiny taskbar */
+let sx = 60, sdir = 1, pauseUntil = 0;
+function stageLoop(t){
+  const cv = $("stage"), ctx = cv.getContext("2d"), d = fitCanvas(cv);
+  ctx.clearRect(0,0,cv.width,cv.height);
+  const ch = eff(cfg?.character);
+  if (ch){
+    const px = 6*d, w = ch.w*px, h = ch.h*px, floor = cv.height - 26*d;
+    const now = t/1000;
+    let p = "stand", eyes = "open", look = 0, hop = 0;
+    const a = S?.counts?.asking || 0, wk = S?.counts?.working || 0;
+    if (a){ p = "arms_up"; hop = Math.abs(Math.sin(now*6))*18*d; }
+    else if (now < pauseUntil){ p = wk ? (Math.floor(now*7)%2 ? "type_a" : "type_b") : "stand"; }
+    else {
+      sx += sdir * (wk ? 2.2 : 1.1) * d;
+      p = Math.floor(now*8)%2 ? "walk_a" : "walk_b"; look = sdir;
+      if (sx > cv.width - w - 30*d){ sdir = -1; pauseUntil = now + 1.5; }
+      if (sx < 30*d){ sdir = 1; pauseUntil = now + 1.5; }
+    }
+    if (Math.floor(now*10) % 41 === 0) eyes = "closed";
+    drawChar(ctx, ch, p, px, Math.round(sx), Math.round(floor - h - hop), eyes, look);
+  }
+  // character cards idle animation
+  document.querySelectorAll(".char canvas").forEach(c => {
+    const k = c.dataset.k, ch2 = eff(k); if (!ch2) return;
+    const x = c.getContext("2d"), dd = fitCanvas(c);
+    x.clearRect(0,0,c.width,c.height);
+    const px2 = Math.floor(Math.min(c.width/(ch2.w+4), c.height/(ch2.h+2)));
+    const hov = c.parentElement.matches(":hover");
+    const pp = hov ? (Math.floor(t/120)%2 ? "arms_up" : "stand") : "stand";
+    const blink = Math.floor(t/100) % 37 === 0 ? "closed" : "open";
+    drawChar(x, ch2, pp, px2, Math.round((c.width - ch2.w*px2)/2), Math.round(c.height - ch2.h*px2 - 4*dd), blink);
+  });
+  requestAnimationFrame(stageLoop);
+}
+
+/* ---------- paint UI from state */
+function paint(){
+  if (!cfg) return;
+  const ch = eff(cfg.character);
+  if (ch) document.documentElement.style.setProperty("--accent", ch.palette.B);
+  $("cname").textContent = ch ? ch.name : "—";
+  // characters
+  $("chars").querySelectorAll(".char[data-k]").forEach(el => el.classList.toggle("on", el.dataset.k === cfg.character));
+  paintSizes();
+  // language
+  $("lang").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.l === cfg.language));
+  $("play").querySelectorAll("button").forEach((b,i) => b.classList.toggle("on", i === +cfg.playfulness));
+  $("pers").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.k === (cfg.personality || "curious")));
+  const cur = (cfg.colors || {})[cfg.character];
+  $("colors").querySelectorAll("button[data-c]").forEach(b => b.classList.toggle("on", (b.dataset.c || null) === (cur || null) || (!cur && b.dataset.c === "")));
+  $("colPick").value = cur || (chars[cfg.character] ? chars[cfg.character].palette.B : "#D97757");
+  document.querySelectorAll(".sw[data-k]").forEach(s => s.classList.toggle("on", !!cfg[s.dataset.k]));
+  $("speed").value = cfg.speed; $("speedV").textContent = (+cfg.speed).toFixed(1) + "×";
+  $("sleep").value = cfg.sleep_after_min; $("sleepV").textContent = cfg.sleep_after_min + " min";
+  // where
+  const all = String(cfg.home) === "all";
+  $("homeSeg").querySelectorAll("button").forEach(b => b.classList.toggle("on", (b.dataset.h === "all") === all));
+  $("mons").querySelectorAll(".mon").forEach(m => m.classList.toggle("on", all || m.dataset.i === String(cfg.home)));
+  document.querySelectorAll(".opt[data-g]").forEach(o => o.classList.toggle("on", o.dataset.g === cfg.game_mode));
+  paintNew();
+}
+
+function paintLive(){
+  if (!S) return;
+  $("nAsk").textContent = S.counts.asking; $("nWork").textContent = S.counts.working; $("nDone").textContent = S.counts.done;
+  $("runBtn").textContent = S.running ? "Stop buddy" : "Start buddy";
+  $("runBtn").classList.toggle("primary", !S.running);
+  $("autostart").classList.toggle("on", S.autostart);
+  const bd = S.bond;
+  $("sbond").style.display = (bd && cfg.bond !== false) ? "" : "none";
+  if (bd){
+    const sc = Math.round(bd.score || 0), col = LVCOL[bd.level] || "var(--muted)";
+    $("sbLv").textContent = bd.name || bd.level; $("sbLv").style.color = col;
+    const bar = $("sbBar"); bar.style.left = "0%"; bar.style.width = Math.max(0, Math.min(100, sc)) + "%"; bar.style.background = col;
+    const SZ = {3:"Tiny",4:"Small",5:"Medium",6:"Max"};
+    $("sbNext").innerHTML = bd.level === "wary" ? `<span style="color:var(--red)">Wary of you.</span> Be gentle and it forgives you.`
+      : bd.next ? `${bd.need} more to <b>${bd.next}</b>${bd.next_size > bd.size ? ` · grows to ${SZ[bd.next_size]}` : ""}` : `Besties. Fully grown.`;
+    $("sbSt").textContent = `${bd.pets||0} pets · ${bd.throws||0} throws · ${bd.days||0} day${bd.days==1?"":"s"} together`;
+    paintLadder(bd);
+    if (S._sz !== bd.size){ S._sz = bd.size; paintSizes(); }
+  }
+  const a = S.counts.asking, w = S.counts.working;
+  $("mood").textContent = !S.running ? "Not running" : a ? `Waving at you: ${a} session${a>1?"s":""} need${a>1?"":"s"} you`
+     : w ? `Busy watching ${w} session${w>1?"s":""} work` : "Wandering, nothing running";
+  const col = {asking:"var(--red)", working:"var(--accent)", done:"var(--green)", stale:"var(--dim)"};
+  const L = $("sessList");
+  L.innerHTML = S.sessions.length ? S.sessions.map(s => `
+    <div class="s"><span class="dot" style="background:${col[s.state]||"var(--dim)"}"></span>
+      <div style="min-width:0"><div class="a">${esc(s.title || clean(s.label) || s.folder || "session")}</div><div class="b">${esc(s.folder||"")} · ${ago(s.age)}</div></div>
+      <span class="st" style="color:${col[s.state]||"var(--dim)"}">${s.state === "asking" ? "needs you" : s.state}</span></div>`).join("")
+    : `<div class="empty">No sessions yet. Start a Claude chat and it shows up here.</div>`;
+}
+const clean = t => String(t||"").replace(/<[^>]*>[^<]*(<\/[^>]*>)?/g," ").replace(/\s+/g," ").trim();
+const esc = t => String(t).replace(/[&<>"]/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]));
+const ago = s => s < 60 ? `${Math.round(s)} s ago` : s < 3600 ? `${Math.round(s/60)} min ago` : `${(s/3600).toFixed(1)} h ago`;
+
+function build(){
+  // characters
+  const C = $("chars"); C.innerHTML = "";
+  Object.entries(chars).forEach(([k, ch]) => {
+    const el = document.createElement("div"); el.className = "char"; el.dataset.k = k;
+    const tr = (S.traits || {})[k] || {};
+    el.innerHTML = `<canvas data-k="${k}"></canvas><div class="cn">${esc(ch.name)}</div>${tr.tag ? `<div class="ct">${esc(tr.tag)}</div>` : ""}`;
+    el.onclick = () => save(tr.personality ? {character: k, personality: tr.personality} : {character: k}); C.appendChild(el);
+  });
+  const nw = document.createElement("div"); nw.className = "char new";
+  nw.innerHTML = `<b>+</b>Ask Claude for<br>a new character`; C.appendChild(nw);
+  // language
+  $("lang").innerHTML = Object.entries(S.languages).map(([k,n]) => `<button data-l="${k}">${esc(n)}</button>`).join("");
+  $("lang").querySelectorAll("button").forEach(b => b.onclick = () => save({language: b.dataset.l}));
+  // playfulness
+  $("play").innerHTML = PLAY.map((p,i) => `<button><div class="t">${p.t} <span class="dots">${"■".repeat(i)}${"□".repeat(3-i)}</span></div><div class="d">${p.d}</div></button>`).join("");
+  $("play").querySelectorAll("button").forEach((b,i) => b.onclick = () => save({playfulness: i}));
+  // personality
+  $("pers").innerHTML = PERS.map(([k,t,d]) => `<button data-k="${k}"><div class="t">${t}</div><div class="d">${d}</div></button>`).join("");
+  $("pers").querySelectorAll("button").forEach(b => b.onclick = () => save({personality: b.dataset.k}));
+  // colours
+  const setCol = c => { const all = Object.assign({}, cfg.colors || {}); if (c) all[cfg.character] = c; else delete all[cfg.character]; save({colors: all}); };
+  $("colors").innerHTML = `<button class="def" data-c="">ORIGINAL</button>` + SWATCH.map(c => `<button data-c="${c}" style="background:${c}"></button>`).join("") + `<input type="color" id="colPick" title="Any colour">`;
+  $("colors").querySelectorAll("button[data-c]").forEach(b => b.onclick = () => setCol(b.dataset.c));
+  $("colPick").onchange = e => setCol(e.target.value.toUpperCase());
+  // toggles
+  const rows = (list) => list.map(([k,a,b]) => `<div class="row"><div class="txt"><div class="a">${a}</div><div class="b">${b}</div></div><div class="sw" data-k="${k}"></div></div>`).join("");
+  $("talk").innerHTML = rows(TALK); $("react").innerHTML = rows(REACT);
+  document.querySelectorAll(".sw[data-k]").forEach(s => s.onclick = () => save({[s.dataset.k]: !cfg[s.dataset.k]}));
+  // sliders
+  [["speed","speed",v=>+(+v).toFixed(1)],["sleep","sleep_after_min",v=>parseInt(v)]].forEach(([id,key,fn]) => {
+    $(id).oninput = e => { cfg[key] = fn(e.target.value); paint(); };
+    $(id).onchange = e => save({[key]: fn(e.target.value)});
+  });
+  drawMons();
+  $("homeSeg").querySelectorAll("button").forEach(b => b.onclick = () => save({home: b.dataset.h === "all" ? "all" : (String(cfg.home) === "all" ? "1" : cfg.home)}));
+  buildRest();
+  buildNew();
+  buildSizes();
+}
+function drawMons(){
+  const M = $("mons"), mons = S.monitors;
+  if (!M.clientWidth) return;
+  const minX = Math.min(...mons.map(m=>m.l)), maxX = Math.max(...mons.map(m=>m.r));
+  const minY = Math.min(...mons.map(m=>m.t)), maxY = Math.max(...mons.map(m=>m.bottom));
+  const W = M.clientWidth - 40, H = 190 - 40, k = Math.min(W/(maxX-minX), H/(maxY-minY));
+  const offX = 20 + (W - (maxX-minX)*k)/2, offY = 20 + (H - (maxY-minY)*k)/2;
+  M.innerHTML = mons.map((m,i) => `<div class="mon" data-i="${i+1}" style="left:${offX+(m.l-minX)*k+3}px;top:${offY+(m.t-minY)*k+3}px;width:${(m.r-m.l)*k-6}px;height:${(m.bottom-m.t)*k-6}px">
+      <span class="lab">${i+1} · ${m.r-m.l}×${m.bottom-m.t}</span><span class="tiny"></span><div class="bar"></div></div>`).join("");
+  M.querySelectorAll(".mon").forEach(m => m.onclick = () => save({home: m.dataset.i}));
+  paint();
+}
+/* ---------- diary */
+function niceDate(k){ const d = new Date(k + "T12:00:00"); const t = new Date(); const y = new Date(Date.now() - 864e5);
+  const same = (a,b) => a.toDateString() === b.toDateString();
+  return same(d,t) ? "Today" : same(d,y) ? "Yesterday" : d.toLocaleDateString(undefined, {weekday:"short", month:"short", day:"numeric"}); }
+function hm(m){ m = Math.round(m||0); return m >= 60 ? `${Math.floor(m/60)}h ${m%60}m` : `${m}m`; }
+async function loadDiary(pick){
+  const days = await api().diary_days();
+  const L = $("dlist");
+  if (!days.length){ L.innerHTML = ""; return; }
+  L.innerHTML = days.map(d => `<button data-d="${d.date}"><span class="dd">${niceDate(d.date)}</span><span class="ds">${hm(d.active)} · ${d.pets} pets</span></button>`).join("");
+  L.querySelectorAll("button").forEach(b => b.onclick = () => showPage(b.dataset.d));
+  showPage(pick || S._diary || days[0].date);
+}
+async function showPage(k){
+  S._diary = k;
+  $("dlist").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.d === k));
+  const pg = await api().diary(k);
+  if (!pg){ $("paper").innerHTML = `<p class="hint">Nothing written for this day.</p>`; return; }
+  const d = pg.day, stat = (v, l, c) => `<div><b style="color:${c}">${v}</b><span>${l}</span></div>`;
+  $("paper").innerHTML = `<canvas class="me"></canvas>
+    <div class="daystats">${stat(hm(d.active_min), "at the PC", "var(--accent)")}${stat(d.pets||0, "pets", "#E86AA6")}${stat(d.throws||0, "throws", "var(--amber)")}${stat(d.feeds||0, "snacks", "var(--green)")}${stat(d.fetches||0, "fetches", "#4FA3F7")}</div>
+    <h3>${esc(pg.title)}</h3><div class="when">${niceDate(k)} · ${k}</div>
+    ${pg.paras.map(p => `<p class="t">${esc(p.join(" "))}</p>`).join("")}
+    <div class="sign">${esc(pg.sign)}</div>`;
+  const cv = $("paper").querySelector("canvas.me"), ch = eff(pg.char);
+  if (cv && ch){ const x = cv.getContext("2d"), dp = fitCanvas(cv); const px = Math.max(2, Math.floor(Math.min(cv.width/ch.w, cv.height/ch.h)*0.8));
+    drawChar(x, ch, "sit", px, Math.round((cv.width-ch.w*px)/2), cv.height-ch.h*px, "happy"); }
+}
+/* ---------- badges */
+async function loadBadges(){
+  const list = await api().achievements();
+  const got = list.filter(a => a.done).length;
+  $("bcount").textContent = got; $("btotal").textContent = `of ${list.length} badges`;
+  list.sort((a,b) => (b.done - a.done) || (b.have/b.goal - a.have/a.goal));
+  $("badges").innerHTML = list.map(a => `<div class="badge ${a.done ? "got" : ""}">
+    <div class="ic">${a.icon}</div><div class="bn">${esc(a.name)}</div><div class="bd">${esc(a.desc)}</div>
+    ${a.done ? `<div class="bw">✓ ${a.when || ""}</div>` : `<div class="bar"><i style="width:${Math.round(100*a.have/a.goal)}%"></i></div><div class="bw">${a.have} / ${a.goal}</div>`}
+  </div>`).join("");
+}
+
+function buildRest(){
+  document.querySelectorAll(".opt[data-g]").forEach(o => o.onclick = () => save({game_mode: o.dataset.g}));
+  // tabs
+  $("tabs").querySelectorAll("button").forEach(b => b.onclick = () => {
+    $("tabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b));
+    document.querySelectorAll(".page").forEach(p => p.classList.toggle("on", p.id === "p-" + b.dataset.p));
+    if (b.dataset.p === "where") drawMons();
+    if (b.dataset.p === "friends") { loadBond(); paintNew(); }
+    if (b.dataset.p === "alerts") loadRems();
+    if (b.dataset.p === "diary") loadDiary();
+    if (b.dataset.p === "badges") loadBadges();
+  });
+  $("runBtn").onclick = async () => { await api()[S.running ? "stop_buddy" : "start_buddy"](); setTimeout(refresh, 700); };
+  $("napBtn").onclick = () => api().nap(3600);
+  $("autostart").onclick = async () => { S.autostart = await api().set_autostart(!S.autostart); paintLive(); };
+}
+
+/* ---------- growth ladder in the sidebar */
+function paintLadder(bd){
+  const L = $("ladder"), steps = [["neutral","New",3],["friendly","Friendly",4],["close","Close",5],["besties","Besties",6]];
+  const order = ["wary","neutral","friendly","close","besties"], at = Math.max(1, order.indexOf(bd.level));
+  if (!L.children.length) L.innerHTML = steps.map(([k,t]) => `<div data-k="${k}"><canvas></canvas><span class="l">${t}</span></div>`).join("");
+  const ch = eff(cfg.character);
+  [...L.children].forEach((el, i) => {
+    const lvl = order.indexOf(el.dataset.k);
+    el.classList.toggle("got", lvl <= at); el.classList.toggle("cur", lvl === at);
+    const c = el.querySelector("canvas"); if (!ch) return;
+    const x = c.getContext("2d"), d = fitCanvas(c); x.clearRect(0,0,c.width,c.height);
+    const px = Math.max(1, Math.floor(steps[i][2] * d * 0.42));
+    drawChar(x, ch, "stand", px, Math.round((c.width - ch.w*px)/2), Math.round(c.height - ch.h*px));
+  });
+}
+
+/* ---------- size steps (pixel scale; the buddy also caps it to ~10% of the smallest screen) */
+const SIZES = [[3,"Tiny"],[4,"Small"],[5,"Medium"],[6,"Max"]];
+function sizeCap(ch){ const h = Math.min(...(S.monitors||[{t:0,bottom:1080}]).map(m => m.bottom - m.t)); return Math.max(3, Math.floor(h*0.10/ch.h)); }
+function buildSizes(){
+  $("sizes").innerHTML = SIZES.map(([v,t]) => `<button data-v="${v}"><canvas></canvas><span class="t">${t}</span><span class="d"></span></button>`).join("");
+  $("sizes").querySelectorAll("button").forEach(b => b.onclick = () => { if (!b.classList.contains("locked")) save({scale: +b.dataset.v}); });
+  $("seeSizes").onclick = () => api().show_sizes();
+}
+function paintSizes(){
+  const ch = eff(cfg.character); if (!ch || !$("sizes").children.length) return;
+  const grown = (cfg.grow !== false && cfg.bond !== false && S.bond) ? S.bond.size : 6;
+  const cap = Math.min(sizeCap(ch), grown), cur = Math.max(3, Math.min(+cfg.scale, 6, cap));
+  const UNLOCK = {4:"Friendly", 5:"Close friend", 6:"Besties"};
+  const btns = [...$("sizes").querySelectorAll("button")];
+  const effs = btns.map(b => Math.min(+b.dataset.v, cap));
+  const pick = effs.indexOf(effs.reduce((a, e) => Math.abs(e - cur) < Math.abs(a - cur) ? e : a, effs[0]));
+  btns.forEach((b, i) => {
+    const v = +b.dataset.v, locked = v > grown;
+    b.classList.toggle("on", i === pick); b.classList.toggle("locked", locked);
+    b.querySelector(".d").innerHTML = locked ? `<span class="lock">🔒 at ${UNLOCK[v]}</span>` : `${ch.h*v} px tall`;
+    const c = b.querySelector("canvas"), x = c.getContext("2d"), d = fitCanvas(c); x.clearRect(0,0,c.width,c.height);
+    const px = Math.max(1, Math.floor(v * d * 0.7));
+    drawChar(x, ch, "stand", px, Math.round((c.width - ch.w*px)/2), Math.round(c.height - ch.h*px - 2*d));
+  });
+}
+
+/* ---------- friends, sound, looks, alerts */
+const OUTFITS = [["auto","Seasonal"],["none","None"],["santa","Santa hat"],["witch","Witch hat"],["party","Party hat"],["crown","Crown"],["cap","Black cap"],["heart","Heart"]];
+const SFX = [["signature","Its voice"],["talk","Talking"],["pop","Poke"],["boing","Boing"],["thud","Landing"],["hearts","Pet"],["done","Session done"],["alert","Needs you"],["reminder","Reminder"],["angry","Angry"]];
+const LVCOL = {wary:"var(--red)", neutral:"var(--muted)", friendly:"var(--accent)", close:"var(--amber)", besties:"var(--green)"};
+let BOND = {}, REMS = [];
+function miniDraw(c, k){
+  const ch = eff(k); if (!ch) return;
+  const x = c.getContext("2d"), d = fitCanvas(c); x.clearRect(0,0,c.width,c.height);
+  const px = Math.max(1, Math.floor(Math.min(c.width/(ch.w+2), c.height/(ch.h+2))));
+  drawChar(x, ch, "stand", px, Math.round((c.width-ch.w*px)/2), Math.round((c.height-ch.h*px)/2));
+}
+function buildNew(){
+  // friends: one grid, tap to toggle, up to 3
+  $("slots").innerHTML = Object.keys(chars).map(k => `<div class="mini" data-k="${k}" title="${esc(chars[k].name)}"><canvas></canvas><span class="no"></span></div>`).join("");
+  $("slots").querySelectorAll(".mini").forEach(m => m.onclick = () => {
+    const k = m.dataset.k; if (k === cfg.character) return;
+    let fr = (cfg.friends || []).filter(x => x !== cfg.character);
+    if (fr.includes(k)) fr = fr.filter(x => x !== k);
+    else if (fr.length < 3) fr.push(k);
+    else return;
+    save({friends: fr});
+  });
+  $("frClear").onclick = () => save({friends: []});
+  $("bondReset").onclick = async () => { await api().reset_bond(null); loadBond(); };
+  // sound
+  $("sfx").innerHTML = SFX.map(([k,t]) => `<button data-x="${k}">▶ ${t}</button>`).join("");
+  $("sfx").querySelectorAll("button").forEach(b => b.onclick = () => api().preview_sound(b.dataset.x, cfg.character));
+  $("volume").oninput = e => { cfg.volume = +e.target.value; paint(); };
+  $("volume").onchange = e => { save({volume: +e.target.value}); api().preview_sound("pop", cfg.character); };
+  // outfits
+  $("outfits").innerHTML = OUTFITS.map(([k,t]) => `<button data-o="${k}">${t}</button>`).join("");
+  $("outfits").querySelectorAll("button").forEach(b => b.onclick = () => save({outfit: b.dataset.o}));
+  $("bday").onchange = e => save({birthday: e.target.value});
+  // weather
+  const setCity = async () => {
+    const q = $("city").value.trim(); if (!q) return;
+    $("cityNow").textContent = "Looking up…";
+    const g = await api().geocode(q);
+    if (!g) { $("cityNow").textContent = "Couldn't find that city"; return; }
+    save({city: `${g.name}${g.country ? ", " + g.country : ""}`, lat: g.lat, lon: g.lon, weather: true});
+    $("city").value = ""; loadWx();
+  };
+  $("citySet").onclick = setCity; $("city").onkeydown = e => { if (e.key === "Enter") setCity(); };
+  $("units").querySelectorAll("button").forEach(b => b.onclick = () => { save({units: b.dataset.u}); loadWx(); });
+  // alerts
+  $("addFolder").onclick = async () => {
+    const f = await api().pick_folder(); if (!f) return;
+    const list = [...(cfg.export_folders||[])]; if (!list.includes(f)) list.push(f); save({export_folders: list});
+  };
+  const addRem = async () => { await api().add_reminder(Math.max(1, +$("remMin").value || 15), $("remText").value.trim()); $("remText").value = ""; loadRems(); };
+  $("remAdd").onclick = addRem; $("remText").onkeydown = e => { if (e.key === "Enter") addRem(); };
+  loadBond(); loadRems(); loadWx();
+}
+function paintNew(){
+  const fr = (cfg.friends || []).filter(x => x !== cfg.character);
+  document.querySelectorAll("#slots .mini").forEach(m => {
+    const k = m.dataset.k, i = fr.indexOf(k);
+    m.classList.toggle("on", i >= 0); m.classList.toggle("me", k === cfg.character);
+    m.classList.toggle("full", i < 0 && fr.length >= 3 && k !== cfg.character);
+    m.querySelector(".no").textContent = i >= 0 ? i + 1 : "";
+    m.title = k === cfg.character ? "This is your buddy" : chars[k].name;
+    miniDraw(m.querySelector("canvas"), k); });
+  $("frCount").textContent = fr.length ? `${fr.length} / 3` : "NONE";
+  $("volume").value = cfg.volume ?? 60; $("volumeV").textContent = (cfg.volume ?? 60) + "%";
+  $("outfits").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.o === (cfg.outfit || "auto")));
+  if (cfg.birthday && document.activeElement !== $("bday")) $("bday").value = cfg.birthday;
+  $("cityNow").textContent = cfg.city || "Not set";
+  $("units").querySelectorAll("button").forEach(b => b.classList.toggle("on", b.dataset.u === (cfg.units || "C")));
+  $("folders").innerHTML = (cfg.export_folders||[]).map((f,i) => `<span class="pill">${esc(f)}<button data-rm="${i}" title="Remove">×</button></span>`).join("");
+  $("folders").querySelectorAll("[data-rm]").forEach(b => b.onclick = () => { const l = [...cfg.export_folders]; l.splice(+b.dataset.rm,1); save({export_folders: l}); });
+  paintBond();
+}
+async function loadBond(){ BOND = await api().get_bond() || {}; paintBond(); }
+function paintBond(){
+  const ks = Object.keys(BOND).filter(k => chars[k]);
+  $("bond").innerHTML = ks.length ? ks.map(k => { const r = BOND[k], sc = Math.round(r.score||0);
+    const left = sc < 0 ? 50 + sc/2 : 50, w = Math.abs(sc)/2;
+    return `<div class="bc"><canvas data-k="${k}"></canvas><div><div class="n">${esc(chars[k].name)}</div>
+      <div class="lv" style="color:${LVCOL[r.level]}">${{wary:"Wary",neutral:"New friend",friendly:"Friendly",close:"Close friend",besties:"Besties"}[r.level]} · ${sc > 0 ? "+" : ""}${sc}</div>
+      <div class="meter"><i style="left:${left}%;width:${w}%;background:${LVCOL[r.level]}"></i></div>
+      <div class="st">${r.pets||0} pets · ${r.pokes||0} pokes · ${r.throws||0} throws<br>${r.days||0} day${r.days==1?"":"s"} together</div></div></div>`; }).join("")
+    : `<div class="hint" style="margin:0">Nothing yet. Pet your buddy (rub the cursor over it) and it starts to remember you.</div>`;
+  $("bond").querySelectorAll("canvas").forEach(c => miniDraw(c, c.dataset.k));
+}
+async function loadRems(){
+  REMS = await api().reminders() || [];
+  $("remList").innerHTML = REMS.length ? REMS.map(r => `<div class="s"><span class="dot" style="background:var(--red)"></span>
+     <div style="min-width:0"><div class="a">${esc(r.text || "Reminder")}</div><div class="b">in ${Math.ceil(r.left/60)} min</div></div>
+     <button class="btn sm" data-cancel="${r.id}">Cancel</button></div>`).join("") : `<div class="empty" style="padding:22px">No reminders set.</div>`;
+  $("remList").querySelectorAll("[data-cancel]").forEach(b => b.onclick = async () => { await api().cancel_reminder(+b.dataset.cancel); loadRems(); });
+}
+async function loadWx(){
+  if (!cfg.weather || !cfg.lat) { $("wx").textContent = ""; return; }
+  $("wx").textContent = "Checking the weather…";
+  const w = await api().weather_now();
+  if (!w) { $("wx").textContent = "Weather unavailable right now"; return; }
+  const t = cfg.units === "F" ? Math.round(w.temp*9/5+32) + "°F" : Math.round(w.temp) + "°C";
+  const wear = w.kind === "rain" || w.kind === "storm" ? "umbrella out" : w.kind === "snow" ? "scarf + snowflakes" : w.temp <= 8 ? "scarf on" : (w.temp >= 28 && w.kind === "clear") ? "sunglasses on" : "nothing extra";
+  $("wx").textContent = `Now in ${cfg.city}: ${t}, ${w.kind} · buddy: ${wear}`;
+}
+
+async function refresh(){ S = await api().live(); paintLive(); }
+/* ---------- connect to Claude */
+async function loadConn(){
+  const st = await api().connect_status();
+  const show = st.claude && !st.connected && !st.error;
+  $("sbConn").hidden = !show;
+  const A = $("cnA"), B = $("cnB"), btn = $("cnBtn");
+  btn.hidden = false;
+  if (st.error){ A.textContent = "Can't read your Claude settings"; B.textContent = "Your settings.json has an error, so Buddy won't touch it. Fix it in Claude, then try again."; btn.hidden = true; }
+  else if (!st.claude){ A.textContent = "Claude Code not found"; B.textContent = "Buddy still works as a pet. Install Claude Code, then come back here to connect."; btn.hidden = true; }
+  else if (st.connected){ A.textContent = "Connected ✓"; B.textContent = "Buddy sees your sessions. Disconnect removes only Buddy's lines from your Claude settings."; btn.textContent = "Disconnect"; btn.dataset.k = "off"; }
+  else { A.textContent = "Not connected"; B.textContent = "Buddy adds a small hook to your Claude settings (a backup is saved first). You can disconnect any time."; btn.textContent = "Connect"; btn.dataset.k = "on"; }
+}
+async function doConnect(on){
+  const r = on ? await api().connect_claude() : await api().disconnect_claude();
+  if (!r.ok) alert(r.why === "unreadable" ? "Your Claude settings file has an error, so Buddy didn't change it." : "Couldn't connect. Try again from the Sessions tab.");
+  loadConn();
+}
+
+window.addEventListener("pywebviewready", async () => {
+  const st = await api().get_state();
+  S = st; cfg = st.config; chars = st.characters;
+  build(); paint(); paintLive();
+  requestAnimationFrame(stageLoop);
+  setInterval(refresh, 2000);
+  loadConn();
+  $("sbConnBtn").onclick = () => doConnect(true);
+  $("cnBtn").onclick = () => doConnect($("cnBtn").dataset.k === "on");
+});
+</script>
+</body>
+</html>

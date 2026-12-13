@@ -1,0 +1,67 @@
+{
+  "name": "Pip (ghost)",
+  "palette": { "B": "#B9A6FF", "W": "#E9E3FF", "E": "#1B1B1B" },
+  "eyes": [[4, 3], [7, 3]],
+  "eye_h": 2,
+  "lines": {
+    "poke": ["boo!", "eep", "you can touch me??", "hi :)"],
+    "poke_busy": ["haunting {w} sessions", "busy boo"],
+    "angry": ["BOOOO >:(", "rude!!"],
+    "shy": ["...", "don't look at me", "hi?"],
+    "pet": ["<3", "floaty happy"],
+    "startle": ["!!", "who's there"],
+    "wait_game": ["boo-d luck"]
+  },
+  "poses": {
+    "stand": { "rows": [
+      "...BBBBBB...",
+      "..BWWBBBBB..",
+      ".BWBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BB.BBBB.BB.",
+      ".B...BB...B."] },
+    "walk_a": { "rows": [
+      "...BBBBBB...",
+      "..BWWBBBBB..",
+      ".BWBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      "..BB.BB.BB..",
+      "..B...B..B.."] },
+    "walk_b": { "rows": [
+      "...BBBBBB...",
+      "..BWWBBBBB..",
+      ".BWBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BB.BB.BB.B.",
+      ".B..B...B..."] },
+    "arms_up": { "rows": [
+      "...BBBBBB...",
+      "..BWWBBBBB..",
+      "BBWBBBBBBBBB",
+      "BBBBBBBBBBBB",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BB.BBBB.BB.",
+      ".B...BB...B."] },
+    "sit": { "eye_dy": 1, "rows": [
+      "............",
+      "...BBBBBB...",
+      "..BWWBBBBB..",
+      ".BWBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB.",
+      ".BBBBBBBBBB."] }
+  }
+}

@@ -1,0 +1,107 @@
+{
+ "name": "Ribbit (frog)",
+ "palette": {
+  "B": "#7CC56B",
+  "W": "#F4F1EC",
+  "D": "#3F7A3A",
+  "E": "#1B1B1B"
+ },
+ "eyes": [
+  [
+   3,
+   0
+  ],
+  [
+   8,
+   0
+  ]
+ ],
+ "eye_h": 2,
+ "poses": {
+  "stand": {
+   "rows": [
+    "..WWW..WWW..",
+    ".BWWWBBWWWB.",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBBBBB",
+    "BBBDDDDDDBBB",
+    ".BBBBBBBBBB.",
+    ".BB.BBBB.BB.",
+    "BB..B..B..BB"
+   ]
+  },
+  "walk_a": {
+   "rows": [
+    "..WWW..WWW..",
+    ".BWWWBBWWWB.",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBBBBB",
+    "BBBDDDDDDBBB",
+    ".BBBBBBBBBB.",
+    ".BB.BBBB.BB.",
+    ".B..B..B..B."
+   ]
+  },
+  "walk_b": {
+   "rows": [
+    "..WWW..WWW..",
+    ".BWWWBBWWWB.",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBBBBB",
+    "BBBDDDDDDBBB",
+    ".BBBBBBBBBB.",
+    ".BB.BBBB.BB.",
+    "BB...BB...BB"
+   ]
+  },
+  "arms_up": {
+   "rows": [
+    "..WWW..WWW..",
+    ".BWWWBBWWWB.",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBBBBB",
+    "BBBDDDDDDBBB",
+    ".BBBBBBBBBB.",
+    "B.BBBBBBBB.B",
+    "B..B....B..B"
+   ]
+  },
+  "dangle_a": {
+   "rows": [
+    "..WWW..WWW..",
+    ".BWWWBBWWWB.",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBBBBB",
+    "BBBDDDDDDBBB",
+    ".BBBBBBBBBB.",
+    "B.BBBBBBBB.B",
+    ".B..B..B..B."
+   ]
+  },
+  "dangle_b": {
+   "rows": [
+    "..WWW..WWW..",
+    ".BWWWBBWWWB.",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBBBBB",
+    "BBBDDDDDDBBB",
+    ".BBBBBBBBBB.",
+    "B.BBBBBBBB.B",
+    "BB...BB...BB"
+   ]
+  },
+  "sit": {
+   "eye_dy": 1,
+   "rows": [
+    "............",
+    "..WWW..WWW..",
+    ".BWWWBBWWWB.",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBBBBB",
+    "BBBDDDDDDBBB",
+    ".BBBBBBBBBB.",
+    ".BB.BBBB.BB."
+   ]
+  }
+ }
+}

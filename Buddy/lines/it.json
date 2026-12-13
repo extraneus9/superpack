@@ -1,0 +1,524 @@
+{
+ "language": "Italiano",
+ "poke": [
+  "ehi!",
+  "bip",
+  "mi fai il solletico",
+  "ciao :)",
+  "piano!",
+  "sì?",
+  "l'ho sentito"
+ ],
+ "poke_busy": [
+  "occupato! {w} in corso",
+  "sto lavorando!",
+  "shh, {w} attive",
+  "non ora, sta cuocendo"
+ ],
+ "angry": [
+  "BASTA >:(",
+  "che maleducato",
+  "me ne vado.",
+  "ora basta."
+ ],
+ "shy": [
+  "...ciao?",
+  "mi stai fissando",
+  "ho qualcosa in faccia?"
+ ],
+ "wave": [
+  "ti serve qualcosa?",
+  "ciaooo",
+  "sono qui"
+ ],
+ "pet": [
+  "<3",
+  "ihih",
+  "ancora, dai",
+  "giorno più bello di sempre"
+ ],
+ "startle": [
+  "!!",
+  "sono sveglio!",
+  "non dormivo"
+ ],
+ "yawn": [
+  "*sbadiglio*",
+  "*stiracchiata*"
+ ],
+ "ow": [
+  "ahi.",
+  "l'ho fatto apposta"
+ ],
+ "gotcha": [
+  "preso!",
+  "ti ho beccato",
+  "bu"
+ ],
+ "sing": [
+  "la la la",
+  "du du du"
+ ],
+ "look": [
+  "eh?",
+  "cos'era?"
+ ],
+ "zoomies": [
+  "A TUTTA",
+  "devo correre"
+ ],
+ "done": [
+  "{name} ha finito",
+  "fatto: {name}",
+  "{name} completato!"
+ ],
+ "asking": [
+  "{name} ha bisogno di te",
+  "{name} ha una domanda"
+ ],
+ "started": [
+  "nuova sessione: {name}",
+  "si parte: {name}"
+ ],
+ "waiting": [
+  "{name} aspetta da {m} min",
+  "ancora in attesa: {name} ({m} min)"
+ ],
+ "long_run": [
+  "{name} cuoce da {m} min",
+  "{name}: {m} min e oltre"
+ ],
+ "welcome": [
+  "bentornato!",
+  "sei tornato!"
+ ],
+ "welcome_done": [
+  "bentornato! {n} finite mentre eri via",
+  "sei tornato! {n} fatte"
+ ],
+ "jokes": [
+  "ho chiesto un hook all'IA. mi ha dato un amo.",
+  "il render è al 99%. da un'ora.",
+  "non sono pigro, sono in risparmio energetico.",
+  "Ctrl+Z è il mio linguaggio dell'amore.",
+  "finale_FINALE_v7_vero.mp4",
+  "oggi ho attraversato tre monitor. allenamento gambe.",
+  "l'IA ci ruberà il lavoro? io non ho neanche le mani.",
+  "un attimo, sto renderizzando la mia personalità",
+  "il cliente lo vuole più 'virale'. anch'io, amico.",
+  "le tue schede sono uno stile di vita",
+  "non ho bug. ho funzionalità con le zampe."
+ ],
+ "a_session": "una sessione",
+ "dizzy": [
+  "@_@",
+  "wow...",
+  "ancora! ancora!",
+  "vedo i suoni",
+  "dov'è il sopra?"
+ ],
+ "boo": [
+  "bu!",
+  "mi hai trovato!",
+  "non mi nascondevo"
+ ],
+ "hup": [
+  "op!",
+  "si sale",
+  "parkour!"
+ ],
+ "b_done": [
+  "fatto: {name}"
+ ],
+ "b_working": [
+  "{n} in corso"
+ ],
+ "b_need": [
+  "! {n} ti aspettano"
+ ],
+ "b_need1": [
+  "! {n} ti aspetta"
+ ],
+ "b_none": "ancora nessuna sessione",
+ "states": {
+  "asking": "domanda",
+  "working": "in corso",
+  "done": "fatto",
+  "stale": "ferma"
+ },
+ "wheee": [
+  "wiii!",
+  "sto volando!",
+  "aaaaa"
+ ],
+ "whoa": [
+  "ehi ehi",
+  "attento quassù!",
+  "non spingermi"
+ ],
+ "annoyed": [
+  "ehi. basta.",
+  "ancora una e...",
+  "ti avverto"
+ ],
+ "sulk": [
+  "hmpf.",
+  "non ti parlo",
+  "..."
+ ],
+ "forgive": [
+  "...va bene. amici?",
+  "ok ti perdono",
+  "sei fortunato che sono carino"
+ ],
+ "im_ok": [
+  "sto bene!",
+  "l'ho fatto apposta",
+  "nessuno ha visto"
+ ],
+ "boing": [
+  "boing!",
+  "op!",
+  "wiii"
+ ],
+ "flip": [
+  "capriola!",
+  "10 e lode",
+  "tadà!"
+ ],
+ "dodge": [
+  "mancato!",
+  "troppo lento",
+  "no"
+ ],
+ "spin": [
+  "wiiii",
+  "giro giro",
+  "gira e rigira"
+ ],
+ "faint": [
+  "x_x",
+  "*sviene*",
+  "troppo..."
+ ],
+ "giggle": [
+  "ihihih",
+  "smettila ih",
+  "solletico!"
+ ],
+ "blush": [
+  "oh",
+  "o-oh",
+  "*arrossisce*"
+ ],
+ "hide": [
+  "!",
+  "eek",
+  "non guardare"
+ ],
+ "bonk": [
+  "ahi",
+  "bonk",
+  "la mia testa"
+ ],
+ "bonk_ceil": [
+  "la mia testa!",
+  "bonk!",
+  "soffitto: 1, io: 0"
+ ],
+ "bonk_wall": [
+  "la mia faccia!",
+  "splat",
+  "ahi ahi ahi"
+ ],
+ "sick": [
+  "mi gira lo stomaco",
+  "basta lanci",
+  "il verde non mi dona"
+ ],
+ "nailed": [
+  "perfetto!",
+  "atterraggio da 10",
+  "10 e lode"
+ ],
+ "again": [
+  "ancora!",
+  "rifallo!"
+ ],
+ "nice_throw": [
+  "bel lancio!",
+  "atterraggio perfetto",
+  "perfetto!"
+ ],
+ "typing": [
+  "tic tac",
+  "vai vai vai",
+  "scrivi veloce!"
+ ],
+ "typing_long": [
+  "sei on fire!",
+  "la tastiera fuma",
+  "inarrestabile"
+ ],
+ "shake": [
+  "piano, piano",
+  "i miei occhi!",
+  "terremoto!"
+ ],
+ "app": [
+  "oh, {app}",
+  "ora di {app}?",
+  "ciao {app}"
+ ],
+ "app_edit": [
+  "si monta!",
+  "oh, {app}. si cucina",
+  "fallo bello"
+ ],
+ "app_chat": [
+  "a chi scriviamo?",
+  "salutali da parte mia",
+  "pettegolezzi?"
+ ],
+ "newwin": [
+  "oh, nuova finestra",
+  "cos'è quello?",
+  "una nuova!"
+ ],
+ "copy": [
+  "copiato!",
+  "ctrl+c, bene",
+  "fatto"
+ ],
+ "shot": [
+  "cheese!",
+  "hai preso il mio lato migliore?",
+  "sorridi"
+ ],
+ "caps": [
+  "PERCHÉ URLIAMO",
+  "BLOC MAIUSC ATTIVO",
+  "ABBASSA LA VOCE"
+ ],
+ "late": [
+  "è tardi... a letto?",
+  "vai a dormire, umano",
+  "il lavoro sarà qui domani"
+ ],
+ "morning": [
+  "buongiorno!",
+  "buongiorno! caffè?",
+  "sveglia!"
+ ],
+ "birthday": [
+  "buon compleanno!",
+  "è il tuo giorno!",
+  "festa!"
+ ],
+ "bond_up": [
+  "mi piaci di più!",
+  "siamo più amici",
+  "migliori amici?"
+ ],
+ "bond_down": [
+  "sono un po' diffidente...",
+  "sii gentile",
+  "hmph."
+ ],
+ "bump": [
+  "ahi!",
+  "attento!",
+  "scusa!"
+ ],
+ "come_here": [
+  "arrivo!",
+  "sto arrivando!",
+  "eccomi!"
+ ],
+ "export_done": [
+  "export finito: {name}",
+  "{name} è pronto!",
+  "render finito!"
+ ],
+ "proc_done": [
+  "{name} ha finito!",
+  "render finito!"
+ ],
+ "friend_hi": [
+  "ciao amico!",
+  "ehi!",
+  "yo!"
+ ],
+ "friend_hi_back": [
+  "ciao!",
+  "ehi, ciao!",
+  "yo!"
+ ],
+ "friend_startle": [
+  "wow!",
+  "tutto ok?!",
+  "ahi!"
+ ],
+ "missed_you": [
+  "mi sei mancato!",
+  "sei tornato!",
+  "evviva, tu!"
+ ],
+ "reminder": [
+  "promemoria!",
+  "è ora!",
+  "ehi, è ora!"
+ ],
+ "stay": [
+  "resto qui",
+  "ok, aspetto"
+ ],
+ "wander": [
+  "libero!",
+  "si parte!"
+ ],
+ "summary": [
+  "{a} ti aspettano, {w} in corso, {d} finite"
+ ],
+ "summary_none": [
+  "nessuna sessione",
+  "tutto tranquillo"
+ ],
+ "tag": [
+  "preso! tocca a te!",
+  "ti ho preso!"
+ ],
+ "tag_start": [
+  "arrivo!",
+  "ti prendo!"
+ ],
+ "tag_run": [
+  "non mi prendi!",
+  "corri!"
+ ],
+ "tagged": [
+  "non vale!",
+  "uffa, preso"
+ ],
+ "rain": [
+  "piove",
+  "giornata di pioggia"
+ ],
+ "snow": [
+  "neve!",
+  "sta nevicando!"
+ ],
+ "cold": [
+  "brr, freddo!",
+  "che freddo"
+ ],
+ "hot": [
+  "che caldo oggi",
+  "uff, caldo!"
+ ],
+ "grew": [
+  "sono cresciuto!",
+  "guarda, sono più grande!",
+  "sto crescendo!"
+ ],
+ "shrank": [
+  "mi sento più piccolo...",
+  "uffa, mi sono rimpicciolito"
+ ],
+ "presence_hello": [
+  "ciao?",
+  "...ci sei?",
+  "*si guarda intorno*"
+ ],
+ "presence_where": [
+  "ehi... dove sei andato?",
+  "dove sei?",
+  "ciaooo?"
+ ],
+ "presence_still": [
+  "ancora lì? ti aspetto",
+  "faccio la guardia"
+ ],
+ "presence_there": [
+  "eccoti!",
+  "oh ciao, sei tornato!"
+ ],
+ "boot_morning": [
+  "buongiorno! come stai?",
+  "buongiorno! pronto per oggi?"
+ ],
+ "boot_afternoon": [
+  "buon pomeriggio! come va?",
+  "ciao! come stai oggi?"
+ ],
+ "boot_evening": [
+  "buonasera! com'è andata?",
+  "buonasera! come stai?"
+ ],
+ "boot_night": [
+  "sessione notturna? ciao!",
+  "ciao nottambulo!"
+ ],
+ "boot_back": [
+  "mi sei mancato!",
+  "ti ho aspettato tutta la notte!"
+ ],
+ "shutdown_bye": [
+  "ciao! a domani!",
+  "buonanotte! ciao ciao!",
+  "a presto!"
+ ],
+ "sleep_bye": [
+  "ora del pisolino... zzz",
+  "a nanna con il PC..."
+ ],
+ "wake_hi": [
+  "*sbadiglia* sono sveglio! ciao!",
+  "bel pisolino. ciao!"
+ ],
+ "lock_bye": [
+  "a presto!",
+  "faccio la guardia alla scrivania"
+ ],
+ "unlock_hi": [
+  "bentornato!",
+  "sei tornato!"
+ ],
+ "eat": [
+  "gnam gnam",
+  "buono!",
+  "*crunch*",
+  "che delizia!"
+ ],
+ "eat_fav": [
+  "IL MIO PREFERITO!!",
+  "te lo sei ricordato!",
+  "snack migliore"
+ ],
+ "fetch_go": [
+  "mia!",
+  "presa!"
+ ],
+ "fetch_back": [
+  "ancora! ancora!",
+  "ecco!",
+  "lanciala di nuovo!"
+ ],
+ "ach_unlocked": [
+  "obiettivo: {name}!",
+  "nuovo badge: {name}!"
+ ],
+ "food_names": {
+  "cookie": "Biscotto",
+  "fish": "Pesce",
+  "cherry": "Ciliegie",
+  "carrot": "Carota",
+  "pizza": "Pizza",
+  "battery": "Batteria",
+  "donut": "Ciambella"
+ },
+ "diary_ready": [
+  "ho scritto di ieri nel mio diario!",
+  "nuova pagina di diario! guarda nel pannello"
+ ]
+}

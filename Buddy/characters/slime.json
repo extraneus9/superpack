@@ -1,0 +1,70 @@
+{
+ "name": "Gloop (slime)",
+ "palette": {
+  "B": "#5EE6C1",
+  "W": "#D9FFF4",
+  "E": "#1B1B1B"
+ },
+ "eyes": [
+  [
+   4,
+   3
+  ],
+  [
+   7,
+   3
+  ]
+ ],
+ "eye_h": 2,
+ "poses": {
+  "stand": {
+   "rows": [
+    "....BBBB....",
+    "...BBBBBB...",
+    "..BWBBBBBB..",
+    ".BWBBBBBBBB.",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBBBBB",
+    "BBBBBBBBBBBB",
+    ".BBBBBBBBBB."
+   ]
+  },
+  "walk_a": {
+   "rows": [
+    "............",
+    "....BBBB....",
+    "..BWBBBBBB..",
+    ".BWBBBBBBBB.",
+    "BBBBBBBBBBBB",
+    "BBBBBBBBBBBB",
+    "BBBBBBBBBBBB",
+    "BBBBBBBBBBBB"
+   ]
+  },
+  "walk_b": {
+   "rows": [
+    "....BBBB....",
+    "...BBBBBB...",
+    "..BWBBBBBB..",
+    ".BWBBBBBBBB.",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBBBBB",
+    "BBBBBBBBBBBB",
+    ".BBBBBBBBBB."
+   ]
+  },
+  "sit": {
+   "eye_dy": 1,
+   "rows": [
+    "............",
+    "....BBBB....",
+    "...BBBBBB...",
+    "..BWBBBBBB..",
+    ".BWBBBBBBBB.",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBBBBB",
+    "BBBBBBBBBBBB"
+   ]
+  }
+ }
+}

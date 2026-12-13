@@ -1,0 +1,90 @@
+{
+ "name": "Munch (chomper)",
+ "palette": {
+  "B": "#5EC8F2",
+  "W": "#FFFFFF",
+  "D": "#1E6E95",
+  "E": "#1B1B1B"
+ },
+ "eyes": [
+  [
+   6,
+   2
+  ]
+ ],
+ "eye_h": 2,
+ "poses": {
+  "stand": {
+   "rows": [
+    "...BBBBB....",
+    "..BBBBBBBB..",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBWW..",
+    "BBBBBBB.....",
+    "BBBBBBB.....",
+    "BBBBBBBBWW..",
+    ".BBBBBBBBBB.",
+    "..BBBBBBBB..",
+    "...D...D...."
+   ]
+  },
+  "walk_a": {
+   "rows": [
+    "...BBBBB....",
+    "..BBBBBBBB..",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBWW..",
+    "BBBBBBB.....",
+    "BBBBBBB.....",
+    "BBBBBBBBWW..",
+    ".BBBBBBBBBB.",
+    "..BBBBBBBB..",
+    "..D.....D..."
+   ]
+  },
+  "walk_b": {
+   "rows": [
+    "...BBBBB....",
+    "..BBBBBBBB..",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBBBB.",
+    "BBBBBBBBBWW.",
+    "BBBBBBBBBWW.",
+    "BBBBBBBBBBB.",
+    ".BBBBBBBBBB.",
+    "..BBBBBBBB..",
+    "....D.D....."
+   ]
+  },
+  "arms_up": {
+   "rows": [
+    "...BBBBB....",
+    "..BBBBBBBB..",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBBBB.",
+    "BBBBBBBBBWW.",
+    "BBBBBBBBBWW.",
+    "BBBBBBBBBBB.",
+    ".BBBBBBBBBB.",
+    "..BBBBBBBB..",
+    "...D...D...."
+   ]
+  },
+  "sit": {
+   "eye_dy": 1,
+   "rows": [
+    "............",
+    "...BBBBB....",
+    "..BBBBBBBB..",
+    ".BBBBBBBBBB.",
+    "BBBBBBBBWW..",
+    "BBBBBBB.....",
+    "BBBBBBB.....",
+    "BBBBBBBBWW..",
+    ".BBBBBBBBBB.",
+    "..BBBBBBBB.."
+   ]
+  }
+ },
+ "faces": "right"
+}

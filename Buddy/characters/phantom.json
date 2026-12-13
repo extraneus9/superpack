@@ -1,0 +1,78 @@
+{
+ "name": "Boo (arcade ghost)",
+ "palette": {
+  "B": "#FF5C8A",
+  "W": "#FFFFFF",
+  "E": "#2D4BD1"
+ },
+ "eyes": [
+  [
+   4,
+   3
+  ],
+  [
+   8,
+   3
+  ]
+ ],
+ "eye_h": 2,
+ "poses": {
+  "stand": {
+   "rows": [
+    "....BBBBB....",
+    "..BBBBBBBBB..",
+    ".BBBBBBBBBBB.",
+    ".BBWWBBBWWBB.",
+    "BBBWWBBBWWBBB",
+    "BBBBBBBBBBBBB",
+    "BBBBBBBBBBBBB",
+    "BBBBBBBBBBBBB",
+    "BB.BBB.BBB.BB",
+    "B...B...B...B"
+   ]
+  },
+  "walk_a": {
+   "rows": [
+    "....BBBBB....",
+    "..BBBBBBBBB..",
+    ".BBBBBBBBBBB.",
+    ".BBWWBBBWWBB.",
+    "BBBWWBBBWWBBB",
+    "BBBBBBBBBBBBB",
+    "BBBBBBBBBBBBB",
+    "BBBBBBBBBBBBB",
+    "BB.BBB.BBB.BB",
+    ".B.B.B.B.B.B."
+   ]
+  },
+  "walk_b": {
+   "rows": [
+    "....BBBBB....",
+    "..BBBBBBBBB..",
+    ".BBBBBBBBBBB.",
+    ".BBWWBBBWWBB.",
+    "BBBWWBBBWWBBB",
+    "BBBBBBBBBBBBB",
+    "BBBBBBBBBBBBB",
+    "BBBBBBBBBBBBB",
+    "BB.BBB.BBB.BB",
+    "B...B...B...B"
+   ]
+  },
+  "sit": {
+   "eye_dy": 1,
+   "rows": [
+    ".............",
+    "....BBBBB....",
+    "..BBBBBBBBB..",
+    ".BBBBBBBBBBB.",
+    ".BBWWBBBWWBB.",
+    "BBBWWBBBWWBBB",
+    "BBBBBBBBBBBBB",
+    "BBBBBBBBBBBBB",
+    "BBBBBBBBBBBBB",
+    "BB.BBB.BBB.BB"
+   ]
+  }
+ }
+}

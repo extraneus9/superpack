@@ -1,0 +1,117 @@
+{
+ "name": "Quackers (duck)",
+ "palette": {
+  "B": "#FFD447",
+  "O": "#FF8A3D",
+  "E": "#1B1B1B"
+ },
+ "eyes": [
+  [
+   6,
+   1
+  ]
+ ],
+ "eye_h": 2,
+ "poses": {
+  "stand": {
+   "rows": [
+    "...BBBB.....",
+    "..BBBBBB....",
+    "..BBBBBBOO..",
+    "..BBBBBBOOO.",
+    "...BBBB.....",
+    ".BBBBBBBB...",
+    "BBBBBBBBBBB.",
+    "BBBBBBBBBB..",
+    ".BBBBBBBB...",
+    "...O..O....."
+   ]
+  },
+  "walk_a": {
+   "rows": [
+    "...BBBB.....",
+    "..BBBBBB....",
+    "..BBBBBBOO..",
+    "..BBBBBBOOO.",
+    "...BBBB.....",
+    ".BBBBBBBB...",
+    "BBBBBBBBBBB.",
+    "BBBBBBBBBB..",
+    ".BBBBBBBB...",
+    "..O....O...."
+   ]
+  },
+  "walk_b": {
+   "rows": [
+    "...BBBB.....",
+    "..BBBBBB....",
+    "..BBBBBBOO..",
+    "..BBBBBBOOO.",
+    "...BBBB.....",
+    ".BBBBBBBB...",
+    "BBBBBBBBBBB.",
+    "BBBBBBBBBB..",
+    ".BBBBBBBB...",
+    "....OO......"
+   ]
+  },
+  "arms_up": {
+   "rows": [
+    "...BBBB.....",
+    "..BBBBBB....",
+    "..BBBBBBOO..",
+    "B.BBBBBBOOO.",
+    "BB.BBBB.....",
+    "BBBBBBBBB...",
+    ".BBBBBBBBBB.",
+    ".BBBBBBBBB..",
+    ".BBBBBBBB...",
+    "...O..O....."
+   ]
+  },
+  "dangle_a": {
+   "rows": [
+    "...BBBB.....",
+    "..BBBBBB....",
+    "..BBBBBBOO..",
+    "B.BBBBBBOOO.",
+    "BB.BBBB.....",
+    "BBBBBBBBB...",
+    ".BBBBBBBBBB.",
+    ".BBBBBBBBB..",
+    ".BBBBBBBB...",
+    "..O....O...."
+   ]
+  },
+  "dangle_b": {
+   "rows": [
+    "...BBBB.....",
+    "..BBBBBB....",
+    "..BBBBBBOO..",
+    "B.BBBBBBOOO.",
+    "BB.BBBB.....",
+    "BBBBBBBBB...",
+    ".BBBBBBBBBB.",
+    ".BBBBBBBBB..",
+    ".BBBBBBBB...",
+    "....OO......"
+   ]
+  },
+  "sit": {
+   "eye_dy": 1,
+   "rows": [
+    "............",
+    "...BBBB.....",
+    "..BBBBBB....",
+    "..BBBBBBOO..",
+    "..BBBBBBOOO.",
+    "...BBBB.....",
+    ".BBBBBBBB...",
+    "BBBBBBBBBBB.",
+    "BBBBBBBBBB..",
+    ".BBBBBBBB..."
+   ]
+  }
+ },
+ "faces": "right"
+}

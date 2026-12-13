@@ -1,0 +1,128 @@
+{
+ "name": "Waddles (penguin)",
+ "palette": {
+  "B": "#2B3A55",
+  "W": "#F4F1EC",
+  "O": "#FF9F43",
+  "E": "#1B1B1B"
+ },
+ "eyes": [
+  [
+   3,
+   2
+  ],
+  [
+   6,
+   2
+  ]
+ ],
+ "eye_h": 2,
+ "poses": {
+  "stand": {
+   "rows": [
+    "...BBBB...",
+    "..BBBBBB..",
+    "..BWWWWB..",
+    ".BBWWWWBB.",
+    ".BBWOOWBB.",
+    "BBBWWWWBBB",
+    "BBBWWWWBBB",
+    ".BBWWWWBB.",
+    ".BBWWWWBB.",
+    "..BBBBBB..",
+    "..OO..OO.."
+   ]
+  },
+  "walk_a": {
+   "rows": [
+    "...BBBB...",
+    "..BBBBBB..",
+    "..BWWWWB..",
+    ".BBWWWWBB.",
+    ".BBWOOWBB.",
+    "BBBWWWWBBB",
+    "BBBWWWWBBB",
+    ".BBWWWWBB.",
+    ".BBWWWWBB.",
+    "..BBBBBB..",
+    ".OO....OO."
+   ]
+  },
+  "walk_b": {
+   "rows": [
+    "...BBBB...",
+    "..BBBBBB..",
+    "..BWWWWB..",
+    ".BBWWWWBB.",
+    ".BBWOOWBB.",
+    "BBBWWWWBBB",
+    "BBBWWWWBBB",
+    ".BBWWWWBB.",
+    ".BBWWWWBB.",
+    "..BBBBBB..",
+    "...OOOO..."
+   ]
+  },
+  "arms_up": {
+   "rows": [
+    "...BBBB...",
+    "B.BBBBBB.B",
+    "B.BWWWWB.B",
+    "BBBWWWWBBB",
+    ".BBWOOWBB.",
+    ".BBWWWWBB.",
+    ".BBWWWWBB.",
+    ".BBWWWWBB.",
+    ".BBWWWWBB.",
+    "..BBBBBB..",
+    "..OO..OO.."
+   ]
+  },
+  "dangle_a": {
+   "rows": [
+    "...BBBB...",
+    "B.BBBBBB.B",
+    "B.BWWWWB.B",
+    "BBBWWWWBBB",
+    ".BBWOOWBB.",
+    ".BBWWWWBB.",
+    ".BBWWWWBB.",
+    ".BBWWWWBB.",
+    ".BBWWWWBB.",
+    "..BBBBBB..",
+    ".OO....OO."
+   ]
+  },
+  "dangle_b": {
+   "rows": [
+    "...BBBB...",
+    "B.BBBBBB.B",
+    "B.BWWWWB.B",
+    "BBBWWWWBBB",
+    ".BBWOOWBB.",
+    ".BBWWWWBB.",
+    ".BBWWWWBB.",
+    ".BBWWWWBB.",
+    ".BBWWWWBB.",
+    "..BBBBBB..",
+    "...OOOO..."
+   ]
+  },
+  "sit": {
+   "eye_dy": 1,
+   "rows": [
+    "..........",
+    "...BBBB...",
+    "..BBBBBB..",
+    "..BWWWWB..",
+    ".BBWWWWBB.",
+    ".BBWOOWBB.",
+    "BBBWWWWBBB",
+    "BBBWWWWBBB",
+    ".BBWWWWBB.",
+    ".BBWWWWBB.",
+    "..BBBBBB.."
+   ]
+  }
+ }
+}

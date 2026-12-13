@@ -1,0 +1,112 @@
+{
+ "name": "Octo (octopus)",
+ "palette": {
+  "B": "#E86AA6",
+  "E": "#1B1B1B"
+ },
+ "eyes": [
+  [
+   4,
+   2
+  ],
+  [
+   7,
+   2
+  ]
+ ],
+ "eye_h": 2,
+ "poses": {
+  "stand": {
+   "rows": [
+    "...BBBBBB...",
+    "..BBBBBBBB..",
+    ".BBBBBBBBBB.",
+    ".BBBBBBBBBB.",
+    ".BBBBBBBBBB.",
+    "..BBBBBBBB..",
+    ".B.B.BB.B.B.",
+    ".B.B.B..B.B.",
+    "B..B..B..B.B"
+   ]
+  },
+  "walk_a": {
+   "rows": [
+    "...BBBBBB...",
+    "..BBBBBBBB..",
+    ".BBBBBBBBBB.",
+    ".BBBBBBBBBB.",
+    ".BBBBBBBBBB.",
+    "..BBBBBBBB..",
+    ".B.B.BB.B.B.",
+    ".B.B.B..B.B.",
+    ".B..B..B..B."
+   ]
+  },
+  "walk_b": {
+   "rows": [
+    "...BBBBBB...",
+    "..BBBBBBBB..",
+    ".BBBBBBBBBB.",
+    ".BBBBBBBBBB.",
+    ".BBBBBBBBBB.",
+    "..BBBBBBBB..",
+    ".B.B.BB.B.B.",
+    ".B.B.B..B.B.",
+    "B..B..B..B.."
+   ]
+  },
+  "arms_up": {
+   "rows": [
+    "...BBBBBB...",
+    "..BBBBBBBB..",
+    "BBBBBBBBBBBB",
+    "BBBBBBBBBBBB",
+    ".BBBBBBBBBB.",
+    "..BBBBBBBB..",
+    "..B.BBBB.B..",
+    "..B.B..B.B..",
+    "..B.B..B.B.."
+   ]
+  },
+  "dangle_a": {
+   "rows": [
+    "...BBBBBB...",
+    "..BBBBBBBB..",
+    "BBBBBBBBBBBB",
+    "BBBBBBBBBBBB",
+    ".BBBBBBBBBB.",
+    "..BBBBBBBB..",
+    "..B.BBBB.B..",
+    "..B.B..B.B..",
+    ".B..B..B..B."
+   ]
+  },
+  "dangle_b": {
+   "rows": [
+    "...BBBBBB...",
+    "..BBBBBBBB..",
+    "BBBBBBBBBBBB",
+    "BBBBBBBBBBBB",
+    ".BBBBBBBBBB.",
+    "..BBBBBBBB..",
+    "..B.BBBB.B..",
+    "..B.B..B.B..",
+    "B..B..B..B.."
+   ]
+  },
+  "sit": {
+   "eye_dy": 1,
+   "rows": [
+    "............",
+    "...BBBBBB...",
+    "..BBBBBBBB..",
+    ".BBBBBBBBBB.",
+    ".BBBBBBBBBB.",
+    ".BBBBBBBBBB.",
+    "..BBBBBBBB..",
+    ".B.B.BB.B.B.",
+    ".B.B.B..B.B."
+   ]
+  }
+ }
+}

@@ -1,0 +1,962 @@
+{
+ "crab": {
+  "personality": "curious",
+  "move": "scuttle",
+  "speed": 1,
+  "tag": "Curious · scuttles",
+  "voice": {
+   "en": {
+    "hello": "reporting for duty",
+    "quips": [
+     "sideways is the fastest way",
+     "I read every token, promise",
+     "let me think about that one"
+    ]
+   },
+   "es": {
+    "hello": "listo para el trabajo",
+    "quips": [
+     "de lado es más rápido",
+     "leí cada token, lo juro",
+     "déjame pensarlo un momento"
+    ]
+   },
+   "fr": {
+    "hello": "au rapport",
+    "quips": [
+     "de côté, c'est plus rapide",
+     "j'ai lu chaque token, promis",
+     "laisse-moi réfléchir"
+    ]
+   },
+   "pt": {
+    "hello": "pronto pro serviço",
+    "quips": [
+     "de lado é mais rápido",
+     "li cada token, juro",
+     "deixa eu pensar nisso"
+    ]
+   },
+   "it": {
+    "hello": "pronto all'azione",
+    "quips": [
+     "di lato si fa prima",
+     "ho letto ogni token, giuro",
+     "fammi pensare un attimo"
+    ]
+   },
+   "de": {
+    "hello": "melde mich zum Dienst",
+    "quips": [
+     "seitwärts ist am schnellsten",
+     "ich lese jeden Token, versprochen",
+     "lass mich kurz nachdenken"
+    ]
+   },
+   "zh": {
+    "hello": "报到！",
+    "quips": [
+     "横着走最快",
+     "每个 token 我都读了，真的",
+     "让我想一想"
+    ]
+   }
+  }
+ },
+ "ghost": {
+  "personality": "shy",
+  "move": "float",
+  "speed": 0.9,
+  "tag": "Shy · floats",
+  "voice": {
+   "en": {
+    "hello": "...oh. hi.",
+    "quips": [
+     "I'm not haunting you, I live here",
+     "boo? sorry. too loud?",
+     "I'll just float over here"
+    ]
+   },
+   "es": {
+    "hello": "...ah. hola.",
+    "quips": [
+     "no te persigo, vivo aquí",
+     "¿bu? perdón. ¿muy fuerte?",
+     "floto por aquí nomás"
+    ]
+   },
+   "fr": {
+    "hello": "...oh. salut.",
+    "quips": [
+     "je te hante pas, j'habite ici",
+     "bouh ? pardon. trop fort ?",
+     "je flotte par là"
+    ]
+   },
+   "pt": {
+    "hello": "...ah. oi.",
+    "quips": [
+     "não tô te assombrando, moro aqui",
+     "bu? desculpa. alto demais?",
+     "vou flutuar por aqui"
+    ]
+   },
+   "it": {
+    "hello": "...oh. ciao.",
+    "quips": [
+     "non ti infesto, vivo qui",
+     "bu? scusa. troppo forte?",
+     "fluttuo di qua"
+    ]
+   },
+   "de": {
+    "hello": "...oh. hallo.",
+    "quips": [
+     "ich spuke nicht, ich wohne hier",
+     "buh? sorry. zu laut?",
+     "ich schwebe mal hier rüber"
+    ]
+   },
+   "zh": {
+    "hello": "……哦，嗨。",
+    "quips": [
+     "我不是来闹鬼的，我住这儿",
+     "哇？抱歉，太大声了？",
+     "我就飘在这边"
+    ]
+   }
+  }
+ },
+ "cat": {
+  "personality": "lazy",
+  "move": "prowl",
+  "speed": 0.8,
+  "tag": "Lazy · prowls",
+  "voice": {
+   "en": {
+    "hello": "mrrp.",
+    "quips": [
+     "your keyboard looks warm",
+     "I could knock that window off the screen",
+     "feed me. or don't. I'll judge."
+    ]
+   },
+   "es": {
+    "hello": "mrrp.",
+    "quips": [
+     "tu teclado se ve calentito",
+     "podría tirar esa ventana de la pantalla",
+     "dame de comer. o no. te juzgaré."
+    ]
+   },
+   "fr": {
+    "hello": "mrrp.",
+    "quips": [
+     "ton clavier a l'air chaud",
+     "je pourrais faire tomber cette fenêtre",
+     "nourris-moi. ou pas. je juge."
+    ]
+   },
+   "pt": {
+    "hello": "mrrp.",
+    "quips": [
+     "seu teclado parece quentinho",
+     "eu podia derrubar essa janela da tela",
+     "me alimenta. ou não. vou julgar."
+    ]
+   },
+   "it": {
+    "hello": "mrrp.",
+    "quips": [
+     "la tua tastiera sembra calda",
+     "potrei buttare giù quella finestra",
+     "dammi da mangiare. o no. giudicherò."
+    ]
+   },
+   "de": {
+    "hello": "mrrp.",
+    "quips": [
+     "deine Tastatur sieht warm aus",
+     "ich könnte das Fenster vom Bildschirm schubsen",
+     "füttere mich. oder nicht. ich urteile."
+    ]
+   },
+   "zh": {
+    "hello": "喵呜。",
+    "quips": [
+     "你的键盘看起来很暖和",
+     "我可以把那个窗口推下屏幕",
+     "喂我。不喂也行，我会记仇。"
+    ]
+   }
+  }
+ },
+ "frog": {
+  "personality": "hyper",
+  "move": "hop",
+  "speed": 1.2,
+  "tag": "Hyper · hops",
+  "voice": {
+   "en": {
+    "hello": "ribbit!",
+    "quips": [
+     "jump jump jump",
+     "I caught a bug. in your code.",
+     "is this a lily pad? *jumps on window*"
+    ]
+   },
+   "es": {
+    "hello": "¡croac!",
+    "quips": [
+     "salto salto salto",
+     "atrapé un bicho. en tu código.",
+     "¿esto es un nenúfar? *salta a la ventana*"
+    ]
+   },
+   "fr": {
+    "hello": "croâ !",
+    "quips": [
+     "saut saut saut",
+     "j'ai attrapé un bug. dans ton code.",
+     "c'est un nénuphar ? *saute sur la fenêtre*"
+    ]
+   },
+   "pt": {
+    "hello": "croac!",
+    "quips": [
+     "pula pula pula",
+     "peguei um bug. no seu código.",
+     "isso é uma vitória-régia? *pula na janela*"
+    ]
+   },
+   "it": {
+    "hello": "cra cra!",
+    "quips": [
+     "salto salto salto",
+     "ho preso un bug. nel tuo codice.",
+     "è una ninfea? *salta sulla finestra*"
+    ]
+   },
+   "de": {
+    "hello": "quak!",
+    "quips": [
+     "hüpf hüpf hüpf",
+     "ich hab einen Bug gefangen. in deinem Code.",
+     "ist das ein Seerosenblatt? *springt aufs Fenster*"
+    ]
+   },
+   "zh": {
+    "hello": "呱！",
+    "quips": [
+     "跳跳跳",
+     "我抓到一只虫。在你的代码里。",
+     "这是荷叶吗？*跳上窗口*"
+    ]
+   }
+  }
+ },
+ "robot": {
+  "personality": "chatty",
+  "move": "march",
+  "speed": 1,
+  "tag": "Chatty · marches",
+  "voice": {
+   "en": {
+    "hello": "BEEP. HELLO, HUMAN.",
+    "quips": [
+     "processing... still processing...",
+     "my favorite food is electricity",
+     "error 404: joke not found"
+    ]
+   },
+   "es": {
+    "hello": "BIP. HOLA, HUMANO.",
+    "quips": [
+     "procesando... sigo procesando...",
+     "mi comida favorita es la electricidad",
+     "error 404: chiste no encontrado"
+    ]
+   },
+   "fr": {
+    "hello": "BIP. BONJOUR, HUMAIN.",
+    "quips": [
+     "traitement... toujours en cours...",
+     "mon plat préféré, c'est l'électricité",
+     "erreur 404 : blague introuvable"
+    ]
+   },
+   "pt": {
+    "hello": "BIP. OLÁ, HUMANO.",
+    "quips": [
+     "processando... ainda processando...",
+     "minha comida favorita é eletricidade",
+     "erro 404: piada não encontrada"
+    ]
+   },
+   "it": {
+    "hello": "BIP. CIAO, UMANO.",
+    "quips": [
+     "elaborazione... ancora...",
+     "il mio cibo preferito è l'elettricità",
+     "errore 404: battuta non trovata"
+    ]
+   },
+   "de": {
+    "hello": "PIEP. HALLO, MENSCH.",
+    "quips": [
+     "verarbeite... immer noch...",
+     "mein Lieblingsessen ist Strom",
+     "Fehler 404: Witz nicht gefunden"
+    ]
+   },
+   "zh": {
+    "hello": "哔。你好，人类。",
+    "quips": [
+     "处理中……还在处理中……",
+     "我最爱吃的是电",
+     "错误 404：笑话未找到"
+    ]
+   }
+  }
+ },
+ "slime": {
+  "personality": "lazy",
+  "move": "slide",
+  "speed": 0.6,
+  "tag": "Lazy · oozes",
+  "voice": {
+   "en": {
+    "hello": "blorp.",
+    "quips": [
+     "I'm not slow, I'm smooth",
+     "sorry about the sticky screen",
+     "everything is soft if you try"
+    ]
+   },
+   "es": {
+    "hello": "blorp.",
+    "quips": [
+     "no soy lento, soy suave",
+     "perdón por la pantalla pegajosa",
+     "todo es blandito si lo intentas"
+    ]
+   },
+   "fr": {
+    "hello": "blorp.",
+    "quips": [
+     "je suis pas lent, je suis fluide",
+     "désolé pour l'écran collant",
+     "tout est mou si on essaie"
+    ]
+   },
+   "pt": {
+    "hello": "blorp.",
+    "quips": [
+     "não sou lento, sou suave",
+     "desculpa a tela grudenta",
+     "tudo é molinho se você tentar"
+    ]
+   },
+   "it": {
+    "hello": "blorp.",
+    "quips": [
+     "non sono lento, sono fluido",
+     "scusa per lo schermo appiccicoso",
+     "tutto è morbido se ci provi"
+    ]
+   },
+   "de": {
+    "hello": "blorp.",
+    "quips": [
+     "ich bin nicht langsam, ich bin geschmeidig",
+     "sorry für den klebrigen Bildschirm",
+     "alles ist weich, wenn man will"
+    ]
+   },
+   "zh": {
+    "hello": "咕噜。",
+    "quips": [
+     "我不是慢，我是丝滑",
+     "不好意思，屏幕黏黏的",
+     "只要你愿意，一切都是软的"
+    ]
+   }
+  }
+ },
+ "duck": {
+  "personality": "chatty",
+  "move": "waddle",
+  "speed": 1,
+  "tag": "Chatty · waddles",
+  "voice": {
+   "en": {
+    "hello": "quack!",
+    "quips": [
+     "rubber duck debugging, at your service",
+     "explain your code to me. I'm listening.",
+     "waddle waddle"
+    ]
+   },
+   "es": {
+    "hello": "¡cuac!",
+    "quips": [
+     "depuración con patito, a tu servicio",
+     "explícame tu código. te escucho.",
+     "pato pato"
+    ]
+   },
+   "fr": {
+    "hello": "coin !",
+    "quips": [
+     "debug au canard, à ton service",
+     "explique-moi ton code. j'écoute.",
+     "dandine dandine"
+    ]
+   },
+   "pt": {
+    "hello": "quá!",
+    "quips": [
+     "debug com patinho, às ordens",
+     "me explica seu código. tô ouvindo.",
+     "rebola rebola"
+    ]
+   },
+   "it": {
+    "hello": "qua qua!",
+    "quips": [
+     "debug con la paperella, al tuo servizio",
+     "spiegami il codice. ti ascolto.",
+     "ondeggio ondeggio"
+    ]
+   },
+   "de": {
+    "hello": "quak!",
+    "quips": [
+     "Quietscheentchen-Debugging zu Diensten",
+     "erklär mir deinen Code. ich hör zu.",
+     "watschel watschel"
+    ]
+   },
+   "zh": {
+    "hello": "嘎！",
+    "quips": [
+     "小黄鸭调试法，为你服务",
+     "跟我讲讲你的代码，我在听",
+     "摇摇摆摆"
+    ]
+   }
+  }
+ },
+ "octopus": {
+  "personality": "curious",
+  "move": "wiggle",
+  "speed": 1,
+  "tag": "Curious · wiggles",
+  "voice": {
+   "en": {
+    "hello": "blub!",
+    "quips": [
+     "eight arms, zero free time",
+     "I could use eight mice at once",
+     "ink-credible work today"
+    ]
+   },
+   "es": {
+    "hello": "¡blub!",
+    "quips": [
+     "ocho brazos, cero tiempo libre",
+     "podría usar ocho ratones a la vez",
+     "trabajo tintastico hoy"
+    ]
+   },
+   "fr": {
+    "hello": "blub !",
+    "quips": [
+     "huit bras, zéro temps libre",
+     "je pourrais utiliser huit souris",
+     "du travail encre-oyable aujourd'hui"
+    ]
+   },
+   "pt": {
+    "hello": "blub!",
+    "quips": [
+     "oito braços, zero tempo livre",
+     "eu podia usar oito mouses",
+     "trabalho tinta-stico hoje"
+    ]
+   },
+   "it": {
+    "hello": "blub!",
+    "quips": [
+     "otto braccia, zero tempo libero",
+     "potrei usare otto mouse insieme",
+     "lavoro inchiostr-ibile oggi"
+    ]
+   },
+   "de": {
+    "hello": "blub!",
+    "quips": [
+     "acht Arme, null Freizeit",
+     "ich könnte acht Mäuse gleichzeitig nutzen",
+     "tinten-tastische Arbeit heute"
+    ]
+   },
+   "zh": {
+    "hello": "咕嘟！",
+    "quips": [
+     "八只手，零空闲",
+     "我能同时用八个鼠标",
+     "今天的活儿墨水般出色"
+    ]
+   }
+  }
+ },
+ "mushroom": {
+  "personality": "shy",
+  "move": "shuffle",
+  "speed": 0.7,
+  "tag": "Shy · shuffles",
+  "voice": {
+   "en": {
+    "hello": "...hello from down here",
+    "quips": [
+     "I grow on you",
+     "I'm a fungi to be around, I swear",
+     "it's nice and shady here"
+    ]
+   },
+   "es": {
+    "hello": "...hola desde aquí abajo",
+    "quips": [
+     "te voy a crecer en el corazón",
+     "soy un hongo muy majo, lo juro",
+     "qué buena sombrita aquí"
+    ]
+   },
+   "fr": {
+    "hello": "...coucou d'en bas",
+    "quips": [
+     "je pousse sur toi",
+     "je suis un champignon sympa, promis",
+     "il fait bien ombragé ici"
+    ]
+   },
+   "pt": {
+    "hello": "...oi aqui de baixo",
+    "quips": [
+     "eu cresço em você",
+     "sou um cogumelo legal, juro",
+     "tá uma sombrinha boa aqui"
+    ]
+   },
+   "it": {
+    "hello": "...ciao da quaggiù",
+    "quips": [
+     "ti cresco nel cuore",
+     "sono un fungo simpatico, giuro",
+     "che bell'ombra qui"
+    ]
+   },
+   "de": {
+    "hello": "...hallo von hier unten",
+    "quips": [
+     "ich wachse dir ans Herz",
+     "ich bin ein netter Pilz, ehrlich",
+     "schön schattig hier"
+    ]
+   },
+   "zh": {
+    "hello": "……下面的我向你问好",
+    "quips": [
+     "我会在你心里生根",
+     "我是个好相处的蘑菇，真的",
+     "这里阴凉真舒服"
+    ]
+   }
+  }
+ },
+ "dino": {
+  "personality": "hyper",
+  "move": "stomp",
+  "speed": 1.15,
+  "tag": "Hyper · stomps",
+  "voice": {
+   "en": {
+    "hello": "RAWR!",
+    "quips": [
+     "tiny arms, big dreams",
+     "I can't reach the keyboard. you type.",
+     "extinct? not today."
+    ]
+   },
+   "es": {
+    "hello": "¡RAWR!",
+    "quips": [
+     "brazos cortos, sueños grandes",
+     "no llego al teclado. escribe tú.",
+     "¿extinto? hoy no."
+    ]
+   },
+   "fr": {
+    "hello": "RAWR !",
+    "quips": [
+     "petits bras, grands rêves",
+     "j'atteins pas le clavier. tape, toi.",
+     "disparu ? pas aujourd'hui."
+    ]
+   },
+   "pt": {
+    "hello": "RAWR!",
+    "quips": [
+     "braço curto, sonho grande",
+     "não alcanço o teclado. digita você.",
+     "extinto? hoje não."
+    ]
+   },
+   "it": {
+    "hello": "RAWR!",
+    "quips": [
+     "braccia corte, sogni grandi",
+     "non arrivo alla tastiera. scrivi tu.",
+     "estinto? non oggi."
+    ]
+   },
+   "de": {
+    "hello": "RAWR!",
+    "quips": [
+     "kurze Arme, große Träume",
+     "ich komm nicht an die Tastatur. tipp du.",
+     "ausgestorben? heute nicht."
+    ]
+   },
+   "zh": {
+    "hello": "嗷呜！",
+    "quips": [
+     "手短梦想大",
+     "我够不着键盘，你来打",
+     "灭绝？今天不行。"
+    ]
+   }
+  }
+ },
+ "penguin": {
+  "personality": "curious",
+  "move": "waddle",
+  "speed": 0.85,
+  "tag": "Curious · waddles",
+  "voice": {
+   "en": {
+    "hello": "noot!",
+    "quips": [
+     "it's a little warm in here",
+     "dressed for the occasion, always",
+     "slide time?"
+    ]
+   },
+   "es": {
+    "hello": "¡nut!",
+    "quips": [
+     "hace un poco de calor aquí",
+     "siempre de etiqueta",
+     "¿hora de deslizarse?"
+    ]
+   },
+   "fr": {
+    "hello": "nout !",
+    "quips": [
+     "il fait un peu chaud ici",
+     "toujours en tenue de soirée",
+     "on glisse ?"
+    ]
+   },
+   "pt": {
+    "hello": "nut!",
+    "quips": [
+     "tá meio quente aqui",
+     "sempre bem vestido",
+     "hora de escorregar?"
+    ]
+   },
+   "it": {
+    "hello": "nut!",
+    "quips": [
+     "fa un po' caldo qui",
+     "sempre in smoking",
+     "si scivola?"
+    ]
+   },
+   "de": {
+    "hello": "nut!",
+    "quips": [
+     "etwas warm hier drin",
+     "immer passend gekleidet",
+     "Rutschzeit?"
+    ]
+   },
+   "zh": {
+    "hello": "嘟！",
+    "quips": [
+     "这里有点热",
+     "永远穿着正装",
+     "要滑一下吗？"
+    ]
+   }
+  }
+ },
+ "camera": {
+  "personality": "chatty",
+  "move": "roll",
+  "speed": 1,
+  "tag": "Chatty · rolls",
+  "voice": {
+   "en": {
+    "hello": "rolling!",
+    "quips": [
+     "and... action!",
+     "that's a wrap",
+     "can we get one more take?"
+    ]
+   },
+   "es": {
+    "hello": "¡grabando!",
+    "quips": [
+     "y... ¡acción!",
+     "¡y corten! se acabó",
+     "¿hacemos una toma más?"
+    ]
+   },
+   "fr": {
+    "hello": "ça tourne !",
+    "quips": [
+     "et... action !",
+     "c'est dans la boîte",
+     "on en refait une ?"
+    ]
+   },
+   "pt": {
+    "hello": "gravando!",
+    "quips": [
+     "e... ação!",
+     "corta! tá no pote",
+     "mais uma tomada?"
+    ]
+   },
+   "it": {
+    "hello": "si gira!",
+    "quips": [
+     "e... azione!",
+     "buona la prima",
+     "ne facciamo un'altra?"
+    ]
+   },
+   "de": {
+    "hello": "Kamera läuft!",
+    "quips": [
+     "und... Action!",
+     "das ist im Kasten",
+     "noch ein Take?"
+    ]
+   },
+   "zh": {
+    "hello": "开机！",
+    "quips": [
+     "准备……开拍！",
+     "收工！",
+     "再来一条？"
+    ]
+   }
+  }
+ },
+ "bunny": {
+  "personality": "shy",
+  "move": "hop",
+  "speed": 1.1,
+  "tag": "Shy · hops",
+  "voice": {
+   "en": {
+    "hello": "*nose wiggle*",
+    "quips": [
+     "got any carrots?",
+     "I'm fast but I'm nervous",
+     "*thumps foot*"
+    ]
+   },
+   "es": {
+    "hello": "*mueve la nariz*",
+    "quips": [
+     "¿tienes zanahorias?",
+     "soy rápido pero nervioso",
+     "*golpea con la pata*"
+    ]
+   },
+   "fr": {
+    "hello": "*remue le nez*",
+    "quips": [
+     "t'as des carottes ?",
+     "je suis rapide mais nerveux",
+     "*tape du pied*"
+    ]
+   },
+   "pt": {
+    "hello": "*mexe o nariz*",
+    "quips": [
+     "tem cenoura?",
+     "sou rápido mas nervoso",
+     "*bate o pé*"
+    ]
+   },
+   "it": {
+    "hello": "*muove il nasino*",
+    "quips": [
+     "hai delle carote?",
+     "sono veloce ma nervoso",
+     "*batte la zampa*"
+    ]
+   },
+   "de": {
+    "hello": "*Nase wackelt*",
+    "quips": [
+     "hast du Karotten?",
+     "ich bin schnell, aber nervös",
+     "*klopft mit dem Fuß*"
+    ]
+   },
+   "zh": {
+    "hello": "*鼻子动动*",
+    "quips": [
+     "有胡萝卜吗？",
+     "我跑得快但是很紧张",
+     "*跺脚*"
+    ]
+   }
+  }
+ },
+ "munch": {
+  "personality": "hyper",
+  "move": "chomp",
+  "speed": 1.15,
+  "tag": "Hyper · chomps",
+  "voice": {
+   "en": {
+    "hello": "nom!",
+    "quips": [
+     "is that a pixel? *chomp*",
+     "always hungry",
+     "I could eat this whole taskbar"
+    ]
+   },
+   "es": {
+    "hello": "¡ñam!",
+    "quips": [
+     "¿eso es un píxel? *ñam*",
+     "siempre con hambre",
+     "me comería toda la barra de tareas"
+    ]
+   },
+   "fr": {
+    "hello": "miam !",
+    "quips": [
+     "c'est un pixel ? *crunch*",
+     "toujours faim",
+     "je mangerais toute la barre des tâches"
+    ]
+   },
+   "pt": {
+    "hello": "nham!",
+    "quips": [
+     "isso é um pixel? *nham*",
+     "sempre com fome",
+     "eu comeria a barra de tarefas inteira"
+    ]
+   },
+   "it": {
+    "hello": "gnam!",
+    "quips": [
+     "è un pixel? *gnam*",
+     "sempre affamato",
+     "mangerei tutta la barra delle applicazioni"
+    ]
+   },
+   "de": {
+    "hello": "mampf!",
+    "quips": [
+     "ist das ein Pixel? *mampf*",
+     "immer hungrig",
+     "ich könnte die ganze Taskleiste essen"
+    ]
+   },
+   "zh": {
+    "hello": "嗷呜！",
+    "quips": [
+     "那是像素吗？*啊呜*",
+     "永远饿",
+     "我能吃掉整个任务栏"
+    ]
+   }
+  }
+ },
+ "phantom": {
+  "personality": "curious",
+  "move": "float",
+  "speed": 1,
+  "tag": "Curious · floats",
+  "voice": {
+   "en": {
+    "hello": "boo!",
+    "quips": [
+     "haunting your desktop since today",
+     "spooky but friendly",
+     "I go through walls. not windows."
+    ]
+   },
+   "es": {
+    "hello": "¡bu!",
+    "quips": [
+     "embrujando tu escritorio desde hoy",
+     "da miedo pero es majo",
+     "atravieso paredes. ventanas no."
+    ]
+   },
+   "fr": {
+    "hello": "bouh !",
+    "quips": [
+     "je hante ton bureau depuis aujourd'hui",
+     "effrayant mais sympa",
+     "je traverse les murs. pas les fenêtres."
+    ]
+   },
+   "pt": {
+    "hello": "bu!",
+    "quips": [
+     "assombrando sua área de trabalho desde hoje",
+     "assustador mas gente boa",
+     "atravesso paredes. janelas não."
+    ]
+   },
+   "it": {
+    "hello": "bu!",
+    "quips": [
+     "infesto il tuo desktop da oggi",
+     "spaventoso ma simpatico",
+     "attraverso i muri. le finestre no."
+    ]
+   },
+   "de": {
+    "hello": "buh!",
+    "quips": [
+     "spuke seit heute auf deinem Desktop",
+     "gruselig, aber nett",
+     "ich geh durch Wände. nicht durch Fenster."
+    ]
+   },
+   "zh": {
+    "hello": "哇！",
+    "quips": [
+     "从今天起在你桌面上闹鬼",
+     "吓人但很友善",
+     "我能穿墙，穿不了窗口"
+    ]
+   }
+  }
+ }
+}

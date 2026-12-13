@@ -1,0 +1,76 @@
+{
+ "name": "Rolly (camera)",
+ "palette": {
+  "B": "#34343A",
+  "D": "#1F1F23",
+  "L": "#9AA0A6",
+  "R": "#E5484D",
+  "E": "#FFFFFF"
+ },
+ "eyes": [
+  [
+   6,
+   4
+  ],
+  [
+   7,
+   4
+  ]
+ ],
+ "eye_h": 1,
+ "poses": {
+  "stand": {
+   "rows": [
+    "....DDDD......",
+    ".BBBBBBBBBBBB.",
+    ".BBBBLLLLBBRB.",
+    ".BBBLLDDLLBBB.",
+    ".BBBLDDDDLBBB.",
+    ".BBBLLDDLLBBB.",
+    ".BBBBLLLLBBBB.",
+    ".BBBBBBBBBBBB.",
+    "...B......B..."
+   ]
+  },
+  "walk_a": {
+   "rows": [
+    "....DDDD......",
+    ".BBBBBBBBBBBB.",
+    ".BBBBLLLLBBRB.",
+    ".BBBLLDDLLBBB.",
+    ".BBBLDDDDLBBB.",
+    ".BBBLLDDLLBBB.",
+    ".BBBBLLLLBBBB.",
+    ".BBBBBBBBBBBB.",
+    "..B........B.."
+   ]
+  },
+  "walk_b": {
+   "rows": [
+    "....DDDD......",
+    ".BBBBBBBBBBBB.",
+    ".BBBBLLLLBBRB.",
+    ".BBBLLDDLLBBB.",
+    ".BBBLDDDDLBBB.",
+    ".BBBLLDDLLBBB.",
+    ".BBBBLLLLBBBB.",
+    ".BBBBBBBBBBBB.",
+    "....B....B...."
+   ]
+  },
+  "sit": {
+   "eye_dy": 1,
+   "rows": [
+    "..............",
+    "....DDDD......",
+    ".BBBBBBBBBBBB.",
+    ".BBBBLLLLBBRB.",
+    ".BBBLLDDLLBBB.",
+    ".BBBLDDDDLBBB.",
+    ".BBBLLDDLLBBB.",
+    ".BBBBLLLLBBBB.",
+    ".BBBBBBBBBBBB."
+   ]
+  }
+ }
+}

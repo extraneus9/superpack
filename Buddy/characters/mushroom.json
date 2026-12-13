@@ -1,0 +1,79 @@
+{
+ "name": "Shroom (mushroom)",
+ "palette": {
+  "B": "#E5484D",
+  "W": "#FFF4EA",
+  "S": "#F3E2C7",
+  "E": "#1B1B1B"
+ },
+ "eyes": [
+  [
+   4,
+   6
+  ],
+  [
+   7,
+   6
+  ]
+ ],
+ "eye_h": 2,
+ "poses": {
+  "stand": {
+   "rows": [
+    "...BBBBBB...",
+    "..BBWWBBBB..",
+    ".BBBWWBBWBB.",
+    "BBBBBBBBBBBB",
+    "BWBBBBBBBWWB",
+    "...SSSSSS...",
+    "...SSSSSS...",
+    "...SSSSSS...",
+    "...SSSSSS...",
+    "...S....S..."
+   ]
+  },
+  "walk_a": {
+   "rows": [
+    "...BBBBBB...",
+    "..BBWWBBBB..",
+    ".BBBWWBBWBB.",
+    "BBBBBBBBBBBB",
+    "BWBBBBBBBWWB",
+    "...SSSSSS...",
+    "...SSSSSS...",
+    "...SSSSSS...",
+    "...SSSSSS...",
+    "....S..S...."
+   ]
+  },
+  "walk_b": {
+   "rows": [
+    "...BBBBBB...",
+    "..BBWWBBBB..",
+    ".BBBWWBBWBB.",
+    "BBBBBBBBBBBB",
+    "BWBBBBBBBWWB",
+    "...SSSSSS...",
+    "...SSSSSS...",
+    "...SSSSSS...",
+    "...SSSSSS...",
+    "..S......S.."
+   ]
+  },
+  "sit": {
+   "eye_dy": 1,
+   "rows": [
+    "............",
+    "...BBBBBB...",
+    "..BBWWBBBB..",
+    ".BBBWWBBWBB.",
+    "BBBBBBBBBBBB",
+    "BWBBBBBBBWWB",
+    "...SSSSSS...",
+    "...SSSSSS...",
+    "...SSSSSS...",
+    "...SSSSSS..."
+   ]
+  }
+ }
+}

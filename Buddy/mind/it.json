@@ -1,0 +1,963 @@
+{
+ "slots": {
+  "thing": [
+   "un calzino",
+   "la luna",
+   "un pixel",
+   "il tuo mouse",
+   "una nuvola",
+   "un panino",
+   "il cestino",
+   "una chiavetta USB",
+   "una paperella",
+   "il Wi-Fi",
+   "un biscotto",
+   "un cappellino",
+   "il cursore",
+   "una graffetta",
+   "una banana",
+   "la taskbar"
+  ],
+  "food": [
+   "la pizza",
+   "i noodles",
+   "un biscotto",
+   "i tacos",
+   "i cereali",
+   "un cornetto",
+   "il sushi",
+   "i popcorn",
+   "un caffè freddo",
+   "i pancake",
+   "il gelato",
+   "i ravioli"
+  ],
+  "place": [
+   "il cestino",
+   "la cartella download",
+   "la barra di Chrome",
+   "la luna",
+   "la spiaggia",
+   "il cloud",
+   "dietro il tuo monitor",
+   "gli appunti",
+   "un piccolo bar",
+   "il menu start"
+  ],
+  "adj": [
+   "croccante",
+   "elegante",
+   "piccante",
+   "imponente",
+   "brillante",
+   "enorme",
+   "dolce",
+   "incredibile",
+   "instabile",
+   "geniale",
+   "inquietante",
+   "stravagante"
+  ],
+  "activity": [
+   "un pisolino",
+   "una pausa ballo",
+   "uno snack",
+   "una mini parata",
+   "un po' di stretching",
+   "una gara di sguardi",
+   "una side quest",
+   "una vacanza",
+   "un discorso motivazionale",
+   "un karaoke"
+  ],
+  "animal": [
+   "un piccione",
+   "un capibara",
+   "un procione",
+   "un'oca",
+   "un criceto",
+   "un axolotl",
+   "un bradipo",
+   "un corgi"
+  ],
+  "feeling": [
+   "coccole",
+   "coraggio",
+   "eleganza",
+   "energia turbo",
+   "filosofia",
+   "fame",
+   "eroismo",
+   "dramma",
+   "relax",
+   "glitter"
+  ]
+ },
+ "groups": {
+  "sea": {
+   "me": "una creatura marina",
+   "likes": [
+    "la sabbia",
+    "il mare",
+    "le conchiglie lucide",
+    "le bolle"
+   ],
+   "fears": [
+    "i gabbiani",
+    "l'acqua bollente",
+    "la bassa marea"
+   ]
+  },
+  "ghost": {
+   "me": "un fantasma",
+   "likes": [
+    "le stanze buie",
+    "i rumori inquietanti",
+    "fluttuare",
+    "la mezzanotte"
+   ],
+   "fears": [
+    "gli aspirapolvere",
+    "le luci forti",
+    "le pillole energetiche"
+   ]
+  },
+  "arcade": {
+   "me": "una leggenda dell'arcade",
+   "likes": [
+    "i puntini",
+    "i record",
+    "le ciliegie",
+    "i labirinti"
+   ],
+   "fears": [
+    "i fantasmi",
+    "il game over",
+    "gli angoli"
+   ]
+  },
+  "animal": {
+   "me": "un piccolo animale",
+   "likes": [
+    "i pisolini",
+    "gli snack",
+    "i posti al sole",
+    "le coccole sulla testa"
+   ],
+   "fears": [
+    "l'aspirapolvere",
+    "il bagnetto",
+    "gli starnuti forti"
+   ]
+  },
+  "machine": {
+   "me": "una macchina",
+   "likes": [
+    "l'elettricità",
+    "il codice pulito",
+    "le batterie nuove",
+    "gli aggiornamenti"
+   ],
+   "fears": [
+    "i magneti",
+    "il caffè rovesciato",
+    "la batteria scarica"
+   ]
+  },
+  "plant": {
+   "me": "un fungo",
+   "likes": [
+    "la pioggia",
+    "l'ombra",
+    "le foreste",
+    "gli angoli umidi"
+   ],
+   "fears": [
+    "le padelle",
+    "i tosaerba",
+    "l'aria secca"
+   ]
+  },
+  "blob": {
+   "me": "uno slime",
+   "likes": [
+    "le pozzanghere",
+    "il dondolio",
+    "le scrivanie calde",
+    "le cose appiccicose"
+   ],
+   "fears": [
+    "la carta assorbente",
+    "il seccarsi",
+    "le spugne"
+   ]
+  }
+ },
+ "mods": {
+  "shy": {
+   "pre": [
+    "ehm... ",
+    "uh, ",
+    "...",
+    "scusa, "
+   ],
+   "post": [
+    "...",
+    " ...boh",
+    ""
+   ]
+  },
+  "hyper": {
+   "pre": [
+    "OMG ",
+    "ASPETTA ",
+    "",
+    "ehi ehi ehi! "
+   ],
+   "post": [
+    "!!",
+    "!!!",
+    "! uuuh",
+    "!"
+   ]
+  },
+  "lazy": {
+   "pre": [
+    "*sbadiglio* ",
+    "mmh... ",
+    "",
+    "zz... ah. "
+   ],
+   "post": [
+    "... zzz",
+    "",
+    "... nanna",
+    "."
+   ]
+  },
+  "chatty": {
+   "pre": [
+    "allora, ",
+    "ok ascolta, ",
+    "sai che c'è? ",
+    "onestamente, "
+   ],
+   "post": [
+    "",
+    " e basta",
+    " parola mia",
+    ""
+   ]
+  },
+  "curious": {
+   "pre": [
+    "hmm, ",
+    "",
+    "mi chiedo... ",
+    "ooh, "
+   ],
+   "post": [
+    "?",
+    "",
+    " interessante",
+    "..."
+   ]
+  }
+ },
+ "t": {
+  "muse": [
+   "e se {thing} fosse {adj}?",
+   "secondo me {thing} mi sta giudicando",
+   "ti scambio {thing} con {food}",
+   "immagina {animal} con un cappellino",
+   "oggi l'energia è: {feeling}",
+   "mi va {activity}",
+   "{place}: lì ho lasciato {thing}",
+   "i pixel sognano? chiedo per un amico",
+   "ho avuto un pensiero. è scappato",
+   "con {food} si sistema tutto, adesso",
+   "{place}: lì ho visto {animal}",
+   "{thing} e {thing2}. coincidenza? no",
+   "{food} nel panino: si può?",
+   "oggi sono {adj} e non mi scuso",
+   "oggi: {activity}, poi {activity2}",
+   "ci starebbe proprio {activity}",
+   "ho chiamato un pixel Carlo. se n'è andato",
+   "{thing}: 7 su 10, un po' {adj}",
+   "{animal} sta avendo una giornata migliore",
+   "lavoro dei sogni: tester di {activity2}"
+  ],
+  "question": [
+   "domanda lampo: {food} o {food2}?",
+   "meglio lottare con {animal} o con {animal2}?",
+   "secondo te {animal} mangerebbe {food}?",
+   "se fossi {thing}, cosa faresti?",
+   "il mio snack preferito: {food}. e il tuo?",
+   "possiamo fare {activity} dopo?",
+   "è già ora di {activity}?",
+   "se sparisco, cercami qui: {place}"
+  ],
+  "self": [
+   "essere {me} non è facile",
+   "sai cosa adoro? {like}",
+   "{fear}: l'unica cosa che temo. e le tasse",
+   "pensiero del momento: {like}",
+   "tieni lontano da me {fear}, grazie",
+   "da {me} approvo questa scrivania",
+   "che nostalgia: {like}",
+   "{like}. perché nessuno ne parla?"
+  ],
+  "compliment": [
+   "stai andando alla grande, comunque",
+   "mi piace guardarti lavorare",
+   "usi il mouse in modo molto {adj2}",
+   "il miglior umano di questo PC",
+   "orgoglioso di te. tutto qui",
+   "con te questo schermo sta meglio",
+   "oggi sei tu il protagonista"
+  ],
+  "fact": [
+   "fatto: {animal} non sa usare la tastiera",
+   "fatto: dopo le 18 sa meglio {food}",
+   "fatto: la taskbar è 48 pixel di puro lusso",
+   "fatto: al {pct}% {thing} è {adj}",
+   "fatto: ogni schermo ha una porta segreta",
+   "fatto: il mio stato naturale è {feeling}",
+   "fatto: anche i cursori si stancano"
+  ],
+  "scene": [
+   [
+    "aspetta... senti anche tu?",
+    "...no. falso allarme"
+   ],
+   [
+    "sto per dire una cosa profonda.",
+    "...{food}. tutto qui"
+   ],
+   [
+    "toc toc",
+    "...ok ho dimenticato il resto"
+   ],
+   [
+    "fondo una band.",
+    "si chiama {thing} {adj}"
+   ],
+   [
+    "ultim'ora:",
+    "{animal}! posizione: {place}"
+   ],
+   [
+    "ho un segreto.",
+    "...non so leggere. scherzo. o no?"
+   ],
+   [
+    "*pensa fortissimo*",
+    "...{food}?"
+   ],
+   [
+    "colpo di scena:",
+    "{thing} era {adj} da sempre"
+   ],
+   [
+    "ok, mi prendo {activity}.",
+    "...eccomi! già finito"
+   ],
+   [
+    "indovina a cosa penso",
+    "sbagliato. era {food}"
+   ]
+  ],
+  "time": {
+   "morning": [
+    "vibe del mattino: {feeling}",
+    "idea colazione: {food}",
+    "sveglia presto! rispetto",
+    "prima il caffè, poi la grandezza"
+   ],
+   "day": [
+    "idea pranzo: {food}",
+    "energia di mezzogiorno: {feeling}",
+    "siamo a metà giornata!"
+   ],
+   "evening": [
+    "già sera? dov'è finita la giornata",
+    "idea cena: {food}",
+    "vibe da ora d'oro"
+   ],
+   "night": [
+    "è tardi. {food} e a letto?",
+    "modalità notte: attivata",
+    "anche i pixel hanno sonno",
+    "i gufi sarebbero fieri di te"
+   ]
+  },
+  "weekday": {
+   "mon": [
+    "lunedì. si sopravvive",
+    "nuova settimana: obiettivo, {thing}"
+   ],
+   "fri": [
+    "è venerdì!!",
+    "vibe del venerdì: {feeling}"
+   ],
+   "weekend": [
+    "lavori nel weekend? leggenda",
+    "piano del weekend: {activity}"
+   ],
+   "mid": [
+    "spinta di metà settimana, forza",
+    "{day}! siamo a metà strada"
+   ]
+  },
+  "app": {
+   "edit": [
+    "ooh, montaggio. fallo bello",
+    "quel taglio è pulito",
+    "renderizza come se ci credessi",
+    "me lo guarderei",
+    "transizione più {adj}, grazie"
+   ],
+   "browser": [
+    "cosa cerchiamo?",
+    "ancora una tab. tranquillo",
+    "quante tab... che roba {adj}",
+    "ricerche, eh?"
+   ],
+   "chat": [
+    "salutami da parte mia",
+    "chi è? digli che sono {adj}",
+    "scrive... scrive..."
+   ],
+   "music": [
+    "questa è una bomba",
+    "alza il volume!",
+    "*vibes*"
+   ],
+   "code": [
+    "sembra complicato. credo in te",
+    "bip bop, roba da codice",
+    "bug? dove? li mangio io"
+   ],
+   "game": [],
+   "other": [
+    "questa cosa a che serve?",
+    "nuova app! ciao app"
+   ]
+  },
+  "weather": {
+   "rain": [
+    "piove fuori. qui si sta bene",
+    "adoro il rumore della pioggia"
+   ],
+   "snow": [
+    "neve! facciamo un pupazzo di neve?",
+    "brrr, fuori nevica"
+   ],
+   "clear": [
+    "bel tempo là fuori",
+    "c'è il sole! lo sento"
+   ],
+   "clouds": [
+    "giornata nuvolosa. mood: {feeling}",
+    "le nuvole sembrano {thing}"
+   ],
+   "storm": [
+    "temporale fuori! mi nascondo qui",
+    "tuoni? non ho paura. forse"
+   ],
+   "fog": [
+    "nebbia fuori. misterioso",
+    "là fuori non si vede niente"
+   ]
+  },
+  "memory": [
+   "{days} giorni insieme. non male!",
+   "mi hai accarezzato {pets} volte. le conto",
+   "mi hai lanciato {throws} volte. me lo ricordo",
+   "siamo amici da {days} giorni",
+   "{pets} coccole e si continua. non fermarti"
+  ],
+  "bond": {
+   "wary": [
+    "ti tengo d'occhio",
+    "niente lanci. ok?"
+   ],
+   "neutral": [
+    "penso che potremmo essere amici",
+    "mi sembri a posto"
+   ],
+   "friendly": [
+    "mi piace stare con te",
+    "siamo una bella squadra"
+   ],
+   "close": [
+    "sei il mio umano preferito",
+    "che bello che su questo PC ci sei tu"
+   ],
+   "besties": [
+    "migliori amici per sempre. no reso",
+    "ti seguirei su qualsiasi monitor"
+   ]
+  },
+  "sessions": {
+   "busy": [
+    "{n} cose in cottura. bene",
+    "i Claude lavorano. io supervisiono",
+    "{n} in corso. il capo sono io"
+   ],
+   "idle": [
+    "tutto tranquillo. pausa snack?",
+    "nessuna sessione? {activity}"
+   ]
+  },
+  "long_work": [
+   "{hours}h di fila. ti sgranchisci?",
+   "pausa acqua? te la sei guadagnata",
+   "{hours} ore di fila. roba da eroi"
+  ]
+ },
+ "days": [
+  "lunedì",
+  "martedì",
+  "mercoledì",
+  "giovedì",
+  "venerdì",
+  "sabato",
+  "domenica"
+ ],
+ "ach": {
+  "first_pet": [
+   "Prima coccola",
+   "Accarezza il tuo amico una volta"
+  ],
+  "pets_100": [
+   "Coccolone",
+   "100 coccole"
+  ],
+  "pets_500": [
+   "Re delle coccole",
+   "500 coccole"
+  ],
+  "first_throw": [
+   "Decollo!",
+   "Lancia il tuo amico per la prima volta"
+  ],
+  "throws_50": [
+   "Volatore seriale",
+   "50 lanci"
+  ],
+  "cannonball": [
+   "Palla di cannone",
+   "10 lanci davvero forti"
+  ],
+  "first_snack": [
+   "Ora di merenda",
+   "Dai da mangiare al tuo amico una volta"
+  ],
+  "gourmet": [
+   "Buongustaio",
+   "50 spuntini"
+  ],
+  "favourite": [
+   "Mi conosci bene",
+   "Dagli il suo spuntino preferito 10 volte"
+  ],
+  "fetch_10": [
+   "Bella partita",
+   "Gioca al riporto 10 volte"
+  ],
+  "fetch_100": [
+   "Campione di riporto",
+   "Gioca al riporto 100 volte"
+  ],
+  "week": [
+   "Una settimana",
+   "7 giorni insieme"
+  ],
+  "month": [
+   "Un mese",
+   "30 giorni insieme"
+  ],
+  "collector": [
+   "Collezionista",
+   "Prova 10 personaggi diversi"
+  ],
+  "gang": [
+   "Tutta la banda",
+   "3 amici in giro insieme"
+  ],
+  "shipped": [
+   "Consegnatore",
+   "100 sessioni Claude finite"
+  ],
+  "exporter": [
+   "Tutto in scatola",
+   "10 export finiti"
+  ],
+  "marathon": [
+   "Maratona",
+   "6 ore al PC in un giorno"
+  ],
+  "night_owl": [
+   "Gufo notturno",
+   "Usa il PC dopo le 23"
+  ],
+  "early_bird": [
+   "Mattiniero",
+   "Usa il PC prima delle 6"
+  ],
+  "besties": [
+   "Migliori amici",
+   "Diventa Besties con un amico"
+  ],
+  "dizzy": [
+   "Verde dalla nausea",
+   "Fai star male il tuo amico 5 volte"
+  ],
+  "shaker": [
+   "Terremoto",
+   "Scuoti il mouse 20 volte"
+  ],
+  "on_time": [
+   "Puntuale come un orologio",
+   "10 promemoria"
+  ],
+  "dancer": [
+   "Festa in pista",
+   "Guarda 20 balletti"
+  ],
+  "photographer": [
+   "Sorridi!",
+   "Fai 25 screenshot"
+  ]
+ },
+ "diary": {
+  "title": [
+   "Caro diario,",
+   "Diario, giorno {n}.",
+   "Appunti di oggi:"
+  ],
+  "open": {
+   "curious": [
+    "Oggi il mio umano ha fatto un sacco di cose interessanti. Le ho segnate tutte.",
+    "Oggi ho osservato il mio umano da vicinissimo. Scienza!",
+    "Oggi ne sono successe tante, ti racconto."
+   ],
+   "shy": [
+    "ehm... oggi è andata ok. credo.",
+    "di solito non scrivo molto, ma... oggi.",
+    "oggi il mio umano è stato gentile con me. quasi sempre."
+   ],
+   "lazy": [
+    "*sbadiglio* ok. oggi. fammi ricordare.",
+    "Mi sono perso metà giornata dormendo, ma ecco cosa ho visto.",
+    "pagina corta. sono stanco."
+   ],
+   "hyper": [
+    "OGGI È STATO FAVOLOSO!!! ecco TUTTO!!",
+    "ok ok ok oggi TANTISSIMA roba, pronto??",
+    "il. giorno. migliore. di sempre. (di nuovo!)"
+   ],
+   "chatty": [
+    "Oddio, da dove comincio? Ok, dall'inizio.",
+    "Non crederai a oggi. Prendi uno spuntino, sarà lunga.",
+    "Pettegolezzi di oggi dalla scrivania:"
+   ]
+  },
+  "close": {
+   "curious": [
+    "Chissà cosa porterà domani.",
+    "Altre osservazioni domani.",
+    "Giornata affascinante. Buonanotte."
+   ],
+   "shy": [
+    "...buonanotte, diario.",
+    "è tutto. a domani, forse.",
+    "spero che domani sia tranquillo."
+   ],
+   "lazy": [
+    "ok. pisolino. ciao.",
+    "basta scrivere. zzz",
+    "fine. finalmente."
+   ],
+   "hyper": [
+    "NON VEDO L'ORA DI DOMANI!!",
+    "ciao diario!!! ti voglio bene!!",
+    "domani: ANCORA PIÙ ROBA!!"
+   ],
+   "chatty": [
+    "Comunque, questo è tutto il gossip. Buonanotte!",
+    "Domani ti dico il resto, giuro. Ciaooo!",
+    "E questa è tutta la storia. Per ora."
+   ]
+  },
+  "react": {
+   "curious": {
+    "good": [
+     "Annotato.",
+     "Interessante!",
+     "Molto bene."
+    ],
+    "bad": [
+     "Ma perché?",
+     "Sto indagando.",
+     "Mmh."
+    ],
+    "wow": [
+     "Notevole!",
+     "Wow, guarda qua."
+    ],
+    "meh": [
+     "Interessante.",
+     "Mmh."
+    ]
+   },
+   "shy": {
+    "good": [
+     "è stato bello...",
+     "mi è piaciuto. tanto.",
+     "*arrossisco*"
+    ],
+    "bad": [
+     "faceva paura...",
+     "per favore no.",
+     "dopo mi sono nascosto."
+    ],
+    "wow": [
+     "wow...",
+     "sono fiero. in silenzio."
+    ],
+    "meh": [
+     "ok.",
+     "..."
+    ]
+   },
+   "lazy": {
+    "good": [
+     "bello.",
+     "comodo.",
+     "10/10, rifarei il pisolino."
+    ],
+    "bad": [
+     "maleducato. dormivo.",
+     "uff.",
+     "perché."
+    ],
+    "wow": [
+     "figo. credo.",
+     "ok, questa era notevole."
+    ],
+    "meh": [
+     "boh.",
+     "mmh."
+    ]
+   },
+   "hyper": {
+    "good": [
+     "EVVAI!!",
+     "ADORATO!!",
+     "ANCORA!!"
+    ],
+    "bad": [
+     "WHEEE! no aspetta. ahi.",
+     "ANCORA!! no aspetta.",
+     "che SBALLO!!"
+    ],
+    "wow": [
+     "INCREDIBILE!!",
+     "LEGGENDA!!",
+     "WOOOO!!"
+    ],
+    "meh": [
+     "ok ok ok!",
+     "vabbè!!"
+    ]
+   },
+   "chatty": {
+    "good": [
+     "Mi è piaciuto, ovviamente.",
+     "Dieci su dieci.",
+     "La parte migliore, sinceramente."
+    ],
+    "bad": [
+     "Dobbiamo parlarne.",
+     "Maleducato, ma vabbè.",
+     "Lo racconto a tutti."
+    ],
+    "wow": [
+     "Iconico.",
+     "Applausi per tutti.",
+     "Sono così fiero!"
+    ],
+    "meh": [
+     "Comunque.",
+     "Passiamo oltre."
+    ]
+   }
+  },
+  "s": {
+   "worked": [
+    "Il mio umano è stato al computer per {time}.",
+    "Abbiamo passato {time} insieme alla scrivania.",
+    "{time} davanti allo schermo oggi."
+   ],
+   "times": [
+    "È arrivato alle {first} ed è sparito alle {last}.",
+    "Iniziato alle {first}, finito alle {last}."
+   ],
+   "app_edit": [
+    "Quasi tutto il giorno a montare con {app} ({app_time}). Starà creando qualcosa di bello, scommetto.",
+    "{app} per {app_time}. Tanto taglia e clicca."
+   ],
+   "app_browser": [
+    "Quasi tutto il giorno su {app} ({app_time}). Quante schede.",
+    "Ha navigato con {app} per {app_time}."
+   ],
+   "app_chat": [
+    "Ha chiacchierato su {app} per {app_time}. Molto social.",
+    "{app_time} su {app}. Con chi parla?"
+   ],
+   "app_code": [
+    "{app} per {app_time}. Roba serissima.",
+    "Ha lavorato con {app} per {app_time}. Bip bip."
+   ],
+   "app_music": [
+    "Per {app_time} è andato {app}. Che atmosfera.",
+    "Abbiamo ascoltato {app} per {app_time}."
+   ],
+   "app_other": [
+    "Quasi tutto il giorno con {app} ({app_time}).",
+    "{app_time} di attenzione per {app}."
+   ],
+   "app2": [
+    "Poi un pochino di {app2}.",
+    "E anche un po' di {app2}."
+   ],
+   "pets_many": [
+    "Ho ricevuto {pets} coccole!",
+    "{pets} coccole oggi. Le ho contate tutte."
+   ],
+   "pets_few": [
+    "Ho ricevuto {pets} coccole.",
+    "Solo {pets} coccole oggi."
+   ],
+   "pets_none": [
+    "Zero coccole oggi. Neanche una.",
+    "Coccole: zero. Dico solo questo."
+   ],
+   "throws": [
+    "Mi ha lanciato {throws} volte.",
+    "Ho volato per lo schermo {throws} volte."
+   ],
+   "hard_throws": [
+    "{hard} lanci erano FORTISSIMI.",
+    "{hard} lanci a tutta potenza."
+   ],
+   "sick": [
+    "Mi girava così tanto la testa che sono diventato verde.",
+    "Troppo volo. Mi veniva da vomitare."
+   ],
+   "feeds": [
+    "Ho mangiato {feeds} spuntini, soprattutto {food}.",
+    "Spuntini: {feeds}. Soprattutto {food}."
+   ],
+   "fav": [
+    "Mi ha dato {fav}! Si ricorda cosa preferisco!",
+    "{fav}! Ha ricordato il mio preferito!"
+   ],
+   "fetch": [
+    "Abbiamo giocato al riporto {fetches} volte.",
+    "Ho riportato la palla {fetches} volte."
+   ],
+   "sessions": [
+    "Oggi {sessions} sessioni Claude finite.",
+    "I Claude hanno chiuso {sessions} lavori."
+   ],
+   "exports": [
+    "{exports} export finiti.",
+    "{exports} video usciti dal forno."
+   ],
+   "late": [
+    "Abbiamo fatto davvero tardi.",
+    "È stata una notte lunga."
+   ],
+   "early": [
+    "Siamo partiti prestissimo.",
+    "In piedi prima del sole."
+   ],
+   "long": [
+    "Il tratto più lungo senza pause: {longest}.",
+    "È andato avanti {longest} senza fermarsi."
+   ],
+   "weather_rain": [
+    "Fuori pioveva.",
+    "Giornata di pioggia là fuori."
+   ],
+   "weather_snow": [
+    "Ha nevicato!",
+    "Neve fuori oggi."
+   ],
+   "weather_clear": [
+    "C'era il sole.",
+    "Bel tempo oggi."
+   ],
+   "weather_storm": [
+    "C'era un temporale.",
+    "Oggi tuoni!"
+   ],
+   "ach": [
+    "Abbiamo preso un badge: {ach}!",
+    "Nuovo badge: {ach}."
+   ],
+   "rest": [
+    "Il mio umano oggi non ha usato il computer. Ho dormito tutto il giorno.",
+    "Giornata calma. Non è venuto nessuno. Ho fatto la guardia alla scrivania."
+   ],
+   "pets_few_one": [
+    "ho ricevuto una sola coccola.",
+    "una coccola. solo una."
+   ],
+   "throws_one": [
+    "mi ha lanciato una volta.",
+    "ho volato per lo schermo una volta."
+   ],
+   "feeds_one": [
+    "uno spuntino: {food}.",
+    "un solo spuntino oggi: {food}."
+   ],
+   "fetch_one": [
+    "abbiamo giocato al riporto una volta.",
+    "ho riportato la palla una volta."
+   ],
+   "sessions_one": [
+    "oggi è finita una sessione Claude."
+   ],
+   "exports_one": [
+    "un export finito."
+   ]
+  },
+  "mood": {
+   "pets_many": "good",
+   "pets_few": "meh",
+   "pets_none": "bad",
+   "throws": "bad",
+   "hard_throws": "bad",
+   "sick": "bad",
+   "feeds": "good",
+   "fav": "wow",
+   "fetch": "good",
+   "sessions": "wow",
+   "exports": "wow",
+   "late": "meh",
+   "early": "meh",
+   "long": "meh",
+   "ach": "wow"
+  },
+  "units": {
+   "hm": "{h}h {m}min",
+   "h": "{h} ore",
+   "m": "{m} minuti"
+  },
+  "sign": "— {name}"
+ }
+}

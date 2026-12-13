@@ -121,5 +121,19 @@
       "Light on your PC: a plain Python engine, no account, no telemetry, nothing sent out."
     ],
     "note": "Windows only. The online check is optional and needs your own free VirusTotal key. It never replaces Windows Security — run it alongside."
+  },
+  "buddy": {
+    "desc": "A little pixel pet that lives on your taskbar.",
+    "lead": "A pixel companion that walks along your taskbar, climbs your windows and reacts to you: pet it, throw it, feed it. If you use Claude Code, it also acts out your sessions, running over when one needs you.",
+    "points": [
+      "15 characters, each with its own personality, voice and way of moving, in any colour you pick.",
+      "Pet it, drag it, throw it: it bounces off your screen edges and lands on your windows.",
+      "A friendship that grows: it starts tiny and grows as your bond does, and each character keeps its own.",
+      "Snacks, a ball to play fetch with, 26 badges and a diary it writes about your day.",
+      "Claude Code sessions: it runs to you when one needs you and celebrates when one finishes (one click to connect, one to undo).",
+      "Talks in 7 languages, with jokes and thoughts of its own; choose how playful it is.",
+      "Stays out of the way: hides when a game is open, and uses very little of your PC."
+    ],
+    "note": "Windows only. Starts with Windows; one switch in its panel turns that off. The Claude Code part is optional: without it, Buddy is simply a pet."
   }
 }

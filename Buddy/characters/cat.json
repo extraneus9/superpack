@@ -1,0 +1,120 @@
+{
+ "name": "Miso (cat)",
+ "palette": {
+  "B": "#F2A65A",
+  "P": "#F7A1B5",
+  "E": "#1B1B1B"
+ },
+ "eyes": [
+  [
+   3,
+   3
+  ],
+  [
+   6,
+   3
+  ]
+ ],
+ "eye_h": 2,
+ "poses": {
+  "stand": {
+   "rows": [
+    ".B......B.....",
+    ".BB....BB.....",
+    ".BBBBBBBB.....",
+    ".BBBBBBBB.....",
+    ".BBBBBBBB....B",
+    ".BBBPPBBB....B",
+    "..BBBBBBBBBBB.",
+    "..BBBBBBBBBB..",
+    "..BBBBBBBBBB..",
+    "..B.B....B.B.."
+   ]
+  },
+  "walk_a": {
+   "rows": [
+    ".B......B.....",
+    ".BB....BB.....",
+    ".BBBBBBBB.....",
+    ".BBBBBBBB.....",
+    ".BBBBBBBB....B",
+    ".BBBPPBBB....B",
+    "..BBBBBBBBBBB.",
+    "..BBBBBBBBBB..",
+    "..BBBBBBBBBB..",
+    "..B......B...."
+   ]
+  },
+  "walk_b": {
+   "rows": [
+    ".B......B.....",
+    ".BB....BB.....",
+    ".BBBBBBBB.....",
+    ".BBBBBBBB.....",
+    ".BBBBBBBB....B",
+    ".BBBPPBBB....B",
+    "..BBBBBBBBBBB.",
+    "..BBBBBBBBBB..",
+    "..BBBBBBBBBB..",
+    "....B......B.."
+   ]
+  },
+  "arms_up": {
+   "rows": [
+    ".B......B.....",
+    ".BB....BB.....",
+    ".BBBBBBBB....B",
+    ".BBBBBBBB....B",
+    ".BBBBBBBB...B.",
+    ".BBBPPBBB..B..",
+    "..BBBBBBBBBB..",
+    "..BBBBBBBBBB..",
+    "..BBBBBBBBBB..",
+    ".B..B....B..B."
+   ]
+  },
+  "dangle_a": {
+   "rows": [
+    ".B......B.....",
+    ".BB....BB.....",
+    ".BBBBBBBB....B",
+    ".BBBBBBBB....B",
+    ".BBBBBBBB...B.",
+    ".BBBPPBBB..B..",
+    "..BBBBBBBBBB..",
+    "..BBBBBBBBBB..",
+    "..BBBBBBBBBB..",
+    "..B......B...."
+   ]
+  },
+  "dangle_b": {
+   "rows": [
+    ".B......B.....",
+    ".BB....BB.....",
+    ".BBBBBBBB....B",
+    ".BBBBBBBB....B",
+    ".BBBBBBBB...B.",
+    ".BBBPPBBB..B..",
+    "..BBBBBBBBBB..",
+    "..BBBBBBBBBB..",
+    "..BBBBBBBBBB..",
+    "....B......B.."
+   ]
+  },
+  "sit": {
+   "eye_dy": 1,
+   "rows": [
+    "..............",
+    ".B......B.....",
+    ".BB....BB.....",
+    ".BBBBBBBB.....",
+    ".BBBBBBBB.....",
+    ".BBBBBBBB....B",
+    ".BBBPPBBB....B",
+    "..BBBBBBBBBBB.",
+    "..BBBBBBBBBB..",
+    "..BBBBBBBBBB.."
+   ]
+  }
+ }
+}

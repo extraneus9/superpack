@@ -1,0 +1,527 @@
+{
+ "language": "Español",
+ "poke": [
+  "¡oye!",
+  "bup",
+  "me haces cosquillas",
+  "hola :)",
+  "¡cuidado!",
+  "¿sí?",
+  "eso lo sentí"
+ ],
+ "poke_busy": [
+  "¡ocupado! {w} en marcha",
+  "¡estoy trabajando!",
+  "shh, van {w}",
+  "no puedo, estoy cocinando"
+ ],
+ "angry": [
+  "¡YA PARA! >:(",
+  "qué grosero",
+  "me voy.",
+  "se acabó."
+ ],
+ "shy": [
+  "...¿hola?",
+  "me estás mirando",
+  "¿tengo algo en la cara?"
+ ],
+ "wave": [
+  "¿necesitas algo?",
+  "holiii",
+  "aquí estoy"
+ ],
+ "pet": [
+  "<3",
+  "jeje",
+  "más porfa",
+  "el mejor día"
+ ],
+ "startle": [
+  "¡¡!!",
+  "¡ya desperté!",
+  "no estaba dormido"
+ ],
+ "yawn": [
+  "*bostezo*",
+  "*estiramiento*"
+ ],
+ "ow": [
+  "auch.",
+  "lo hice a propósito"
+ ],
+ "gotcha": [
+  "¡te pillé!",
+  "te atrapé",
+  "bu"
+ ],
+ "sing": [
+  "la la la",
+  "tu ru ru"
+ ],
+ "look": [
+  "¿mm?",
+  "¿qué fue eso?"
+ ],
+ "zoomies": [
+  "¡A TODA VELOCIDAD!",
+  "nyoom"
+ ],
+ "done": [
+  "{name} terminó",
+  "listo: {name}",
+  "¡{name} acabó!"
+ ],
+ "asking": [
+  "{name} te necesita",
+  "{name} tiene una pregunta"
+ ],
+ "started": [
+  "nueva sesión: {name}",
+  "arrancando {name}"
+ ],
+ "waiting": [
+  "{name} lleva {m} min esperando",
+  "sigue esperando: {name} ({m} min)"
+ ],
+ "long_run": [
+  "{name} lleva {m} min cocinando",
+  "{name}: {m} min y contando"
+ ],
+ "welcome": [
+  "¡bienvenido de vuelta!",
+  "¡volviste!"
+ ],
+ "welcome_done": [
+  "¡volviste! {n} terminaron mientras no estabas",
+  "¡hola! {n} listas"
+ ],
+ "jokes": [
+  "le pedí un hook a la IA y me dio un anzuelo.",
+  "mi render va al 99%. lleva una hora al 99%.",
+  "no soy vago, estoy en modo ahorro.",
+  "el cliente lo quiere 'más viral'. yo también, amigo.",
+  "tengo 8 patas de atajos y sigo usando el menú.",
+  "Ctrl+Z es mi lenguaje del amor.",
+  "final_FINAL_v7_ahora_si.mp4",
+  "hoy crucé tres monitores. día de pierna.",
+  "dicen que la IA nos quitará el trabajo. yo ni tengo manos.",
+  "un momento, estoy renderizando mi personalidad",
+  "dato: los cangrejos caminan de lado porque de frente está sobrevalorado",
+  "tus pestañas abiertas son un estilo de vida",
+  "no tengo bugs. tengo features con patas.",
+  "¿por qué el prompt terminó con el modelo? demasiados negativos."
+ ],
+ "a_session": "una sesión",
+ "dizzy": [
+  "@_@",
+  "uuuf...",
+  "¡otra vez!",
+  "veo sonidos",
+  "¿dónde es arriba?"
+ ],
+ "boo": [
+  "¡bu!",
+  "¡me encontraste!",
+  "no me estaba escondiendo"
+ ],
+ "hup": [
+  "¡hop!",
+  "arriba",
+  "¡parkour!"
+ ],
+ "b_done": [
+  "listo: {name}"
+ ],
+ "b_working": [
+  "{n} trabajando"
+ ],
+ "b_need": [
+  "! {n} te necesitan"
+ ],
+ "b_need1": [
+  "! {n} te necesita"
+ ],
+ "b_none": "aún no hay sesiones",
+ "states": {
+  "asking": "pregunta",
+  "working": "trabaja",
+  "done": "listo",
+  "stale": "quieto"
+ },
+ "wheee": [
+  "¡wiii!",
+  "¡estoy volando!",
+  "aaaaa"
+ ],
+ "whoa": [
+  "eh eh eh",
+  "¡cuidado aquí arriba!",
+  "no me empujes"
+ ],
+ "annoyed": [
+  "oye. para.",
+  "una más y...",
+  "te lo advierto"
+ ],
+ "sulk": [
+  "hmph.",
+  "no te hablo",
+  "..."
+ ],
+ "forgive": [
+  "...bueno. ¿amigos?",
+  "vale, te perdono",
+  "suerte que soy mono"
+ ],
+ "im_ok": [
+  "¡estoy bien!",
+  "lo hice a propósito",
+  "nadie vio eso"
+ ],
+ "boing": [
+  "¡boing!",
+  "¡hop!",
+  "wiii"
+ ],
+ "flip": [
+  "¡mortal!",
+  "10/10",
+  "¡tachán!"
+ ],
+ "dodge": [
+  "¡fallaste!",
+  "muy lento",
+  "nop"
+ ],
+ "spin": [
+  "wiiii",
+  "vueltas",
+  "gira que gira"
+ ],
+ "faint": [
+  "x_x",
+  "*se desmaya*",
+  "demasiado..."
+ ],
+ "giggle": [
+  "jejeje",
+  "para jeje",
+  "¡cosquillas!"
+ ],
+ "blush": [
+  "ay",
+  "o-oh",
+  "*se sonroja*"
+ ],
+ "hide": [
+  "¡!",
+  "ay",
+  "no mires"
+ ],
+ "bonk": [
+  "au",
+  "bonk",
+  "mi cabeza"
+ ],
+ "bonk_ceil": [
+  "¡mi cabeza!",
+  "¡bonk!",
+  "techo: 1, yo: 0"
+ ],
+ "bonk_wall": [
+  "¡mi cara!",
+  "plaf",
+  "au au au"
+ ],
+ "sick": [
+  "me mareo",
+  "no más lanzamientos",
+  "el verde no me queda"
+ ],
+ "nailed": [
+  "¡clavado!",
+  "aterrizaje perfecto",
+  "10/10"
+ ],
+ "again": [
+  "¡otra vez!",
+  "¡otra!"
+ ],
+ "nice_throw": [
+  "¡buen tiro!",
+  "aterrizaje perfecto",
+  "¡clavado!"
+ ],
+ "typing": [
+  "clac clac",
+  "dale dale",
+  "¡qué rápido escribes!"
+ ],
+ "typing_long": [
+  "¡estás que ardes!",
+  "el teclado echa humo",
+  "imparable"
+ ],
+ "shake": [
+  "eh, más despacio",
+  "¡mis ojos!",
+  "¡terremoto!"
+ ],
+ "app": [
+  "uh, {app}",
+  "¿hora de {app}?",
+  "hola {app}"
+ ],
+ "app_edit": [
+  "¡a editar!",
+  "uh, {app}. a cocinar",
+  "déjalo bonito"
+ ],
+ "app_chat": [
+  "¿a quién escribimos?",
+  "salúdalos de mi parte",
+  "¿chismecito?"
+ ],
+ "newwin": [
+  "uh, ventana nueva",
+  "¿qué es eso?",
+  "¡una nueva!"
+ ],
+ "copy": [
+  "¡copiado!",
+  "ctrl+c, bien",
+  "listo"
+ ],
+ "shot": [
+  "¡patata!",
+  "¿saliste con mi lado bueno?",
+  "sonríe"
+ ],
+ "caps": [
+  "¿POR QUÉ GRITAMOS?",
+  "MAYÚSCULAS ACTIVADAS",
+  "BAJA LA VOZ"
+ ],
+ "late": [
+  "es tarde... ¿a dormir?",
+  "a la cama, humano",
+  "el trabajo sigue aquí mañana"
+ ],
+ "morning": [
+  "¡buenos días!",
+  "¡buenas! ¿café?",
+  "arriba, arriba"
+ ],
+ "birthday": [
+  "¡feliz cumpleaños!",
+  "¡es tu día!",
+  "¡fiesta!"
+ ],
+ "bond_up": [
+  "¡me caes mejor!",
+  "somos más amigos",
+  "¿mejores amigos?"
+ ],
+ "bond_down": [
+  "estoy algo receloso...",
+  "trátame bien",
+  "hmph."
+ ],
+ "bump": [
+  "¡uf!",
+  "¡cuidado!",
+  "¡perdón!"
+ ],
+ "come_here": [
+  "¡voy!",
+  "¡en camino!",
+  "¡aquí!"
+ ],
+ "export_done": [
+  "exportado: {name}",
+  "¡{name} listo!",
+  "¡render listo!"
+ ],
+ "proc_done": [
+  "¡{name} terminó!",
+  "¡render listo!"
+ ],
+ "friend_hi": [
+  "¡hola amigo!",
+  "¡ey!",
+  "¡qué tal!"
+ ],
+ "friend_hi_back": [
+  "¡hola!",
+  "¡ey, hola!",
+  "¡qué tal!"
+ ],
+ "friend_startle": [
+  "¡guau!",
+  "¿estás bien?",
+  "¡ay!"
+ ],
+ "missed_you": [
+  "¡te extrañé!",
+  "¡volviste!",
+  "¡yay, tú!"
+ ],
+ "reminder": [
+  "¡recordatorio!",
+  "¡es la hora!",
+  "¡oye, ya es hora!"
+ ],
+ "stay": [
+  "me quedo aquí",
+  "ok, espero"
+ ],
+ "wander": [
+  "¡libre!",
+  "¡allá voy!"
+ ],
+ "summary": [
+  "{a} te esperan, {w} trabajando, {d} listas"
+ ],
+ "summary_none": [
+  "no hay sesiones",
+  "todo tranquilo"
+ ],
+ "tag": [
+  "¡te pillé!",
+  "¡la llevas!"
+ ],
+ "tag_start": [
+  "¡allá voy!",
+  "¡te atrapo!"
+ ],
+ "tag_run": [
+  "¡no me pillas!",
+  "¡corre!"
+ ],
+ "tagged": [
+  "¡no vale!",
+  "ay, me pillaste"
+ ],
+ "rain": [
+  "está lloviendo",
+  "día de lluvia"
+ ],
+ "snow": [
+  "¡nieve!",
+  "¡está nevando!"
+ ],
+ "cold": [
+  "brr, ¡frío!",
+  "qué frío"
+ ],
+ "hot": [
+  "qué calor hoy",
+  "¡uf, calor!"
+ ],
+ "grew": [
+  "¡crecí!",
+  "¡mira, soy más grande!",
+  "¡estoy creciendo!"
+ ],
+ "shrank": [
+  "me siento más pequeño...",
+  "ay, me encogí"
+ ],
+ "presence_hello": [
+  "¿hola?",
+  "...¿estás ahí?",
+  "*mira alrededor*"
+ ],
+ "presence_where": [
+  "oye... ¿a dónde fuiste?",
+  "¿dónde estás?",
+  "¿holaaa?"
+ ],
+ "presence_still": [
+  "¿sigues ahí? te espero",
+  "bueno, me quedo vigilando"
+ ],
+ "presence_there": [
+  "¡ahí estás!",
+  "¡ay hola, volviste!"
+ ],
+ "boot_morning": [
+  "¡buenos días! ¿cómo estás?",
+  "¡buen día! ¿listo para hoy?"
+ ],
+ "boot_afternoon": [
+  "¡buenas tardes! ¿qué tal?",
+  "¡hola! ¿cómo estás hoy?"
+ ],
+ "boot_evening": [
+  "¡buenas noches! ¿qué tal tu día?",
+  "¡hola! ¿cómo estás?"
+ ],
+ "boot_night": [
+  "¿sesión nocturna? ¡hola!",
+  "hola búho nocturno, ¿cómo estás?"
+ ],
+ "boot_back": [
+  "¡te extrañé!",
+  "¡te esperé toda la noche!"
+ ],
+ "shutdown_bye": [
+  "¡chao! ¡nos vemos mañana!",
+  "¡buenas noches! ¡chao chao!",
+  "¡hasta pronto!"
+ ],
+ "sleep_bye": [
+  "hora de la siesta... zzz",
+  "a dormir con el PC..."
+ ],
+ "wake_hi": [
+  "*bosteza* ¡ya desperté! ¡hola!",
+  "qué buena siesta. ¡hola!"
+ ],
+ "lock_bye": [
+  "¡hasta pronto!",
+  "yo cuido el escritorio"
+ ],
+ "unlock_hi": [
+  "¡bienvenido de vuelta!",
+  "¡volviste!"
+ ],
+ "eat": [
+  "ñam ñam",
+  "¡rico!",
+  "*ñam ñam*",
+  "¡qué rico!"
+ ],
+ "eat_fav": [
+  "¡¡MI FAVORITO!!",
+  "¡te acordaste!",
+  "el mejor snack"
+ ],
+ "fetch_go": [
+  "¡mío!",
+  "¡la tengo!"
+ ],
+ "fetch_back": [
+  "¡otra vez! ¡otra vez!",
+  "¡toma!",
+  "¡tírala de nuevo!"
+ ],
+ "ach_unlocked": [
+  "logro: ¡{name}!",
+  "nueva medalla: ¡{name}!"
+ ],
+ "food_names": {
+  "cookie": "Galleta",
+  "fish": "Pescado",
+  "cherry": "Cerezas",
+  "carrot": "Zanahoria",
+  "pizza": "Pizza",
+  "battery": "Batería",
+  "donut": "Dona"
+ },
+ "diary_ready": [
+  "escribí sobre ayer en mi diario!",
+  "nueva página en mi diario! mírala en el panel"
+ ]
+}

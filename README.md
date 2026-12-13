@@ -17,6 +17,7 @@ One installer puts them on your computer: pick all of them or only the ones you 
 | [**FrameHUD**](./FrameHUD) | Your FPS and PC stats over any game. | Windows |
 | [**DepthMotion**](./DepthMotion) | Real footage in, pure motion out. | Windows |
 | [**Sentinel**](./Sentinel) | A free antivirus that catches and quarantines real malware. | Windows |
+| [**Buddy**](./Buddy) | A little pixel pet that lives on your taskbar. | Windows |
 
 ### the player
 A modern video and audio player that opens anything — MP4, MKV, MOV, AVI, FLAC, WAV and more — in a blink.
@@ -142,6 +143,21 @@ A lightweight antivirus that scans files and folders, watches for threats as the
 > Windows only. The online check is optional and needs your own free VirusTotal key. It never replaces Windows Security — run it alongside.
 
 **Runs on:** Windows · **Code:** [`Sentinel/`](./Sentinel) — its README explains how to run and build it.
+
+### Buddy
+A pixel companion that walks along your taskbar, climbs your windows and reacts to you: pet it, throw it, feed it. If you use Claude Code, it also acts out your sessions, running over when one needs you.
+
+- 15 characters, each with its own personality, voice and way of moving, in any colour you pick.
+- Pet it, drag it, throw it: it bounces off your screen edges and lands on your windows.
+- A friendship that grows: it starts tiny and grows as your bond does, and each character keeps its own.
+- Snacks, a ball to play fetch with, 26 badges and a diary it writes about your day.
+- Claude Code sessions: it runs to you when one needs you and celebrates when one finishes (one click to connect, one to undo).
+- Talks in 7 languages, with jokes and thoughts of its own; choose how playful it is.
+- Stays out of the way: hides when a game is open, and uses very little of your PC.
+
+> Windows only. Starts with Windows; one switch in its panel turns that off. The Claude Code part is optional: without it, Buddy is simply a pet.
+
+**Runs on:** Windows · **Code:** [`Buddy/`](./Buddy) — its README explains how to run and build it.
 
 ## What else is in here
 - [`installer/`](./installer) — the superpack setup window (the screen where you pick your apps), for Windows and Mac.

@@ -1,0 +1,528 @@
+{
+ "language": "English",
+ "poke": [
+  "hey!",
+  "boop",
+  "that tickles",
+  "hi :)",
+  "careful!",
+  "yes?",
+  "I felt that"
+ ],
+ "poke_busy": [
+  "busy! {w} running",
+  "working here!",
+  "shh, {w} going",
+  "can't talk, cooking"
+ ],
+ "angry": [
+  "STOP IT >:(",
+  "ok rude",
+  "I'm leaving.",
+  "that's it."
+ ],
+ "shy": [
+  "...hi?",
+  "you're staring",
+  "is there something on my face?"
+ ],
+ "wave": [
+  "need something?",
+  "hiii",
+  "I'm right here"
+ ],
+ "pet": [
+  "<3",
+  "hehe",
+  "more pls",
+  "best day ever"
+ ],
+ "startle": [
+  "!!",
+  "I'm up! I'm up!",
+  "wasn't sleeping"
+ ],
+ "yawn": [
+  "*yawn*",
+  "*stretch*"
+ ],
+ "ow": [
+  "ow.",
+  "I meant to do that"
+ ],
+ "gotcha": [
+  "gotcha!",
+  "caught you",
+  "boo"
+ ],
+ "sing": [
+  "la la la",
+  "doo doo doo"
+ ],
+ "look": [
+  "hmm?",
+  "what was that"
+ ],
+ "zoomies": [
+  "ZOOMIES",
+  "gotta go fast"
+ ],
+ "done": [
+  "{name} is done",
+  "done: {name}",
+  "{name} finished!"
+ ],
+ "asking": [
+  "{name} needs you",
+  "{name} has a question"
+ ],
+ "started": [
+  "new session: {name}",
+  "starting {name}"
+ ],
+ "waiting": [
+  "{name} has waited {m} min",
+  "still waiting: {name} ({m} min)"
+ ],
+ "long_run": [
+  "{name} has been cooking {m} min",
+  "{name}: {m} min and counting"
+ ],
+ "welcome": [
+  "welcome back!",
+  "you're back!"
+ ],
+ "welcome_done": [
+  "welcome back! {n} finished while you were gone",
+  "you're back! {n} done"
+ ],
+ "jokes": [
+  "I asked the AI for a hook. It gave me a fishing tip.",
+  "my render is 99% done. it has been 99% for an hour.",
+  "I'm not lazy, I'm in low-power mode.",
+  "why did the prompt break up? too many negative keywords.",
+  "I'd tell you a UDP joke, but you might not get it.",
+  "the client wants it 'more viral'. me too, buddy.",
+  "I have 8 legs worth of shortcuts and still use the menu.",
+  "Ctrl+Z is my love language.",
+  "final_FINAL_v7_real.mp4",
+  "I walked across three monitors today. leg day.",
+  "they say AI will take our jobs. I don't even have hands.",
+  "brb, rendering my personality",
+  "fun fact: crabs walk sideways because forward is overrated",
+  "your tabs are a lifestyle choice",
+  "I don't have bugs. I have features with legs."
+ ],
+ "a_session": "a session",
+ "dizzy": [
+  "@_@",
+  "whoa...",
+  "again! again!",
+  "I can see sounds",
+  "which way is up"
+ ],
+ "boo": [
+  "boo!",
+  "you found me!",
+  "I wasn't hiding"
+ ],
+ "hup": [
+  "hup!",
+  "up we go",
+  "parkour!"
+ ],
+ "b_done": [
+  "done: {name}"
+ ],
+ "b_working": [
+  "{n} working"
+ ],
+ "b_need": [
+  "! {n} need you"
+ ],
+ "b_need1": [
+  "! {n} needs you"
+ ],
+ "b_none": "no Claude sessions yet",
+ "states": {
+  "asking": "asking",
+  "working": "working",
+  "done": "done",
+  "stale": "idle"
+ },
+ "wheee": [
+  "wheee!",
+  "I'm flying!",
+  "aaaaa"
+ ],
+ "whoa": [
+  "whoa whoa",
+  "careful up here!",
+  "don't push me"
+ ],
+ "annoyed": [
+  "hey. stop.",
+  "one more and...",
+  "I'm warning you"
+ ],
+ "sulk": [
+  "hmph.",
+  "not talking to you",
+  "..."
+ ],
+ "forgive": [
+  "...fine. friends?",
+  "ok I forgive you",
+  "you're lucky I'm cute"
+ ],
+ "im_ok": [
+  "I'm ok!",
+  "meant to do that",
+  "nobody saw that"
+ ],
+ "boing": [
+  "boing!",
+  "hup!",
+  "wheee"
+ ],
+ "flip": [
+  "backflip!",
+  "10/10",
+  "ta-da!"
+ ],
+ "dodge": [
+  "missed me!",
+  "too slow",
+  "nope"
+ ],
+ "spin": [
+  "wheeee",
+  "spinny",
+  "round and round"
+ ],
+ "faint": [
+  "x_x",
+  "*faints*",
+  "too much..."
+ ],
+ "giggle": [
+  "hehehe",
+  "stop it hehe",
+  "tickles!"
+ ],
+ "blush": [
+  "eep",
+  "o-oh",
+  "*blushes*"
+ ],
+ "hide": [
+  "!",
+  "eek",
+  "don't look"
+ ],
+ "bonk": [
+  "ow",
+  "bonk",
+  "my head"
+ ],
+ "bonk_ceil": [
+  "my head!",
+  "bonk!",
+  "ceiling: 1, me: 0"
+ ],
+ "bonk_wall": [
+  "my face!",
+  "splat",
+  "ow ow ow"
+ ],
+ "sick": [
+  "I feel sick",
+  "no more throwing",
+  "green is not my color"
+ ],
+ "nailed": [
+  "nailed it!",
+  "stuck the landing",
+  "10/10"
+ ],
+ "again": [
+  "again!",
+  "do it again!"
+ ],
+ "nice_throw": [
+  "nice throw!",
+  "perfect landing",
+  "nailed it!"
+ ],
+ "typing": [
+  "clack clack",
+  "go go go",
+  "typing fast!"
+ ],
+ "typing_long": [
+  "you're on fire!",
+  "the keyboard is smoking",
+  "unstoppable"
+ ],
+ "shake": [
+  "whoa, slow down",
+  "my eyes!",
+  "earthquake!"
+ ],
+ "app": [
+  "ooh, {app}",
+  "{app} time?",
+  "hi {app}"
+ ],
+ "app_edit": [
+  "editing time!",
+  "ooh, {app}. let's cook",
+  "make it pretty"
+ ],
+ "app_chat": [
+  "who are we texting?",
+  "say hi from me",
+  "gossip time?"
+ ],
+ "newwin": [
+  "ooh, new window",
+  "what's that?",
+  "a new one!"
+ ],
+ "copy": [
+  "copied!",
+  "ctrl+c, nice",
+  "got it"
+ ],
+ "shot": [
+  "cheese!",
+  "did you get my good side?",
+  "say cheese"
+ ],
+ "caps": [
+  "WHY ARE WE YELLING",
+  "CAPS LOCK IS ON",
+  "INDOOR VOICE"
+ ],
+ "late": [
+  "it's late... bed?",
+  "go to sleep, human",
+  "the work will be here tomorrow"
+ ],
+ "morning": [
+  "good morning!",
+  "morning! coffee?",
+  "rise and shine"
+ ],
+ "birthday": [
+  "happy birthday!!",
+  "it's your day!",
+  "party time!"
+ ],
+ "bond_up": [
+  "I like you more!",
+  "we're closer now",
+  "best friends?"
+ ],
+ "bond_down": [
+  "I'm a bit wary...",
+  "be nice to me",
+  "hmph."
+ ],
+ "bump": [
+  "oof!",
+  "watch it!",
+  "excuse me!"
+ ],
+ "come_here": [
+  "coming!",
+  "on my way!",
+  "here!"
+ ],
+ "export_done": [
+  "export done: {name}",
+  "{name} is ready!",
+  "render done!"
+ ],
+ "proc_done": [
+  "{name} finished!",
+  "render done!"
+ ],
+ "friend_hi": [
+  "hey buddy!",
+  "hi friend!",
+  "yo!"
+ ],
+ "friend_hi_back": [
+  "hi!",
+  "hey there!",
+  "yo!"
+ ],
+ "friend_startle": [
+  "whoa!",
+  "you okay?!",
+  "eek!"
+ ],
+ "missed_you": [
+  "missed you!",
+  "you're back!",
+  "yay, you!"
+ ],
+ "reminder": [
+  "reminder!",
+  "time's up!",
+  "hey, it's time!"
+ ],
+ "stay": [
+  "staying here",
+  "ok, I'll wait"
+ ],
+ "wander": [
+  "free to roam!",
+  "off I go!"
+ ],
+ "summary": [
+  "{a} need you, {w} working, {d} done"
+ ],
+ "summary_none": [
+  "no sessions right now",
+  "all quiet"
+ ],
+ "tag": [
+  "tag! you're it!",
+  "got you!"
+ ],
+ "tag_start": [
+  "ready or not!",
+  "here I come!"
+ ],
+ "tag_run": [
+  "can't catch me!",
+  "run!"
+ ],
+ "tagged": [
+  "no fair!",
+  "aw, tagged"
+ ],
+ "rain": [
+  "it's raining",
+  "rainy day"
+ ],
+ "snow": [
+  "snow!!",
+  "it's snowing!"
+ ],
+ "cold": [
+  "brr, cold!",
+  "so chilly"
+ ],
+ "hot": [
+  "so hot today",
+  "phew, hot!"
+ ],
+ "grew": [
+  "I grew!",
+  "look, I'm bigger!",
+  "growing up!"
+ ],
+ "shrank": [
+  "I feel smaller...",
+  "aw, I shrank"
+ ],
+ "presence_hello": [
+  "hello?",
+  "...you there?",
+  "*looks around*"
+ ],
+ "presence_where": [
+  "hey... where'd you go?",
+  "where are you?",
+  "helloooo?"
+ ],
+ "presence_still": [
+  "still there? I'll wait",
+  "guess I'll keep watch"
+ ],
+ "presence_there": [
+  "there you are!",
+  "oh hi, you're back!"
+ ],
+ "boot_morning": [
+  "good morning! how are you?",
+  "morning! ready for today?"
+ ],
+ "boot_afternoon": [
+  "good afternoon! how's it going?",
+  "hey! how are you today?"
+ ],
+ "boot_evening": [
+  "good evening! how was your day?",
+  "evening! how are you?"
+ ],
+ "boot_night": [
+  "late night session? hi!",
+  "hey night owl, how are you?"
+ ],
+ "boot_back": [
+  "missed you!",
+  "I waited all night!"
+ ],
+ "shutdown_bye": [
+  "bye! see you tomorrow!",
+  "goodnight! bye bye!",
+  "see you soon!"
+ ],
+ "sleep_bye": [
+  "nap time... zzz",
+  "sleepy time with the PC..."
+ ],
+ "wake_hi": [
+  "*yawn* I'm up! hi!",
+  "that was a good nap. hi!"
+ ],
+ "lock_bye": [
+  "see you soon!",
+  "I'll guard the desk"
+ ],
+ "unlock_hi": [
+  "welcome back!",
+  "you're back!"
+ ],
+ "eat": [
+  "nom nom",
+  "yum!",
+  "*munch munch*",
+  "tasty!"
+ ],
+ "eat_fav": [
+  "MY FAVOURITE!!",
+  "you remembered!",
+  "best snack ever"
+ ],
+ "fetch_go": [
+  "mine!",
+  "got it!"
+ ],
+ "fetch_back": [
+  "again! again!",
+  "here you go!",
+  "throw it again!"
+ ],
+ "ach_unlocked": [
+  "achievement: {name}!",
+  "new badge: {name}!"
+ ],
+ "food_names": {
+  "cookie": "Cookie",
+  "fish": "Fish",
+  "cherry": "Cherries",
+  "carrot": "Carrot",
+  "pizza": "Pizza",
+  "battery": "Battery",
+  "donut": "Donut"
+ },
+ "diary_ready": [
+  "I wrote about yesterday in my diary!",
+  "new diary page! check the panel"
+ ]
+}

@@ -1,0 +1,76 @@
+{
+ "name": "Rex (dino)",
+ "palette": {
+  "B": "#5BBF6A",
+  "D": "#3E8F4B",
+  "W": "#FFFFFF",
+  "E": "#1B1B1B"
+ },
+ "eyes": [
+  [
+   10,
+   1
+  ]
+ ],
+ "eye_h": 1,
+ "poses": {
+  "stand": {
+   "rows": [
+    "........BBBB..",
+    ".......BBBBBB.",
+    ".......BBBBBBB",
+    ".......BBBWW..",
+    "B.....BBBBB...",
+    "BB...BBBBBBDD.",
+    ".BBBBBBBBBB...",
+    "..BBBBBBBBB...",
+    "...BB...BB....",
+    "...B....B....."
+   ]
+  },
+  "walk_a": {
+   "rows": [
+    "........BBBB..",
+    ".......BBBBBB.",
+    ".......BBBBBBB",
+    ".......BBBWW..",
+    "B.....BBBBB...",
+    "BB...BBBBBBDD.",
+    ".BBBBBBBBBB...",
+    "..BBBBBBBBB...",
+    "...BB...BB....",
+    "...B......B..."
+   ]
+  },
+  "walk_b": {
+   "rows": [
+    "........BBBB..",
+    ".......BBBBBB.",
+    ".......BBBBBBB",
+    ".......BBBWW..",
+    "B.....BBBBB...",
+    "BB...BBBBBBDD.",
+    ".BBBBBBBBBB...",
+    "..BBBBBBBBB...",
+    "...BB...BB....",
+    ".....B..B....."
+   ]
+  },
+  "sit": {
+   "eye_dy": 1,
+   "rows": [
+    "..............",
+    "........BBBB..",
+    ".......BBBBBB.",
+    ".......BBBBBBB",
+    ".......BBBWW..",
+    "B.....BBBBB...",
+    "BB...BBBBBBDD.",
+    ".BBBBBBBBBB...",
+    "..BBBBBBBBB...",
+    "...BB...BB...."
+   ]
+  }
+ },
+ "faces": "right"
+}

@@ -12,12 +12,16 @@
     "n-bloom": 2.0667,
     "n-framehud": 3.7667,
     "n-depthmotion": 4.26,
+    "n-sentinel": 2.6067,
+    "n-buddy": 2.16,
     "t-player": 3.2867,
     "t-foldernator": 3.8267,
     "t-prompterinator": 6.3,
     "t-nomorewriting": 5.6467,
     "t-bloom": 2.2533,
     "t-framehud": 3.9533,
-    "t-depthmotion": 4.4533
+    "t-depthmotion": 4.4533,
+    "t-sentinel": 2.8,
+    "t-buddy": 2.2933
   }
 }

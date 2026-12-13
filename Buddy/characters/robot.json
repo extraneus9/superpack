@@ -1,0 +1,121 @@
+{
+ "name": "Bolt (robot)",
+ "palette": {
+  "B": "#A9B4C2",
+  "D": "#5B6573",
+  "Y": "#F2C14E",
+  "E": "#38D9F5"
+ },
+ "eyes": [
+  [
+   4,
+   3
+  ],
+  [
+   7,
+   3
+  ]
+ ],
+ "eye_h": 1,
+ "poses": {
+  "stand": {
+   "rows": [
+    ".....YY.....",
+    ".....DD.....",
+    "..BBBBBBBB..",
+    "..BBBBBBBB..",
+    "..BBBBBBBB..",
+    "..BDDDDDDB..",
+    "DDBBBBBBBBDD",
+    "D.BBBBBBBB.D",
+    "...D....D...",
+    "..DD....DD.."
+   ]
+  },
+  "walk_a": {
+   "rows": [
+    ".....YY.....",
+    ".....DD.....",
+    "..BBBBBBBB..",
+    "..BBBBBBBB..",
+    "..BBBBBBBB..",
+    "..BDDDDDDB..",
+    "DDBBBBBBBBDD",
+    "D.BBBBBBBB.D",
+    "...D....D...",
+    "...DD...DD.."
+   ]
+  },
+  "walk_b": {
+   "rows": [
+    ".....YY.....",
+    ".....DD.....",
+    "..BBBBBBBB..",
+    "..BBBBBBBB..",
+    "..BBBBBBBB..",
+    "..BDDDDDDB..",
+    "DDBBBBBBBBDD",
+    "D.BBBBBBBB.D",
+    "...D....D...",
+    "..DD....DD.."
+   ]
+  },
+  "arms_up": {
+   "rows": [
+    ".....YY.....",
+    ".....DD.....",
+    "D.BBBBBBBB.D",
+    "D.BBBBBBBB.D",
+    "DDBBBBBBBBDD",
+    "..BDDDDDDB..",
+    "..BBBBBBBB..",
+    "..BBBBBBBB..",
+    "...D....D...",
+    "..DD....DD.."
+   ]
+  },
+  "dangle_a": {
+   "rows": [
+    ".....YY.....",
+    ".....DD.....",
+    "D.BBBBBBBB.D",
+    "D.BBBBBBBB.D",
+    "DDBBBBBBBBDD",
+    "..BDDDDDDB..",
+    "..BBBBBBBB..",
+    "..BBBBBBBB..",
+    "...D....D...",
+    "...DD...DD.."
+   ]
+  },
+  "dangle_b": {
+   "rows": [
+    ".....YY.....",
+    ".....DD.....",
+    "D.BBBBBBBB.D",
+    "D.BBBBBBBB.D",
+    "DDBBBBBBBBDD",
+    "..BDDDDDDB..",
+    "..BBBBBBBB..",
+    "..BBBBBBBB..",
+    "...D....D...",
+    "..DD....DD.."
+   ]
+  },
+  "sit": {
+   "eye_dy": 1,
+   "rows": [
+    "............",
+    ".....YY.....",
+    ".....DD.....",
+    "..BBBBBBBB..",
+    "..BBBBBBBB..",
+    "..BBBBBBBB..",
+    "..BDDDDDDB..",
+    "DDBBBBBBBBDD",
+    "D.BBBBBBBB.D",
+    "...D....D..."
+   ]
+  }
+ }
+}

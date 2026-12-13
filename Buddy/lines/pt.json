@@ -1,0 +1,524 @@
+{
+ "language": "Português",
+ "poke": [
+  "ei!",
+  "bip",
+  "faz cócegas",
+  "oi :)",
+  "cuidado!",
+  "sim?",
+  "senti isso"
+ ],
+ "poke_busy": [
+  "ocupado! {w} rodando",
+  "tô trabalhando!",
+  "psiu, {w} rolando",
+  "agora não, tá no forno"
+ ],
+ "angry": [
+  "PARA >:(",
+  "que grosseria",
+  "vou embora.",
+  "chega."
+ ],
+ "shy": [
+  "...oi?",
+  "você tá me encarando",
+  "tem algo na minha cara?"
+ ],
+ "wave": [
+  "precisa de algo?",
+  "oiii",
+  "tô aqui"
+ ],
+ "pet": [
+  "<3",
+  "hehe",
+  "mais, por favor",
+  "melhor dia da vida"
+ ],
+ "startle": [
+  "!!",
+  "acordei! acordei!",
+  "não tava dormindo"
+ ],
+ "yawn": [
+  "*boceja*",
+  "*se espreguiça*"
+ ],
+ "ow": [
+  "ai.",
+  "foi de propósito"
+ ],
+ "gotcha": [
+  "peguei!",
+  "te peguei",
+  "bu"
+ ],
+ "sing": [
+  "lá lá lá",
+  "du du du"
+ ],
+ "look": [
+  "hã?",
+  "o que foi isso"
+ ],
+ "zoomies": [
+  "CORRERIA",
+  "preciso correr"
+ ],
+ "done": [
+  "{name} terminou",
+  "pronto: {name}",
+  "{name} acabou!"
+ ],
+ "asking": [
+  "{name} precisa de você",
+  "{name} tem uma pergunta"
+ ],
+ "started": [
+  "nova sessão: {name}",
+  "começando {name}"
+ ],
+ "waiting": [
+  "{name} espera há {m} min",
+  "ainda esperando: {name} ({m} min)"
+ ],
+ "long_run": [
+  "{name} cozinhando há {m} min",
+  "{name}: {m} min e contando"
+ ],
+ "welcome": [
+  "bem-vindo de volta!",
+  "você voltou!"
+ ],
+ "welcome_done": [
+  "voltou! {n} terminaram enquanto você saiu",
+  "você voltou! {n} prontas"
+ ],
+ "jokes": [
+  "pedi um hook pra IA. ela me deu um anzol.",
+  "meu render tá em 99%. faz uma hora.",
+  "não sou preguiçoso, tô em modo economia.",
+  "Ctrl+Z é minha linguagem do amor.",
+  "final_FINAL_v7_agora_vai.mp4",
+  "atravessei três monitores hoje. dia de perna.",
+  "a IA vai roubar nossos empregos? eu nem tenho mãos.",
+  "já volto, renderizando minha personalidade",
+  "o cliente quer mais 'viral'. eu também, parça.",
+  "suas abas são um estilo de vida",
+  "não tenho bugs. tenho recursos com pernas."
+ ],
+ "a_session": "uma sessão",
+ "dizzy": [
+  "@_@",
+  "eita...",
+  "de novo! de novo!",
+  "tô vendo sons",
+  "pra que lado é cima?"
+ ],
+ "boo": [
+  "bu!",
+  "você me achou!",
+  "não tava escondido"
+ ],
+ "hup": [
+  "opa!",
+  "pra cima",
+  "parkour!"
+ ],
+ "b_done": [
+  "pronto: {name}"
+ ],
+ "b_working": [
+  "{n} rodando"
+ ],
+ "b_need": [
+  "! {n} precisam de você"
+ ],
+ "b_need1": [
+  "! {n} precisa de você"
+ ],
+ "b_none": "nenhuma sessão ainda",
+ "states": {
+  "asking": "pergunta",
+  "working": "rodando",
+  "done": "pronto",
+  "stale": "parado"
+ },
+ "wheee": [
+  "uhuuu!",
+  "tô voando!",
+  "aaaaa"
+ ],
+ "whoa": [
+  "opa opa",
+  "cuidado aqui em cima!",
+  "não me empurra"
+ ],
+ "annoyed": [
+  "ei. para.",
+  "mais uma e...",
+  "tô avisando"
+ ],
+ "sulk": [
+  "hmpf.",
+  "não falo com você",
+  "..."
+ ],
+ "forgive": [
+  "...tá bom. amigos?",
+  "ok, te perdoo",
+  "sorte sua que sou fofo"
+ ],
+ "im_ok": [
+  "tô bem!",
+  "foi de propósito",
+  "ninguém viu isso"
+ ],
+ "boing": [
+  "boing!",
+  "opa!",
+  "uhuu"
+ ],
+ "flip": [
+  "mortal!",
+  "nota 10",
+  "tcharam!"
+ ],
+ "dodge": [
+  "errou!",
+  "lento demais",
+  "nada"
+ ],
+ "spin": [
+  "uhuuu",
+  "rodando",
+  "gira gira"
+ ],
+ "faint": [
+  "x_x",
+  "*desmaia*",
+  "é demais..."
+ ],
+ "giggle": [
+  "hehehe",
+  "para hehe",
+  "cócegas!"
+ ],
+ "blush": [
+  "ai",
+  "o-oh",
+  "*fica vermelho*"
+ ],
+ "hide": [
+  "!",
+  "ai",
+  "não olha"
+ ],
+ "bonk": [
+  "ai",
+  "bonk",
+  "minha cabeça"
+ ],
+ "bonk_ceil": [
+  "minha cabeça!",
+  "bonk!",
+  "teto: 1, eu: 0"
+ ],
+ "bonk_wall": [
+  "minha cara!",
+  "plaft",
+  "ai ai ai"
+ ],
+ "sick": [
+  "tô enjoado",
+  "chega de arremesso",
+  "verde não combina comigo"
+ ],
+ "nailed": [
+  "mandei bem!",
+  "pouso perfeito",
+  "nota 10"
+ ],
+ "again": [
+  "de novo!",
+  "mais uma!"
+ ],
+ "nice_throw": [
+  "belo arremesso!",
+  "pouso perfeito",
+  "mandei bem!"
+ ],
+ "typing": [
+  "tec tec",
+  "vai vai vai",
+  "digitando rápido!"
+ ],
+ "typing_long": [
+  "você tá on fire!",
+  "o teclado tá fumegando",
+  "imparável"
+ ],
+ "shake": [
+  "calma, devagar",
+  "meus olhos!",
+  "terremoto!"
+ ],
+ "app": [
+  "opa, {app}",
+  "hora do {app}?",
+  "oi {app}"
+ ],
+ "app_edit": [
+  "hora de editar!",
+  "opa, {app}. bora",
+  "deixa bonito"
+ ],
+ "app_chat": [
+  "pra quem vamos escrever?",
+  "manda um oi meu",
+  "fofoca?"
+ ],
+ "newwin": [
+  "opa, janela nova",
+  "o que é isso?",
+  "uma nova!"
+ ],
+ "copy": [
+  "copiado!",
+  "ctrl+c, boa",
+  "anotado"
+ ],
+ "shot": [
+  "xis!",
+  "pegou meu lado bom?",
+  "sorria"
+ ],
+ "caps": [
+  "POR QUE ESTAMOS GRITANDO",
+  "CAPS LOCK LIGADO",
+  "FALA BAIXO"
+ ],
+ "late": [
+  "tá tarde... cama?",
+  "vai dormir, humano",
+  "o trabalho estará aqui amanhã"
+ ],
+ "morning": [
+  "bom dia!",
+  "bom dia! café?",
+  "levanta!"
+ ],
+ "birthday": [
+  "feliz aniversário!",
+  "é o seu dia!",
+  "festa!"
+ ],
+ "bond_up": [
+  "gosto mais de você!",
+  "estamos mais próximos",
+  "melhores amigos?"
+ ],
+ "bond_down": [
+  "estou desconfiado...",
+  "seja gentil",
+  "hmph."
+ ],
+ "bump": [
+  "ui!",
+  "cuidado!",
+  "com licença!"
+ ],
+ "come_here": [
+  "indo!",
+  "a caminho!",
+  "aqui!"
+ ],
+ "export_done": [
+  "exportado: {name}",
+  "{name} pronto!",
+  "render pronto!"
+ ],
+ "proc_done": [
+  "{name} terminou!",
+  "render pronto!"
+ ],
+ "friend_hi": [
+  "oi amigo!",
+  "e aí!",
+  "olá!"
+ ],
+ "friend_hi_back": [
+  "oi!",
+  "e aí, oi!",
+  "olá!"
+ ],
+ "friend_startle": [
+  "opa!",
+  "tudo bem?!",
+  "ai!"
+ ],
+ "missed_you": [
+  "senti saudade!",
+  "você voltou!",
+  "eba, você!"
+ ],
+ "reminder": [
+  "lembrete!",
+  "chegou a hora!",
+  "ei, é hora!"
+ ],
+ "stay": [
+  "fico aqui",
+  "ok, espero"
+ ],
+ "wander": [
+  "livre!",
+  "lá vou eu!"
+ ],
+ "summary": [
+  "{a} esperam você, {w} rodando, {d} prontas"
+ ],
+ "summary_none": [
+  "nenhuma sessão",
+  "tudo calmo"
+ ],
+ "tag": [
+  "peguei! tá com você!",
+  "te peguei!"
+ ],
+ "tag_start": [
+  "lá vou eu!",
+  "vou te pegar!"
+ ],
+ "tag_run": [
+  "não me pega!",
+  "corre!"
+ ],
+ "tagged": [
+  "não vale!",
+  "ah, me pegou"
+ ],
+ "rain": [
+  "está chovendo",
+  "dia de chuva"
+ ],
+ "snow": [
+  "neve!",
+  "está nevando!"
+ ],
+ "cold": [
+  "brr, frio!",
+  "que frio"
+ ],
+ "hot": [
+  "que calor hoje",
+  "ufa, calor!"
+ ],
+ "grew": [
+  "eu cresci!",
+  "olha, estou maior!",
+  "crescendo!"
+ ],
+ "shrank": [
+  "me sinto menor...",
+  "ah, encolhi"
+ ],
+ "presence_hello": [
+  "olá?",
+  "...você tá aí?",
+  "*olha em volta*"
+ ],
+ "presence_where": [
+  "ei... pra onde você foi?",
+  "cadê você?",
+  "olááá?"
+ ],
+ "presence_still": [
+  "ainda aí? eu espero",
+  "vou ficar de guarda"
+ ],
+ "presence_there": [
+  "aí está você!",
+  "oi, você voltou!"
+ ],
+ "boot_morning": [
+  "bom dia! tudo bem?",
+  "bom dia! pronto pra hoje?"
+ ],
+ "boot_afternoon": [
+  "boa tarde! tudo certo?",
+  "oi! como você tá hoje?"
+ ],
+ "boot_evening": [
+  "boa noite! como foi o dia?",
+  "boa noite! tudo bem?"
+ ],
+ "boot_night": [
+  "sessão de madrugada? oi!",
+  "oi, coruja! tudo bem?"
+ ],
+ "boot_back": [
+  "senti sua falta!",
+  "esperei a noite toda!"
+ ],
+ "shutdown_bye": [
+  "tchau! até amanhã!",
+  "boa noite! tchau tchau!",
+  "até logo!"
+ ],
+ "sleep_bye": [
+  "hora da soneca... zzz",
+  "dormindo com o PC..."
+ ],
+ "wake_hi": [
+  "*boceja* acordei! oi!",
+  "que soneca boa. oi!"
+ ],
+ "lock_bye": [
+  "até logo!",
+  "eu cuido da mesa"
+ ],
+ "unlock_hi": [
+  "bem-vindo de volta!",
+  "você voltou!"
+ ],
+ "eat": [
+  "nham nham",
+  "delícia!",
+  "*nhac nhac*",
+  "que gostoso!"
+ ],
+ "eat_fav": [
+  "MEU FAVORITO!!",
+  "você lembrou!",
+  "melhor lanche"
+ ],
+ "fetch_go": [
+  "é minha!",
+  "peguei!"
+ ],
+ "fetch_back": [
+  "de novo! de novo!",
+  "toma!",
+  "joga de novo!"
+ ],
+ "ach_unlocked": [
+  "conquista: {name}!",
+  "nova medalha: {name}!"
+ ],
+ "food_names": {
+  "cookie": "Biscoito",
+  "fish": "Peixe",
+  "cherry": "Cerejas",
+  "carrot": "Cenoura",
+  "pizza": "Pizza",
+  "battery": "Bateria",
+  "donut": "Rosquinha"
+ },
+ "diary_ready": [
+  "escrevi sobre ontem no meu diário!",
+  "página nova no diário! olha no painel"
+ ]
+}
