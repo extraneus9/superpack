@@ -5,6 +5,8 @@ No accounts, no ads, nothing sent anywhere. Every app starts clean and is made t
 
 One installer puts them on your computer: pick all of them or only the ones you want.
 
+**New apps are added all the time.** Watch or star this repo to see each one as it lands.
+
 ## The apps
 
 | App | What it does | Runs on |
