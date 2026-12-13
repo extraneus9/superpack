@@ -59,7 +59,8 @@ const check = (cond, t) => (cond ? ok(t) : bad(t));
 
     await call('setClipboardFiles', { paths: [path.join(dir, 'notes.txt')], cut: false });
     const clip = await call('getClipboardFiles');
-    check(clip.paths[0] === path.join(dir, 'notes.txt'), 'copies a file to the clipboard (Finder can paste it)');
+    const real = (p) => { try { return fs.realpathSync(p); } catch { return p; } };   // macOS may hand back /private/var/…
+    check(!!clip.paths[0] && real(clip.paths[0]) === real(path.join(dir, 'notes.txt')), `copies a file to the clipboard (Finder can paste it) (${JSON.stringify(clip.paths)})`);
 
     fs.mkdirSync(path.join(OUT, 'shots'), { recursive: true });
     await page.screenshot({ path: path.join(OUT, 'shots', 'foldernator-mac.png') });

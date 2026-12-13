@@ -285,7 +285,8 @@ class MacHelper extends EventEmitter {
         return JSON.stringify(list);`);
       paths = JSON.parse(out.trim() || '[]');
     } catch {}
-    const cut = !!this.cut && paths.length === this.cut.length && paths.every((p, i) => p === this.cut[i]);
+    const real = (p) => { try { return fs.realpathSync(p); } catch { return p; } };   // /var vs /private/var
+    const cut = !!this.cut && paths.length === this.cut.length && paths.every((p, i) => real(p) === real(this.cut[i]));
     return { paths, cut };
   }
 
